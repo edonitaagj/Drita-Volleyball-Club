@@ -1,0 +1,200 @@
+/* -----------------------------------
+   FOOTER - DIZAJNI KRYESOR
+----------------------------------- */
+
+.footer {
+    background: #001F3F;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Kontejneri kryesor */
+.footer .container {
+    width: 90%;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 48px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+    flex-wrap: wrap; /* lejon rreshta të thyen */
+}
+
+/* Kolonat */
+.footer-col {
+    flex: 1 1 22%;
+    min-width: 220px;
+}
+
+/* Logo */
+.logo-col .logo {
+    width: 180px;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.logo-col p {
+    line-height: 1.6;
+    opacity: 0.9;
+    max-width: 350px;
+}
+
+/* Ikonat sociale */
+.social {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.social a img {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    padding: 6px;
+    object-fit: contain;
+}
+
+/* Titujt */
+.footer-col h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+/* Listat */
+.footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+
+.footer-col ul li {
+    margin: 16px 0;
+}
+
+.footer-col ul li a {
+    color: rgba(255,255,255,0.9);
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.footer-col ul li a:hover {
+    opacity: 1;
+}
+.footer-col ul li a {
+    transition: 0.25s ease;
+}
+
+.footer-col ul li a:hover {
+    color: #4da3ff;
+}
+
+.footer-col.kontakt p {
+    transition: 0.25s ease;
+    
+}
+
+.footer-col.kontakt p:hover {
+    color: #4da3ff;
+}
+.social a img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 10px rgba(255,255,255,0.5);
+}
+
+/* Kontakt */
+.footer-col.kontakt p {
+    margin: 16px 0;
+    color: rgba(255,255,255,0.9);
+    font-size: 15px;
+}
+
+/* Teksti poshtë */
+.bottom-text {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    font-size: 14px;
+    opacity: 0.75;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* -----------------------------------
+   RESPONSIVE
+----------------------------------- */
+
+/* Tablet — 2 me 2 */
+@media (max-width: 1024px) {
+    .footer-col {
+        flex: 1 1 45%;
+    }
+}
+
+/* Mobile — krejt vertikalisht */
+@media (max-width: 768px) {
+    .footer .container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 24px;
+        padding: 30px 20px;
+    }
+
+    .footer-col {
+        width: 100%;
+        min-width: 100%;
+        flex: 0 0 auto;
+    }
+
+    /* logo qendër */
+    .logo-col {
+        text-align: center;
+    }
+
+    .logo-col p {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    /* titujt dhe listat majtas */
+    .footer-col h3,
+    .footer-col ul,
+    .footer-col.kontakt p {
+        text-align: left;
+        margin-left: 8px;
+    }
+
+    /* social icons qendër */
+    .social {
+        justify-content: center;
+    }
+
+    .social a img {
+        width: 44px;
+        height: 44px;
+        padding: 8px;
+        border-radius: 8px;
+    }
+
+    .bottom-text {
+        font-size: 15px;
+        padding-top: 20px;
+    }
+}
+
+/* Telefone shumë të vegjël */
+@media (max-width: 380px) {
+    .footer-col h3 {
+        font-size: 18px;
+    }
+
+    .footer-col ul li a,
+    .footer-col.kontakt p {
+        font-size: 15px;
+    }
+}
+
+
+
