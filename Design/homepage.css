@@ -167,7 +167,7 @@ button.img-button:hover img {
     border-radius: 10px;
 }
 .num1 {
-    background-image: url(/Drita-Volleyball-Club/images/sky.jpg) ;
+    background-image: url(../images/sky.jpg) ;
     background-size: cover;
     background-position: center 25%; 
     background-attachment: fixed; 
