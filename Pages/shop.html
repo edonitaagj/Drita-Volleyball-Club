@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dyqani - KV Drita</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../Design/mainStyle.css"> 
+    <link rel="stylesheet" href="../Design/shop.css"> 
+    <style>
+        .hidden { display: none; }
+        .popUp { display: none; } 
+    </style>
+</head>
+<body>
+
+    <section class="foto-background">
+        <header>
+            <img src="../images/logo-drita.png" alt="Logo KV Drita"> <nav class="nav-links" id="navLinks"> 
+                <a href="../Pages/homepage.html">Kryefaqja</a> 
+                <a href="#">Historia</a>
+                <a href="#">Kampi veror</a>
+                <a href="#">Stafi</a>
+                <a href="#">Rezultate</a>
+                <a href="#" class="active">Dyqani</a>
+                <a href="#">Tiketa</a>
+            </nav>
+            <div class="menu" id="menu">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </header>
+
+        <div class="dyqani">
+            <h3>Dyqani Online</h3>
+            <p style="font-size: 1.5rem; margin-top: 15px;">Blej fanellat dhe aksesorët e klubit KV Drita</p>
+        </div>
+    </section>
+
+    <section class="klasaProd">
+        <h2 class="section-title">Koleksioni Ynë</h2>
+        
+        <div class="produktContainer" id="produktContainerID">
+            
+            <div class="katroriProd">
+                <img src="../images/flannel.png" class="fotoProd" onerror="this.src='https://via.placeholder.com/300'">
+                <div class="infoProd">
+                    <h3 class="titulliProd">Fanellë Drita - Home</h3>
+                    <div class="cmimiProd">35.00 €</div>
+                    <button class="bliTani" onclick="hapModalin('Fanellë Drita - Home', '35.00', '../images/flannel.png')">Bli Tani</button>
+                </div>
+            </div>
+
+            <div class="katroriProd">
+                <img src="../images/shorts.png" class="fotoProd" onerror="this.src='https://via.placeholder.com/300'">
+                <div class="infoProd">
+                    <h3 class="titulliProd">Pantollona te shkurtra Drita - Home</h3>
+                    <div class="cmimiProd">20.00 €</div>
+                    <button class="bliTani" onclick="hapModalin('Pantollona te shkurtra Drita - Home', '20.00', '../images/shorts.png')">Bli Tani</button>
+                </div>
+            </div>
+
+            <div class="katroriProd">
+                <img src="../images/flannelDrita2.png" class="fotoProd" onerror="this.src='https://via.placeholder.com/300'">
+                <div class="infoProd">
+                    <h3 class="titulliProd">Fanellë Drita - Away</h3>
+                    <div class="cmimiProd">40.00 €</div>
+                    <button class="bliTani" onclick="hapModalin('Fanellë Drita - Away', '40.00', '../images/flannelDrita2.png')">Bli Tani</button>
+                </div>
+            </div>
+            <div class="katroriProd">
+                <img src="../images/shortsDrita2.png" class="fotoProd" onerror="this.src='https://via.placeholder.com/300'">
+                <div class="infoProd">
+                    <h3 class="titulliProd">Pantollona te shkurtra Drita - Away</h3>
+                    <div class="cmimiProd">30.00 €</div>
+                    <button class="bliTani" onclick="hapModalin('Pantollona te shkurtra Drita - Away', '30.00', '../images/shortsDrita2.png')">Bli Tani</button>
+                </div>
+            </div>
+            <div class="katroriProd">
+                <img src="../images/blouseDrita2.png" class="fotoProd" onerror="this.src='https://via.placeholder.com/300'">
+                <div class="infoProd">
+                    <h3 class="titulliProd">Bluzë Drita</h3>
+                    <div class="cmimiProd">12.00 €</div>
+                    <button class="bliTani" onclick="hapModalin('Bluzë Drita', '12.00', '../images/blouseDrita2.png')">Bli Tani</button>
+                </div>
+            </div>
+            <div class="katroriProd">
+                <img src="../images/hoodie.png" class="fotoProd" onerror="this.src='https://via.placeholder.com/300'">
+                <div class="infoProd">
+                    <h3 class="titulliProd">Duks Drita</h3>
+                    <div class="cmimiProd">30.00 €</div>
+                    <button class="bliTani" onclick="hapModalin('Duks Drita', '30.00', '../images/hoodie.png')">Bli Tani</button>
+                </div>
+            </div>
+            <div class="katroriProd">
+                <img src="../images/jacket.png" class="fotoProd" onerror="this.src='https://via.placeholder.com/300'">
+                <div class="infoProd">
+                    <h3 class="titulliProd">Xhaketë Drita</h3>
+                    <div class="cmimiProd">40.00 €</div>
+                    <button class="bliTani" onclick="hapModalin('Xhaketë Drita', '40.00', '../images/jacket.png')">Bli Tani</button>
+                </div>
+            </div>
+            <div class="katroriProd">
+                <img src="../images/cap.png" class="fotoProd" onerror="this.src='https://via.placeholder.com/300'">
+                <div class="infoProd">
+                    <h3 class="titulliProd">Kapelë Drita</h3>
+                    <div class="cmimiProd">5.00 €</div>
+                    <button class="bliTani" onclick="hapModalin('Kapelë Drita', '5.00', '../images/cap.png')">Bli Tani</button>
+                </div>
+            </div>
+            <div class="katroriProd">
+                <img src="../images/hoodieDrita2.png" class="fotoProd" onerror="this.src='https://via.placeholder.com/300'">
+                <div class="infoProd">
+                    <h3 class="titulliProd">Duks i kaltër Drita</h3>
+                    <div class="cmimiProd">40.00 €</div>
+                    <button class="bliTani" onclick="hapModalin('Duks i kaltër Drita', '40.00', '../images/hoodieDrita2.png')">Bli Tani</button>
+                </div>
+            </div>
+            <div class="katroriProd">
+                <img src="../images/pufferJacket.png" class="fotoProd" onerror="this.src='https://via.placeholder.com/300'">
+                <div class="infoProd">
+                    <h3 class="titulliProd">Jelek Drita</h3>
+                    <div class="cmimiProd">35.00 €</div>
+                    <button class="bliTani" onclick="hapModalin('Jelek Drita', '35.00', '../images/pufferJacket.png')">Bli Tani</button>
+                </div>
+            </div>
+            <div class="katroriProd">
+                <img src="../images/backpack.png" class="fotoProd" onerror="this.src='https://via.placeholder.com/300'">
+                <div class="infoProd">
+                    <h3 class="titulliProd">Çantë shpine Drita</h3>
+                    <div class="cmimiProd">25.00 €</div>
+                    <button class="bliTani" onclick="hapModalin('Çantë shpine Drita', '25.00', '../images/backpack.png')">Bli Tani</button>
+                </div>
+            </div>
+            <div class="katroriProd">
+                <img src="../images/socks.png" class="fotoProd" onerror="this.src='https://via.placeholder.com/300'">
+                <div class="infoProd">
+                    <h3 class="titulliProd">Qorape sportive Drita</h3>
+                    <div class="cmimiProd">7.00 €</div>
+                    <button class="bliTani" onclick="hapModalin('Qorape sportive Drita', '7.00', '../images/socks.png')">Bli Tani</button>
+                </div>
+            </div>
+            <div class="katroriProd">
+                <img src="../images/keychain.png" class="fotoProd" onerror="this.src='https://via.placeholder.com/300'">
+                <div class="infoProd">
+                    <h3 class="titulliProd">Mbajtëse çelësash</h3>
+                    <div class="cmimiProd">5.00 €</div>
+                    <button class="bliTani" onclick="hapModalin('Mbajtëse çelësash', '5.00', '../images/keychain.png')">Bli Tani</button>
+                </div>
+            </div>
+            <div class="katroriProd">
+                <img src="../images/waterbottle.png" class="fotoProd" onerror="this.src='https://via.placeholder.com/300'">
+                <div class="infoProd">
+                    <h3 class="titulliProd">Shishe Uji Sportive</h3>
+                    <div class="cmimiProd">6.00 €</div>
+                    <button class="bliTani" onclick="hapModalin('Shishe Uji Sportive', '6.00', '../images/waterbottle')">Bli Tani</button>
+                </div>
+            </div>
+            <div class="katroriProd">
+                <img src="../images/phonecase.png" class="fotoProd" onerror="this.src='https://via.placeholder.com/300'">
+                <div class="infoProd">
+                    <h3 class="titulliProd">Mbështjellëse telefoni</h3>
+                    <div class="cmimiProd">3.00 €</div>
+                    <button class="bliTani" onclick="hapModalin('Mbështjellëse telefoni', '3.00', '../images/phonecase.png')">Bli Tani</button>
+                </div>
+            </div>
+
+            </div>
+    </section>
+
+    <div class="popUp" id="popUpID">
+        <div class="popUp-permbajtje">
+            <div class="mbyllPopUp" id="mbyllPopUpID">&times;</div>
+            
+            <div class="popUpPamje">
+                <div class="popUpFotoKlas">
+                    <img id="popUpFoto" src="" alt="Produkti">
+                </div>
+                
+                <div class="popUp-detaje">
+                    <h2 id="popUpTitulli">Titulli Produktit</h2>
+                    <div id="popUpCmimi" class="cmimi">0.00 €</div>
+                    
+                    <div class="Pagesa">
+                        <h4>Zgjidh Mënyrën e Pagesës:</h4>
+                        
+                        <div class="menyraPageses">
+                            <button class="paguaj-buton" id="btnCard" onclick="ndryshoMetoden('card', this)">
+                                <i class="fa-regular fa-credit-card"></i> Kartë
+                            </button>
+                            <button class="paguaj-buton" id="btnPaypal" onclick="ndryshoMetoden('paypal', this)">
+                                <i class="fa-brands fa-paypal"></i> PayPal
+                            </button>
+                            <button class="paguaj-buton selected" id="btnCash" onclick="ndryshoMetoden('cash', this)">
+                                <i class="fa-solid fa-money-bill-wave"></i> Kesh
+                            </button>
+                        </div>
+
+                        <div id="meKartel" class="detajetPageses hidden">
+                            <div class="formulari">
+                                <label>Emri në Kartelë</label>
+                                <input type="text" class="formulariTeDhenat" id="cardName" placeholder="Emri Juaj">
+                            </div>
+                            <div class="formulari">
+                                <label>Numri i Kartelës</label>
+                                <input type="text" class="formulariTeDhenat" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="16">
+                            </div>
+                            <div class="row-inputs">
+                                <div class="formulari">
+                                    <label>Data (MM/YY)</label>
+                                    <input type="text" class="formulariTeDhenat" id="cardDate" placeholder="MM/YY" maxlength="5">
+                                </div>
+                                <div class="formulari">
+                                    <label>CVC</label>
+                                    <input type="text" class="formulariTeDhenat" id="cardCvc" placeholder="123" maxlength="3">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="mePayPal" class="detajetPageses hidden">
+                            <div class="formulari">
+                                <label>Email i PayPal</label>
+                                <input type="email" class="formulariTeDhenat" id="paypalEmail" placeholder="emri@shembull.com">
+                            </div>
+                            <p class="PayPal">Do të ridrejtoheni në PayPal për të konfirmuar pagesën.</p>
+                        </div>
+
+                        <button class="konfirmoBlerjen" onclick="konfirmoBlerjen()">Konfirmo Blerjen</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../Pages/shop.js"></script>
+</body>
+</html>
