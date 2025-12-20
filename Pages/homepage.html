@@ -5,10 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KV Drita - Projekti</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"> 
-    <link rel="stylesheet" href="../Design/homepage.css"> 
-    <link rel="stylesheet" href="../Design/mainStyle.css">
-</head>
+    <link rel="stylesheet" href="../Design/mainStyle.css"> <link rel="stylesheet" href="../Design/homepage.css">  </head>
 <body>
+
     <section class="videoja">
         <video class="video-background" autoplay muted loop>
             <source src="../images/video-drita.mp4" type="video/mp4">
@@ -16,29 +15,28 @@
         </video>
 
         <header>
-            <a href="../Pages/index.html"><img src="../images/logo-drita.png" alt="Logo"></a>
+            <a href="../Pages/homepage.html"><img src="../images/logo-drita.png" alt="Logo"></a>
             
-            <div class="menu" id="menu">
-                <div></div>
-                <div></div>
-                <div></div>
-            </div>
-
             <nav class="nav-links" id="navLinks"> 
-                <a href="../Pages/index.html">Kryefaqja</a> 
+                <a href="../Pages/homepage.html">Kryefaqja</a> 
                 <a href="#">Historia</a>
                 <a href="#">Kampi veror</a>
                 <a href="#">Stafi</a>
-                <a href="#">Rezultate</a>
-                <a href="#">Dyqani</a>
+                <a href="../Pages/rezultatet.html">Rezultate</a>
+                <a href="../Pages/shop.html">Dyqani</a>
                 <a href="#">Tiketa</a>
             </nav>
+
+            <div class="menu" id="menu">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
         </header>
 
         <div class="tekst-video">
             <h1>Për Dritën Kampion</h1> 
-            <p>Mirësevini në uebfaqën e Klubit Volejbollistik Drita
-            ku ju mund të informoheni me më të rejat e klubit.</p>
+            <p>Mirësevini në uebfaqën e Klubit Volejbollistik Drita ku ju mund të informoheni me më të rejat e klubit.</p>
         </div>
     </section>
 
@@ -69,7 +67,7 @@
         <div class="div1">
             <button class="img-button">
             <a href="">
-            <img src="../images/kv.drita1.jpg" alt="Foto Drita 1">
+            <img src="../images/volleyball.jpg" alt="Foto Drita 1">
             </a>
             </button>
         </div> 
@@ -82,7 +80,11 @@
         </div>
         <div class="div3">
             <div class="inner-grid">
-                <img src="../images/drita5.jpg" alt="Foto Drita 3">
+                <div class="drita3">
+                    <h3>Abonimi</h3>
+                    <input type="email" placeholder="Informohuni të parët" class="email-input">
+                    <button class="btn-bashkohu">Bashkohu</button>
+                </div>
                 <img src="../images/drita2.jpeg" alt="Foto Drita 4">
             </div>
         </div>
@@ -114,6 +116,7 @@
             </div>
         </div>
     </section>
-    <script src="/Drita-Volleyball-Club/Pages/homepagejs.js"></script>
+    
+    <script src="../Pages/homepagejs.js"></script>
 </body>
 </html>

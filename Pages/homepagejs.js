@@ -1,41 +1,50 @@
-//  menu ne responsive
 document.addEventListener('DOMContentLoaded', () => {
-
+//  menu ne responsive
+    const menuIcon = document.getElementById("menu");
+    const navLinks = document.getElementById("navLinks");
     const header = document.querySelector("header");
-    const menu = document.getElementById("menu");
-    const nav = document.getElementById("navLinks");
 
-    menu.addEventListener("click", (e) => {
+    // Kur klikon mbi 3 vijat
+    menuIcon.addEventListener("click", (e) => {
         e.stopPropagation(); 
-        menu.classList.toggle("active");
-        nav.classList.toggle("show");
+        navLinks.classList.toggle("show");   
+        menuIcon.classList.toggle("active"); 
     });
 
     document.addEventListener("click", (e) => {
-        if (!header.contains(e.target)) {
-            nav.classList.remove("show");
-            menu.classList.remove("active");
+        if (!navLinks.contains(e.target) && !menuIcon.contains(e.target)) {
+            navLinks.classList.remove("show");
+            menuIcon.classList.remove("active");
         }
     });
 
-    nav.querySelectorAll('a').forEach(link => {
+    // Mbyll menunë kur klikon mbi ndonjë link
+    navLinks.querySelectorAll('a').forEach(link => {
         link.addEventListener('click', () => {
-            nav.classList.remove("show");
-            menu.classList.remove("active");
+            navLinks.classList.remove("show");
+            menuIcon.classList.remove("active");
         });
     });
 
-    nav.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-            if (window.innerWidth <= 740) {
-                nav.classList.remove("show");
-                menu.classList.remove("active"); 
+
+    // funksionimi i abonimit  
+    const btnBashkohu = document.querySelector('.btn-bashkohu');
+    const inputEmail = document.querySelector('.email-input');
+
+    if(btnBashkohu) {
+        btnBashkohu.addEventListener('click', () => {
+            const val = inputEmail.value;
+            if(val === "" || !val.includes('@')) {
+                alert("Ju lutem shkruani një email të saktë!");
+            } else {
+                alert("Faleminderit! U abonuam me sukses: " + val);
+                inputEmail.value = "";
             }
         });
-    });
+    }
 
 
-    // 2. Funksioni i Numërimit
+    // counter
     function filloNumerimin() {
         const numeruesit = document.querySelectorAll('.numri');
         numeruesit.forEach(numerues => { 
@@ -44,37 +53,33 @@ document.addEventListener('DOMContentLoaded', () => {
             
             let number = 0;
             const perditesoNumrimin = () => { 
-                const increment = NrFinal / 200; 
+                const increment = NrFinal / 100; 
                 if (number < NrFinal) { 
                     number += increment;
                     numerues.innerText = Math.ceil(number).toLocaleString(); 
-                    setTimeout(perditesoNumrimin, 1); 
+                    setTimeout(perditesoNumrimin, 20); 
                 } else {
-                    numerues.innerText = numerues.getAttribute('data-target');
+                    numerues.innerText = NrFinal.toLocaleString();
                 }
             };
-
-            numerues.setAttribute('data-target', numerues.innerText);
             numerues.innerText = '0';
             perditesoNumrimin();
         });
     }
+
     const counterSection = document.querySelector('.num1');
-    let fillimiNumerimit = false; 
+    let kaFilluar = false; 
 
     if (counterSection) {
-        const vezhgues = new IntersectionObserver(hyrjet => {
-            hyrjet.forEach(hyrja => {
-                if (hyrja.isIntersecting && !fillimiNumerimit) {
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !kaFilluar) {
                     filloNumerimin(); 
-                    fillimiNumerimit = true;
-                    vezhgues.unobserve(counterSection); 
+                    kaFilluar = true;
                 }
             });
-        }, {
-            threshold: 0.5 
-        });
-
-        vezhgues.observe(counterSection); 
+        }, { threshold: 0.5 });
+        
+        observer.observe(counterSection);
     }
 });

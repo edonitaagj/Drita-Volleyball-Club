@@ -1,0 +1,270 @@
+/* --- HERO SECTION --- */
+.foto-background {
+    background-image: url('../images/Screenshot 2025-12-10 233831.png'); /* E njejta foto */
+    background-size: cover;
+    background-position: center;
+    height: 60vh; /* Pak me e vogel se shopi */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Shtresa e errët përmbi foto */
+.foto-background::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6); 
+    z-index: 0;
+}
+
+.titulli-faqes {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    z-index: 1;
+    width: 90%;
+}
+
+.titulli-faqes h3 {
+    font-size: 3.5rem;
+    margin: 0;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+/* --- STATISTIKA CONTAINER --- */
+.statistika-container {
+    padding: 30px 5%;
+    background: #080853; /* Ngjyra e klubit */
+    color: white;
+    text-align: center;
+    margin-top: -50px; /* E ngrit pak lart mbi foto */
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* --- SEKSIONI I REZULTATEVE --- */
+.rezultatet-section {
+    padding: 60px 5%;
+    background-color: #f4f4f4;
+    min-height: 80vh;
+}
+
+.section-title {
+    text-align: center;
+    color: #080853;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+
+/* Grid System (Njesoj si Shop) */
+.matches-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Karta e Ndeshjes */
+.match-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    border-left: 6px solid #28a745; /* E gjelber per fitore */
+}
+
+/* Nese eshte humbje ndryshojme ngjyren */
+.match-card.humbje {
+    border-left-color: #dc3545;
+}
+
+.match-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.statusi-ndeshjes {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #28a745;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.match-card.humbje .statusi-ndeshjes {
+    color: #dc3545;
+}
+
+/* Paraqitja e ekipeve dhe rezultatit */
+.teams-score {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.team {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    text-align: center;
+}
+
+.team img, .logo-placeholder {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.logo-placeholder {
+    background: #eee;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #aaa;
+}
+
+.team span {
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.score {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #080853;
+    padding: 0 15px;
+}
+
+.data-ndeshjes {
+    color: #777;
+    font-size: 0.9rem;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-detaje {
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    background: #080853;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.btn-detaje:hover {
+    background: #2c2c8a;
+}
+
+/* --- MODALI (POPUP) --- */
+.match-modal {
+    display: none; /* Fshehur default */
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 500px;
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+    animation: zoomIn 0.3s ease;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px; right: 20px;
+    font-size: 30px;
+    cursor: pointer;
+    color: white;
+}
+
+.modal-header {
+    background: #080853;
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.modal-score {
+    font-size: 3.5rem;
+    font-weight: bold;
+    margin-top: 10px;
+    color: #e63946; /* E kuqe per kontrast */
+}
+
+.modal-body {
+    padding: 30px;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 1.1rem;
+    color: #444;
+}
+
+.stat-row.highlight {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 10px;
+    border: none;
+    color: #080853;
+}
+
+.stat-row i {
+    width: 25px;
+    color: #080853;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .titulli-faqes h3 { font-size: 2rem; }
+    .statistika-container { width: 90%; margin-top: -30px; }
+    .score { font-size: 2rem; }
+    .matches-grid { grid-template-columns: 1fr; } /* Nje kolone ne mobile */
+}
