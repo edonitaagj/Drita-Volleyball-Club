@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historia e Lavdishme – KV Drita</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --bg-dark: #00122e; 
+        --primary-blue: #0056b3;
+        --accent-yellow: #ffcc00;
+        --white: #ffffff;
+        --glass: rgba(255, 255, 255, 0.05);
+        --glass-border: rgba(255, 255, 255, 0.1);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Inter', sans-serif;
+        background-color: var(--bg-dark);
+        color: var(--white);
+        overflow-x: hidden;
+    }
+
+    .parallax-bg {
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        z-index: -1;
+        background-image: url('https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?q=80&w=2000&auto=format&fit=crop');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    }
+
+    .overlay {
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: linear-gradient(180deg, rgba(0,18,46,0.94) 0%, rgba(0,40,85,0.88) 50%, rgba(0,18,46,0.96) 100%);
+        z-index: -1;
+    }
+
+    .watermark {
+        position: absolute;
+        font-family: 'Oswald';
+        font-weight: 900;
+        color: rgba(255,255,255,0.03);
+        line-height: 0.8;
+        pointer-events: none;
+        z-index: -1;
+        text-transform: uppercase;
+    }
+
+    .hero-history {
+        min-height: 90vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .sub-title {
+        background: var(--accent-yellow);
+        color: var(--bg-dark);
+        padding: 8px 25px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 5px;
+        margin-bottom: 25px;
+        transform: skew(-15deg);
+        display: inline-block;
+    }
+
+    .hero-history h1 {
+        font-family: 'Oswald';
+        font-size: clamp(60px, 12vw, 160px);
+        margin: 0;
+        line-height: 0.8;
+        text-transform: uppercase;
+        color: var(--white);
+    }
+
+    .hero-history h1 span {
+        color: transparent;
+        -webkit-text-stroke: 2px var(--accent-yellow);
+        display: block;
+    }
+
+    .timeline-wrapper {
+        position: relative;
+        max-width: 1100px;
+        margin: 100px auto;
+        padding: 0 20px;
+    }
+
+    .main-line {
+        position: absolute;
+        left: 50%; top: 0; bottom: 0;
+        width: 4px;
+        background: linear-gradient(to bottom, transparent, var(--accent-yellow), var(--accent-yellow), transparent);
+        transform: translateX(-50%);
+    }
+
+    .epoch-row {
+        display: flex;
+        width: 100%;
+        margin-bottom: 80px;
+        position: relative;
+    }
+
+    .epoch-card {
+        width: 45%;
+        background: var(--glass);
+        backdrop-filter: blur(12px);
+        padding: 45px;
+        border-radius: 25px;
+        border: 1px solid var(--glass-border);
+        position: relative;
+        transition: 0.4s;
+    }
+
+    .epoch-card:hover {
+        border-color: var(--accent-yellow);
+        transform: translateY(-10px);
+        background: rgba(255,255,255,0.08);
+    }
+
+    .epoch-row:nth-child(odd) { justify-content: flex-start; }
+    .epoch-row:nth-child(even) { justify-content: flex-end; }
+
+    .dot {
+        position: absolute;
+        left: 50%; top: 40px;
+        width: 24px; height: 24px;
+        background: var(--bg-dark);
+        border: 4px solid var(--accent-yellow);
+        border-radius: 50%;
+        transform: translateX(-50%);
+        z-index: 10;
+        box-shadow: 0 0 20px var(--accent-yellow);
+    }
+
+ .year-bg {
+    position: absolute;
+    top: 15px;    
+    right: 20px;   
+    font-family: 'Oswald';
+    font-size: 40px; 
+    color: var(--accent-yellow); 
+    opacity: 0.1;   
+    z-index: 1;
+    line-height: 1;
+}
+       
+
+    .epoch-title {
+        font-family: 'Oswald';
+        font-size: 32px;
+        color: var(--accent-yellow);
+        margin: 0 0 15px 0;
+        text-transform: uppercase;
+        position: relative;
+    }
+
+    .epoch-text {
+        font-size: 16px;
+        line-height: 1.8;
+        color: rgba(255,255,255,0.8);
+        position: relative;
+    }
+    .trophy-section {
+        padding: 100px 20px;
+        text-align: center;
+        background: rgba(0,0,0,0.6);
+        border-top: 1px solid var(--glass-border);
+    }
+
+    .trophy-container {
+        display: flex;
+        justify-content: center;
+        gap: 50px;
+        flex-wrap: wrap;
+        margin-top: 60px;
+    }
+
+    .trophy-item {
+        padding: 40px;
+        border: 1px solid var(--glass-border);
+        border-radius: 20px;
+        min-width: 220px;
+        background: linear-gradient(145deg, rgba(255,255,255,0.05), transparent);
+        transition: transform 0.3s;
+    }
+
+    .trophy-item:hover { transform: scale(1.05); border-color: var(--accent-yellow); }
+
+    .trophy-icon { font-size: 50px; margin-bottom: 20px; display: block; filter: drop-shadow(0 0 10px var(--accent-yellow)); }
+    
+    .counter-wrapper {
+        font-family: 'Oswald';
+        font-size: 60px;
+        color: var(--accent-yellow);
+        font-weight: bold;
+        display: block;
+        line-height: 1;
+    }
+
+    .stat-desc {
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        color: var(--white);
+        margin-top: 10px;
+        display: block;
+        opacity: 0.8;
+    }
+
+    @media (max-width: 850px) {
+        .main-line { left: 30px; }
+        .epoch-row { justify-content: flex-end !important; }
+        .epoch-card { width: 85%; }
+        .dot { left: 30px; }
+        .year-bg { font-size: 50px; }
+        .hero-history h1 { font-size: 60px; }
+    }
+</style>
+</head>
+<body>
+
+    <div class="parallax-bg"></div>
+    <div class="overlay"></div>
+
+    <div class="watermark" style="top: 10%; left: -5%; font-size: 25vw;">1951</div>
+    <div class="watermark" style="bottom: 5%; right: -5%; font-size: 25vw;">DRITA</div>
+
+    <section class="hero-history">
+        <div class="sub-title">Mbi shtatë dekada krenari</div>
+        <h1>HISTORIA E <br> <span>KLUBIT</span></h1>
+    </section>
+
+    <div class="timeline-wrapper">
+        <div class="main-line"></div>
+
+        <div class="epoch-row">
+            <div class="dot"></div>
+            <div class="epoch-card animate-scroll">
+                <div class="year-bg">1951</div>
+                <h3 class="epoch-title">Themelimi</h3>
+                <p class="epoch-text">
+                    Në zemër të Gjilanit, një grup intelektualësh dhe arsimtarësh sportdashës hodhën themelet e KV Drita. Ndeshjet e para u zhvilluan në kushte modeste, në oborrin e Gjimnazit "Zenel Hajdini", por me një pasion që do të ndizte qytetin për dekada me radhë.
+                </p>
+            </div>
+        </div>
+
+        <div class="epoch-row">
+            <div class="dot"></div>
+            <div class="epoch-card animate-scroll">
+                <div class="year-bg">1965</div>
+                <h3 class="epoch-title">Sukseset e Para Rajonale</h3>
+                <p class="epoch-text">
+                    Vitet '60 shënuan rritjen e parë serioze. Klubi filloi të dominonte në garat komunale dhe rajonale të Anamoravës, duke krijuar rivalitetet e para lokale dhe duke tërhequr një numër gjithnjë e më të madh shikuesish në ndeshjet e hapura.
+                </p>
+            </div>
+        </div>
+
+        <div class="epoch-row">
+            <div class="dot"></div>
+            <div class="epoch-card animate-scroll">
+                <div class="year-bg">1978</div>
+                <h3 class="epoch-title">Gjenerata e Artë e Vjetër</h3>
+                <p class="epoch-text">
+                    Nën drejtimin e trajnerëve legjendarë vendas, Drita formoi një ekip që sfidoi edhe klubet më të mëdha në nivel krahine. Ishte koha kur palestra e qytetit filloi të quhej "Kështjella e Pakalueshme" për shkak të atmosferës elektrizuese të krijuar nga tifozët.
+                </p>
+            </div>
+        </div>
+
+        <div class="epoch-row">
+            <div class="dot"></div>
+            <div class="epoch-card animate-scroll">
+                <div class="year-bg">1985</div>
+                <h3 class="epoch-title">Profesionalizimi i Hershëm</h3>
+                <p class="epoch-text">
+                    Klubi filloi të funksionojë me struktura më profesionale, duke sjellë metodologji të reja stërvitjeje. U investua në pajisje më moderne për kohën dhe u krijuan ekipet e para zinxhir, duke siguruar të ardhmen e klubit.
+                </p>
+            </div>
+        </div>
+
+        <div class="epoch-row">
+            <div class="dot"></div>
+            <div class="epoch-card animate-scroll">
+                <div class="year-bg">1991</div>
+                <h3 class="epoch-title">Vitet e Rezistencës</h3>
+                <p class="epoch-text">
+                    Periudha më e errët, por edhe më krenare. Të dëbuar nga palestrat sportive nga regjimi i kohës, KV Drita u bë simbol i rezistencës. Volejbolli luhej në livadhe, fusha betoni dhe oborre private, duke mbajtur gjallë frymën e sportit të pavarur të Kosovës.
+                </p>
+            </div>
+        </div>
+
+        <div class="epoch-row">
+            <div class="dot"></div>
+            <div class="epoch-card animate-scroll">
+                <div class="year-bg">2001</div>
+                <h3 class="epoch-title">Rikthimi i Madh</h3>
+                <p class="epoch-text">
+                    Pas luftës, ndeshja e parë zyrtare në palestrën e çliruar të qytetit ishte një festë emocionale. Klubi u riorganizua nga e para, me një vizion të ri për të dominuar volejbollin në Kosovën e lirë.
+                </p>
+            </div>
+        </div>
+
+        <div class="epoch-row">
+            <div class="dot"></div>
+            <div class="epoch-card animate-scroll">
+                <div class="year-bg">2008</div>
+                <h3 class="epoch-title">Hegjemonia e Parë</h3>
+                <p class="epoch-text">
+                    Investimet dhanë fryte. KV Drita filloi të fitojë titujt e parë të rëndësishëm, duke përfshirë Kupën dhe Superligën e Kosovës. Ekipi i femrave veçanërisht filloi të shkruante histori duke u bërë forca dominuese në vend.
+                </p>
+            </div>
+        </div>
+
+         <div class="epoch-row">
+            <div class="dot"></div>
+            <div class="epoch-card animate-scroll">
+                <div class="year-bg">2015</div>
+                <h3 class="epoch-title">Revolucioni i Akademisë</h3>
+                <p class="epoch-text">
+                    U lançua projekti ambicioz i Akademisë moderne të volejbollit "Drita". Ky projekt solli qindra talentë të rinj në palestër, shumë prej të cilëve sot janë bartës të lojës në ekipin e parë dhe në reprezentacionin e Kosovës.
+                </p>
+            </div>
+        </div>
+
+        <div class="epoch-row">
+            <div class="dot"></div>
+            <div class="epoch-card animate-scroll">
+                <div class="year-bg">2018</div>
+                <h3 class="epoch-title">Thyerja e Kufijve (CEV)</h3>
+                <p class="epoch-text">
+                    Moment historik. KV Drita bëhet ekipi i parë që përfaqëson Gjilanin dhe Kosovën në garat më prestigjioze evropiane, CEV Champions League dhe CEV Cup, duke u përballur me gjigantë të volejbollit kontinental.
+                </p>
+            </div>
+        </div>
+
+        <div class="epoch-row">
+            <div class="dot"></div>
+            <div class="epoch-card animate-scroll">
+                <div class="year-bg">SOT</div>
+                <h3 class="epoch-title">Standardi Evropian</h3>
+                <p class="epoch-text">
+                    Sot, KV Drita nuk është thjesht një klub, është një markë. Me staf profesional, analiza statistikore dhe synime të qarta për të qenë faktor i rëndësishëm jo vetëm në Kosovë, por edhe në rajon dhe Evropë. Historia vazhdon...
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <section class="trophy-section" id="trophy-section">
+        <div class="sub-title">Kabineti i Trofeve i Klubit</div>
+        <div class="trophy-container">
+            
+            <div class="trophy-item">
+                <span class="trophy-icon">🏆</span>
+                <span class="counter-wrapper" data-target="12">0</span>
+                <span class="stat-desc">Kampionë të Superligës</span>
+            </div>
+
+            <div class="trophy-item">
+                <span class="trophy-icon">🥇</span>
+                <span class="counter-wrapper" data-target="9">0</span>
+                <span class="stat-desc">Kupa të Kosovës</span>
+            </div>
+
+            <div class="trophy-item">
+                <span class="trophy-icon">🌍</span>
+                <span class="counter-wrapper" data-target="6">0</span>
+                <span class="stat-desc">Pjesëmarrje në CEV</span>
+            </div>
+
+            <div class="trophy-item">
+                <span class="trophy-icon">🛡️</span>
+                <span class="counter-wrapper" data-target="5">0</span>
+                <span class="stat-desc">Kupa të Federatës</span>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        const observerOptions = { threshold: 0.15 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-scroll').forEach(el => {
+            el.style.opacity = "0";
+            el.style.transform = "translateY(50px)";
+            el.style.transition = "all 0.8s ease-out";
+            observer.observe(el);
+        });
+
+        const counterSection = document.querySelector('#trophy-section');
+        const counters = document.querySelectorAll('.counter-wrapper');
+        let started = false; 
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting && !started) {
+                started = true;
+                counters.forEach(counter => {
+                    const target = +counter.getAttribute('data-target');
+                    const duration = 1500; 
+                    const increment = target / (duration / 30); 
+                    
+                    let current = 0;
+                    const updateCounter = () => {
+                        current += increment;
+                        if (current < target) {
+                            counter.innerText = Math.ceil(current);
+                            setTimeout(updateCounter, 30);
+                        } else {
+                            counter.innerText = target;
+                        }
+                    };
+                    updateCounter();
+                });
+            }
+        }, { threshold: 0.3 });
+
+        counterObserver.observe(counterSection);
+    </script>
+
+</body>
+</html>
