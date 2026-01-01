@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drita VB - Blini Tiketa</title>
+    <link rel="stylesheet" href="../Design/kampiveror.css">
+    <link rel="stylesheet" href="../Design/tiketa.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+   
+
+    <!-- Hero Seksioni -->
+    <section id="ticket-hero" class="ticket-hero">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="ticket-hero-content">
+                <h4>Sezoni 2024-2025</h4>
+                <h1>Përkrah Ekipin Tonë</h1>
+                <p>Bli tikatat tani dhe përjetoj emocionin e volejbollit në stadium! Ndez atmosferën me ne.</p>
+                <a href="#ticket-options" class="btn btn-yellow btn-large">
+                    <i class="fas fa-ticket-alt"></i> Shiko Opsionet
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Informacione Rëndësishme -->
+    <section class="info-banner">
+        <div class="container">
+            <div class="info-grid">
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>Vendi</h4>
+                        <p>Salla "Ramiz Sadiku", Prishtinë</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <div>
+                        <h4>Data</h4>
+                        <p>Çdo të shtunë, ora 18:00</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-users"></i>
+                    <div>
+                        <h4>Kapaciteti</h4>
+                        <p>2,500 vizitorë për ndeshje</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seksioni i Tiketave -->
+    <section id="ticket-options" class="section-pad">
+        <div class="container">
+            <div class="section-header text-center">
+                <h3>Zgjidhni <span class="accent-text">Paketen Tuaj</span></h3>
+                <p>Opsione fleksibël për të gjitha preferencat</p>
+            </div>
+
+            <div class="tickets-grid">
+                <!-- Tiketa e Vetme -->
+                <div class="ticket-card">
+                    <div class="ticket-header">
+                        <h4>Tiketë e Vetme</h4>
+                        <div class="price">€10<span>/personë</span></div>
+                    </div>
+                    <div class="ticket-features">
+                        <p><i class="fas fa-check"></i> Hyrje në një ndeshje</p>
+                        <p><i class="fas fa-check"></i> Ulje në sektorin e përgjithshëm</p>
+                        <p><i class="fas fa-check"></i> Mundësi për blerje ushqimesh</p>
+                        <p><i class="fas fa-times"></i> Parkim falas</p>
+                    </div>
+                    <button class="btn-select" data-type="single">Zgjidh Këtë</button>
+                </div>
+
+                <!-- Abonimi -->
+                <div class="ticket-card popular">
+                    <div class="popular-badge">MË E POPULLARIZUAR</div>
+                    <div class="ticket-header">
+                        <h4>Abonimi Sezonal</h4>
+                        <div class="price">€80<span>/sezon</span></div>
+                    </div>
+                    <div class="ticket-features">
+                        <p><i class="fas fa-check"></i> Hyrje në të gjitha ndeshjet</p>
+                        <p><i class="fas fa-check"></i> Ulje VIP (rreshtat e parë)</p>
+                        <p><i class="fas fa-check"></i> Parkim falas në stadium</p>
+                        <p><i class="fas fa-check"></i> Pije falas në çdo ndeshje</p>
+                        <p><i class="fas fa-check"></i> Mundësi për takim me lojtarët</p>
+                    </div>
+                    <button class="btn-select" data-type="season">Zgjidh Këtë</button>
+                </div>
+
+                <!-- Paketa Familjare -->
+                <div class="ticket-card">
+                    <div class="ticket-header">
+                        <h4>Paketa Familjare</h4>
+                        <div class="price">€25<span>/familje</span></div>
+                    </div>
+                    <div class="ticket-features">
+                        <p><i class="fas fa-check"></i> 2 të rritur + 2 fëmijë</p>
+                        <p><i class="fas fa-check"></i> Ulje në sektor familjar</p>
+                        <p><i class="fas fa-check"></i> Kokërr pambuku për fëmijë</p>
+                        <p><i class="fas fa-check"></i> 10% zbritje në bufet</p>
+                    </div>
+                    <button class="btn-select" data-type="family">Zgjidh Këtë</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulari i Blerjes -->
+    <section id="checkout" class="section-pad bg-secondary">
+        <div class="container">
+            <div class="checkout-wrapper">
+                <div class="order-summary">
+                    <h3>Përmbledhja e Porosisë</h3>
+                    <div class="summary-item">
+                        <span id="selected-type">Asnjë opsion i zgjedhur</span>
+                        <span id="selected-price">€0</span>
+                    </div>
+                    <div class="summary-total">
+                        <strong>Totali:</strong>
+                        <strong id="total-price">€0</strong>
+                    </div>
+                    <div class="selected-info">
+                        <p><i class="fas fa-info-circle"></i> Zgjidhni një opsion më lart për të vazhduar</p>
+                    </div>
+                </div>
+
+                <div class="checkout-form">
+                    <h3>Detajet e Blerjes</h3>
+                    <form id="ticketForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullname">Emri i Plotë *</label>
+                                <input type="text" id="fullname" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Telefoni *</label>
+                                <input type="tel" id="phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="quantity">Sasia *</label>
+                                <select id="quantity">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="payment">Metoda e Pagesës *</label>
+                            <select id="payment">
+                                <option value="card">Kartelë Krediti</option>
+                                <option value="bank">Transfertë Bankare</option>
+                                <option value="cash">Cash në Vend</option>
+                            </select>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="terms" required>
+                            <label for="terms">Pranoj kushtet e blerjes *</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-yellow btn-large btn-block">
+                            <i class="fas fa-lock"></i> PAGUANI TANI
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <script src="../Functions/kampiveror.js"></script>
+    <script src="../Functions/tiketa.js"></script>
+</body>
+</html>
