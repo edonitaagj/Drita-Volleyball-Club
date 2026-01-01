@@ -1,0 +1,257 @@
+.foto-background {
+    background-image: url('../images/Screenshot 2025-12-10 233831.png');
+    background-size: cover;
+    background-position: center;
+    height: 70vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.foto-background::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5); 
+    z-index: 0;
+}
+
+.hero {
+    position: absolute; 
+    z-index: 1;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%); 
+    color: white;
+    text-shadow: 0px 5px 18px rgba(0, 0, 0, 0.90); 
+    text-align: center;
+    width: 90%;
+}
+
+.hero h3 {
+    margin-bottom: 10px;
+    font-size: 3rem;
+}
+
+.klasaProd {
+    padding: 60px 5%; 
+    background-color: #f4f4f4;
+    min-height: 100vh;
+}
+
+.tabelaNdeshjet {
+    text-align: center;
+    color: #080853;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    text-transform: uppercase;
+    position: relative;
+}
+
+/* search bar */
+.formulariTeDhenat {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.formulariTeDhenat:focus {
+    border-color: #080853;
+}
+.tabela { 
+    background: white; 
+    padding: 20px; 
+    border-radius: 15px; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08); 
+    margin-bottom: 50px; 
+    overflow-x: auto; 
+}
+.tabela-rez { 
+    width: 100%; 
+    border-collapse: 
+    collapse; 
+}
+.tabela-rez th { 
+    text-align: left; 
+    padding: 15px; 
+    border-bottom: 2px solid #080853; 
+    color: #080853; 
+}
+.tabela-rez td { 
+    padding: 15px; 
+    border-bottom: 1px solid #eee; 
+}
+.ekipi-favorit { 
+    background-color: #eef2ff; 
+    font-weight: bold; 
+}
+
+.produktContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.katroriProd {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    border-bottom: 4px solid #080853;
+}
+
+.katroriProd:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.infoProd {
+    padding: 25px;
+    text-align: center;
+}
+
+.titulliProd {
+    font-size: 1.3rem;
+    color: #080853;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.cmimiProd {
+    font-size: 2.2rem;
+    color: #e63946;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.bliTani {
+    background-color: #080853;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: background 0.3s ease;
+    width: 100%;
+    text-transform: uppercase;
+}
+
+.bliTani:hover {
+    background-color: #1a1a7a;
+}
+
+/* popup */
+.popUp {
+    display: none; 
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.85); 
+    z-index: 9999; 
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.popUp-permbajtje {
+    background-color: white;
+    width: 100%;
+    max-width: 600px;
+    border-radius: 15px;
+    position: relative;
+    padding: 30px;
+    animation: zoomIn 0.3s ease;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.mbyllPopUp {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 35px;
+    cursor: pointer;
+    color: #333;
+    transition: color 0.2s;
+}
+
+.mbyllPopUp:hover {
+    color: #e63946;
+}
+
+/*detajet */
+.popUp-detaje h2 {
+    color: #080853;
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    border: 1px solid #eee;
+}
+
+.info-grid p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #444;
+}
+
+.info-grid strong {
+    color: #080853;
+    display: block;
+    margin-bottom: 3px;
+}
+
+/* setet mrena detajeve */
+.tabela-setet {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.tabela-setet th {
+    background-color: #080853;
+    color: white;
+    padding: 12px;
+    font-size: 0.9rem;
+}
+
+.tabela-setet td {
+    padding: 15px;
+    border: 1px solid #eee;
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #e63946;
+}
+
+/* responsive */
+@media (max-width: 768px) {
+    .hero h3 { font-size: 2.2rem; }
+    .info-grid { grid-template-columns: 1fr; }
+    .popUp-permbajtje { padding: 20px; width: 95%; }
+    .klasaProd { padding: 40px 15px; }
+}
