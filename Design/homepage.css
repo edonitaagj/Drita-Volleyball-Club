@@ -40,7 +40,7 @@
     text-align: center;
 }
 .ndeshja-fundit {
-    background: white;
+    background: aliceblue;
     padding: 1px 5px 40px 5px; 
     border-radius: 12px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
@@ -183,6 +183,7 @@ button.img-button:hover img {
     background-color: rgb(11, 11, 113);;
 }
 .num1 {
+    
     background-image: url(../images/vollejboll.jpg) ;
     background-size: cover;
     background-position: center 25%; 
@@ -230,6 +231,31 @@ letter-spacing: 1px;
 opacity: 0.8;
 margin-top: 5px;
 }
+
+body {
+    background-color: #050530 !important; 
+    
+}
+
+
+section, .grid, .num1 {
+    background-color: #050530 !important;
+    color: white !important;
+}
+
+
+.lajmi-card, .grid img{
+    background-color: #0a0a4d !important; 
+    border: 1px solid rgba(255, 180, 0, 0.2); 
+}
+
+
+h1{
+    color:#FFC107 !important;
+}
+  h3, h4, p{
+    color: white !important;
+}
 @media (max-width: 992px) {
     .skuadrat { gap: 60px; }
     .ndeshja { width: 80%; }
@@ -247,4 +273,90 @@ margin-top: 5px;
     .num1 { padding: 50px 20px; }
     .permbajtja { flex-direction: column; gap: 40px; }
     .item1 { flex-basis: 100%; width: 100%; }
+}
+.info-grid-modern {
+    padding: 60px 5%;
+    background-color: #f9f9f9; 
+}
+
+.grid-container {
+    display: flex;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.left-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.right-column {
+    flex: 1;
+}
+
+
+.info-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 5px;
+    height: 100%;
+    cursor: pointer;
+    background: #000;
+}
+
+.small-card { height: 250px; }
+.big-card { height: 520px; }
+
+.info-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.7; 
+    transition: 0.5s ease;
+}
+
+.info-card:hover img {
+    transform: scale(1.1);
+    opacity: 0.5;
+}
+
+
+.card-content {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    color: white;
+}
+
+.card-content h3 {
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 1px;
+}
+
+.link-btn {
+    color: #ffb400 ;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+    border-bottom: 2px solid transparent;
+    transition: 0.3s;
+}
+
+.info-card:hover .link-btn {
+   
+    border-bottom: 2px solid #ffb400;
+}
+
+
+@media (max-width: 850px) {
+    .grid-container {
+        flex-direction: column;
+    }
+    .big-card { height: 350px; }
 }
