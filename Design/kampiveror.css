@@ -126,7 +126,6 @@ header {
     font-weight: 600;
     transition: color 0.3s;
 }
-.nav-links a:not(.btn):hover { color: var(--accent-yellow); }
 .nav-btn { margin-left: 10px; }
 
 

@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
+
+
 //  menu ne responsive
     const menuIcon = document.getElementById("menu");
     const navLinks = document.getElementById("navLinks");
@@ -83,3 +85,4 @@ document.addEventListener('DOMContentLoaded', () => {
         observer.observe(counterSection);
     }
 });
+
