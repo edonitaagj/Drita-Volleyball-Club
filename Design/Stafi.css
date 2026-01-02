@@ -98,21 +98,30 @@ body {
     -webkit-text-stroke: 1.5px rgba(255,255,255,0.3);
 }
 
+footer {
+    margin-top: 60px; 
+    padding: 50px;   
+
+}
+
+
+
 .container {
     max-width: 100%;
-    padding: 20px 0;
+    padding: 20px 0 40px 0;
 }
 
 .slider {
     display: flex;
     gap: 25px;
     overflow-x: auto;
-    padding: 50px;
+    padding: 50px 50px 20px 50px;
+    margin-bottom: 0;
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
 }
 
-/* Scrollbar Styling */
+
 .slider::-webkit-scrollbar { height: 6px; }
 .slider::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); }
 .slider::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
