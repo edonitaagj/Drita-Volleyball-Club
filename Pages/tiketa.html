@@ -8,26 +8,52 @@
     <link rel="stylesheet" href="../Design/tiketa.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../Design/mainstyle.css">
 </head>
 <body>
-   
+   <header>
+            <a href="../Pages/homepage.html"><img src="../images/logo-drita.png" alt="Logo"></a>
+            
+            <nav class="nav-links" id="navLinks"> 
+                <a href="../Pages/homepage.html">Kryefaqja</a> 
+                <a href="../Pages/Historia.html">Historia</a>
+                <a href="../Pages/stafi.html">Stafi</a>
+                <a href="../Pages/lojtaret.html">Lojtarët</a>
+                <a href="../Pages/kampiveror.html">Kampi veror</a>
+                <a href="../Pages/tiketa.html">Tiketa</a>
+                <a href="../Pages/rezultatet.html">Rezultate</a>
+                <a href="../Pages/shop.html">Dyqani</a>
+                <a href="../Pages/sponsors.html">Sponzorët</a>
+                
+            </nav>
 
-    <!-- Hero Seksioni -->
+            <div class="menu" id="menu">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </header>
+
+   
     <section id="ticket-hero" class="ticket-hero">
+        <div class="parallax-bg"></div>
         <div class="hero-overlay"></div>
         <div class="container">
             <div class="ticket-hero-content">
+                
+                <h1 style="font-size: 70px; font-weight: 700;">PËRKRAH EKIPIN TONË</h1>
                 <h4>Sezoni 2024-2025</h4>
-                <h1>Përkrah Ekipin Tonë</h1>
-                <p>Bli tikatat tani dhe përjetoj emocionin e volejbollit në stadium! Ndez atmosferën me ne.</p>
-                <a href="#ticket-options" class="btn btn-yellow btn-large">
+                <br>
+                <p>Bli tiketat tani dhe përjetoj emocionin e volejbollit në stadium! Ndez atmosferën me ne.</p>
+                <br><a href="#ticket-options" class="btn btn-yellow btn-large">
                     <i class="fas fa-ticket-alt"></i> Shiko Opsionet
                 </a>
+                
             </div>
         </div>
     </section>
 
-    <!-- Informacione Rëndësishme -->
+   
     <section class="info-banner">
         <div class="container">
             <div class="info-grid">
@@ -56,7 +82,7 @@
         </div>
     </section>
 
-    <!-- Seksioni i Tiketave -->
+   
     <section id="ticket-options" class="section-pad">
         <div class="container">
             <div class="section-header text-center">
@@ -65,7 +91,7 @@
             </div>
 
             <div class="tickets-grid">
-                <!-- Tiketa e Vetme -->
+                
                 <div class="ticket-card">
                     <div class="ticket-header">
                         <h4>Tiketë e Vetme</h4>
@@ -80,7 +106,7 @@
                     <button class="btn-select" data-type="single">Zgjidh Këtë</button>
                 </div>
 
-                <!-- Abonimi -->
+               
                 <div class="ticket-card popular">
                     <div class="popular-badge">MË E POPULLARIZUAR</div>
                     <div class="ticket-header">
@@ -97,7 +123,7 @@
                     <button class="btn-select" data-type="season">Zgjidh Këtë</button>
                 </div>
 
-                <!-- Paketa Familjare -->
+                
                 <div class="ticket-card">
                     <div class="ticket-header">
                         <h4>Paketa Familjare</h4>
@@ -115,7 +141,7 @@
         </div>
     </section>
 
-    <!-- Formulari i Blerjes -->
+    
     <section id="checkout" class="section-pad bg-secondary">
         <div class="container">
             <div class="checkout-wrapper">
@@ -188,7 +214,55 @@
         </div>
     </section>
 
-    
+     <footer class="footer">
+  
+    <div class="container">
+
+        <div class="footer-col logo-col">
+            <img src="../Images/logo-drita.png" class="logo" alt="Klubi Drita">
+            <p>Klubi Drita është një klub profesionist voljebolli me qendër në Gjilan Kosovë.</p>
+
+            <div class="social">
+                <a href="https://www.facebook.com/kvdrita.m"><img src="../Images/facebook.png"></a>
+                <a href="https://www.instagram.com/kvdrita.m/"><img src="../Images/instagram.png"></a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h3>Lidhjet e Shpejta</h3>
+            <ul>
+                <li><a href="../Pages/homepage.html">Kryefaqja</a></li>
+                <li><a href="../Pages/Historia.html">Historia</a></li>
+                <li><a href="../Pages/stafi.html">Stafi</a></li>
+                <li><a href="../Pages/lojtaret.html">Lojtarët</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h3>Faqe të tjera</h3>
+            <ul>
+                <li><a href="../Pages/kampiveror.html">Kampi veror</a></li>
+                <li><a href="../Pages/rezultatet.html">Rezultate</a></li>
+                <li><a href="../Pages/shop.html">Dyqani</a></li>
+                <li><a href="../Pages/tiketa.html">Tiketa</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col kontakt">
+            <h3>Kontakti</h3>
+
+            <p>📍 Palestra sportive - Gjilan<br>Gjilan / Kosovë</p>
+            <p>📞 +383 49 150 014</p>
+            <p>✉️ klubidrita@gmail.com</p>
+        </div>
+
+    </div>
+
+    <div class="bottom-text">
+        Copyright © 2024. All rights reserved.
+    </div>
+   
+</footer>
 
     <script src="../Functions/kampiveror.js"></script>
     <script src="../Functions/tiketa.js"></script>

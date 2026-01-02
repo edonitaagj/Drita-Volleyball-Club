@@ -5,10 +5,7 @@
     font-family: Arial, sans-serif;
 }
 
-body, html {
-    overflow-x: hidden;
-    background-color: #eaeaec;
-}
+
 header {
     position: absolute;
     top: 0;
@@ -69,6 +66,158 @@ header img {
     transition: all 0.4s ease;
     border-radius: 2px;
 }
+.footer {
+  background: #001F3F; 
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+.footer .container {
+  width: 90%;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 48px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  align-items: flex-start;
+  flex-wrap: nowrap; 
+}
+
+
+.footer-col {
+  flex: 1 1 22%;
+  min-width: 220px;
+}
+
+
+.logo-col .logo {
+  width: 180px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.logo-col .brand-desc {
+  color: rgba(255,255,255,0.85);
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+
+.footer-col h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+}
+
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.footer-col ul li {
+  margin: 8px 0;
+}
+.footer-col ul li a {
+  color: rgba(255,255,255,0.9);
+  text-decoration: none;
+  opacity: 0.9;
+  font-size: 15px;
+}
+.footer-col ul li a:hover { opacity: 1; }
+
+
+.footer-col.kontakt p {
+  margin: 8px 0;
+  color: rgba(255,255,255,0.9);
+  font-size: 15px;
+}
+
+
+.social {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+.social a img {
+  display:block;
+  width: 50px;
+  height: 50px;
+  border-radius: 6px;
+  object-fit: contain;
+  padding: 6px;
+   
+}
+
+
+.bottom-text {
+  text-align: center;
+  margin-top: 30px;
+  padding-top: 18px;
+  font-size: 14px;
+  opacity: 0.75;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+/*Responsive per footer*/
+@media (max-width: 1024px) {
+  .footer .container {
+    flex-wrap: wrap;
+    gap: 28px;
+  }
+  
+  .footer-col { flex: 1 1 45%; }
+}
+
+
+@media (max-width: 768px) {
+  .footer .container {
+    display: flex;
+    flex-direction: column;   
+    align-items: stretch;
+    gap: 24px;
+    padding: 28px 20px;
+  }
+
+  .footer-col {
+    width: 100%;
+    min-width: 100%;
+    flex: 0 0 auto;
+  }
+
+ 
+  .logo-col { text-align: center; }
+  .logo-col .brand-desc { margin: 0 auto 12px; max-width: 520px; text-align: center; }
+
+  
+  .footer-col h3 { text-align: left; margin-left: 8px; }
+
+  
+  .footer-col ul, .footer-col.kontakt p {
+    text-align: left;
+    margin-left: 8px;
+  }
+
+ 
+  .social { justify-content: center; margin-top: 18px; }
+  .social a img { width: 44px; height: 44px; padding: 8px; border-radius: 8px; }
+
+  .bottom-text { padding: 20px 10px; font-size: 15px; }
+}
+
+
+@media (max-width: 380px) {
+  .footer .container { padding: 20px 14px; gap: 18px; }
+  .footer-col h3 { font-size: 17px; }
+  .footer-col ul li a, .footer-col.kontakt p { font-size: 15px; }
+}
+
+/*Responsive per header*/
 @media screen and (max-width: 764px) {
     header {
         padding: 20px 25px;

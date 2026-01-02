@@ -4,6 +4,56 @@
     --accent: #ffcc00;
     --glass: rgba(255, 255, 255, 0.05);
 }
+#hero {
+    height: 90vh;
+    min-height: 650px;
+    position: relative;
+    margin-top: -70px;
+    overflow: hidden;
+}
+
+
+.parallax-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?q=80&w=2000&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+}
+
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(0,18,51,0.95) 0%,
+        rgba(0,18,51,0.7) 60%,
+        rgba(0,18,51,1) 100%
+    );
+    z-index: 2;
+}
+
+.hero-container {
+    position: relative;
+    z-index: 3;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding-left: 80px;
+}
+
+.hero-content {
+    max-width: 600px;
+    color: white;
+}
+
+.hero-content h3 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+   
+}
 
 body {
     margin: 0;
@@ -16,7 +66,7 @@ body {
 .bg-voley {
     position: fixed;
     top: 0; left: 0; width: 100%; height: 100%;
-    /* Kam vendosur nje foto tjeter background qe i pershtatet me shume stafit/menaxhimit, pak me "serioze" */
+   
     background: linear-gradient(rgba(0,18,46,0.90), rgba(0,18,46,0.95)), 
                 url('https://images.unsplash.com/photo-1526676037777-05a232554f77?q=80&w=2070&auto=format&fit=crop');
     background-size: cover;
@@ -25,13 +75,13 @@ body {
 }
 
 .header {
-    height: 300px;
+    height: 600px;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    position: relative;
+    position: absolute;
+    inset: 0;
 }
 
 .header h1 {
@@ -44,7 +94,7 @@ body {
 
 .header h1 span {
     display: block;
-    color: transparent;
+    color: #FFC107;
     -webkit-text-stroke: 1.5px rgba(255,255,255,0.3);
 }
 
