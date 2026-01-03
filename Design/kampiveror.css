@@ -80,8 +80,8 @@ p { color: var(--text-muted); }
 
 .btn-yellow { background-color: var(--accent-yellow); color: var(--bg-main); }
 .btn-yellow:hover { background-color: #e0a800; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3); }
-.btn-green { background-color: var(--accent-green); color: white; }
-.btn-green:hover { background-color: #218838; }
+
+
 .btn-large { padding: 15px 40px; font-size: 1rem; }
 
 
