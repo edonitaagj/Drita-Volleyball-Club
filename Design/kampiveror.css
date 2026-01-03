@@ -141,6 +141,8 @@ header {
 }
 .hero-empty-space { flex: 1; } 
 
+
+
 .hero-content h4 { color: var(--accent-yellow); text-transform: uppercase; margin-bottom: 10px; }
 .hero-content h1 { font-size: 3.8rem; line-height: 1.2; margin-bottom: 25px; }
 .hero-content p { font-size: 1.15rem; margin-bottom: 35px; opacity: 0.9; }
@@ -275,8 +277,9 @@ textarea.form-control { resize: vertical; height: 100px; }
 footer { padding: 30px 0; background: var(--bg-main); border-top: 1px solid var(--border-color); margin-top: 60px; }
 
 .hero-title {
-    font-size: 3.8rem;
-    font-weight: 700;
+     font-size: 3.5rem;
+    font-weight: 700; 
+    
 }
 
  @media (max-width: 1100px) {
