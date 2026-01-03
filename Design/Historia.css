@@ -46,42 +46,48 @@ body {
     text-transform: uppercase;
 }
 
+
 .hero-history {
+    position: relative;
     min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.header {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 20px;
+    width: 100%;
+    z-index: 10;
 }
 
-.sub-title {
-    background: var(--accent-yellow);
-    color: var(--bg-dark);
-    padding: 8px 25px;
-    font-weight: 800;
+.header h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(50px, 10vw, 120px); 
+    margin: 0;
     text-transform: uppercase;
-    letter-spacing: 5px;
-    margin-bottom: 25px;
+    color: white;
+}
+
+
+.header h1 span {
+    display: block;
+    color: #ffcc00; 
+    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.3);
+}
+
+
+.sub-title {
+    margin-bottom: 20px;
     transform: skew(-15deg);
     display: inline-block;
 }
 
-.hero-history h1 {
-    font-family: 'Oswald';
-    font-size: clamp(60px, 12vw, 160px);
-    margin: 0;
-    line-height: 0.8;
-    text-transform: uppercase;
-    color: var(--white);
-}
-
-.hero-history h1 span {
-    color: transparent;
-    -webkit-text-stroke: 2px var(--accent-yellow);
-    display: block;
-}
 
 .timeline-wrapper {
     position: relative;

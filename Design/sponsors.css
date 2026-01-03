@@ -79,21 +79,30 @@ body {
 }
 
 .header {
-    height: 600px;
-    display: flex;              
-    align-items: center;        
-    justify-content: center;    
-    text-align: center;
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center;   
+    text-align: center;
+    z-index: 10;
 }
+
+
+
+
 .header h1 {
-    color:white;
     font-family: 'Oswald', sans-serif;
-    transform: uppercase;
+    font-size: clamp(45px, 8vw, 90px);
     margin: 0;
-    line-height: 0.9;
+    text-transform: uppercase;
+    color: white;
 }
+ 
+
 
 .header .outline-text {
     display: block;
@@ -102,6 +111,12 @@ body {
     -webkit-text-stroke: 1px rgba(255, 255, 255, 0.6);
     font-weight: 700;
     letter-spacing: 2px;
+}
+
+.header h1 span {
+    display: block;
+    color: #FFC107; 
+    -webkit-text-stroke: 1.5px rgba(255,255,255,0.3); 
 }
 
 .header .main-text {
@@ -113,18 +128,22 @@ body {
     margin-top: -10px;
 }
 
+
 .notice-box {
-    margin-top: 20px;
-    background: rgba(255, 255, 255, 0.1);
-    padding: 8px 20px;
+    margin-top: 25px; 
+    background: rgba(255, 255, 255, 0.08);
+    padding: 10px 25px;
     border-radius: 50px;
     font-size: 14px;
-    color: #ddd;
+    color: #eee;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    display: flex;
+    backdrop-filter: blur(5px);
+    display: inline-flex;
     align-items: center;
     gap: 10px;
+    animation: fadeIn 1.5s ease-out; 
 }
+
 .notice-box i { color: var(--accent); }
 
 .sponsor-container {
