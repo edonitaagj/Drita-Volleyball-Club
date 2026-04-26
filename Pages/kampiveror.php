@@ -136,3 +136,74 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <i class="fas fa-check-circle"></i> <?= $success_msg ?>
                     </div>
                 <?php endif; ?>
+                <form id="kampForm" action="<?= htmlspecialchars($_SERVER["PHP_SELF"]); ?>#registration" method="post">
+                    
+                    <div class="form-section">
+                        <h4 class="form-header">Të dhënat e Atletit</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="emri">Emri i Plotë</label>
+                                <input type="text" id="emri" name="emri" class="form-control" value="<?= isset($emri) ? $emri : '' ?>" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="mosha">Mosha (15-18)</label>
+                                <input type="number" id="mosha" name="mosha" class="form-control" min="15" max="18" value="<?= isset($mosha) ? $mosha : '' ?>" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4 class="form-header">Kontakti i Prindit</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="parent_name">Emri i Prindit</label>
+                                <input type="text" id="parent_name" name="parent_name" class="form-control" value="<?= isset($parent_name) ? $parent_name : '' ?>" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" class="form-control" value="<?= isset($email) ? $email : '' ?>" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Numri i Telefonit</label>
+                                <input type="tel" id="phone" name="phone" class="form-control" placeholder="+383 44..." required>
+                            </div>
+                            <div class="form-group">
+                                <label for="emergency_contact">Kontakti Emergjent *</label>
+                                <input type="text" id="emergency_contact" name="emergency_contact" class="form-control" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4 class="form-header">Informacione Sportive</h4>
+                        <div class="form-group">
+                            <label for="skill_level">Niveli i Lojës *</label>
+                            <select id="skill_level" name="skill_level" class="form-control" required>
+                                <option value="">Zgjidhni nivelin...</option>
+                                <option value="fillestar">Fillestar</option>
+                                <option value="mesatar">Mesatar</option>
+                                <option value="avancuar">Avancuar</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="terms" name="terms" required>
+                            <label for="terms">Pranoj kushtet e pjesëmarrjes. *</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-submit-block">Përfundo Regjistrimin</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <?php require_once '../includes/footer.php'; ?>
+    <script src="../Functions/kampiveror.js"></script>
+    <script src="../Functions/homepagejs.js"></script>
+</body>
+</html>
