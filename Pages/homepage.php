@@ -1,3 +1,61 @@
+<?php
+$pageTitle = 'Kryefaqja';
+$extraCss  = ['homepage.css'];
+$extraJs   = ['homepagejs.js'];
+require_once '../includes/header.php';
+
+// ===== LOGJIKA PHP =====
+
+// Variabla globale
+$club_name    = 'KV Drita';
+$founded_year = 1951;
+
+// Statistikat - associative array
+$stats = [
+    'NDESHJE TË FITUARA'    => ['numri' => 11, 'ikona' => 'fa-futbol'],
+    'KAMPIONATE TË FITUARA' => ['numri' => 3,  'ikona' => 'fa-trophy'],
+    'KUPA TË KOSOVËS'       => ['numri' => 9,  'ikona' => 'fa-medal'],
+];
+
+// Ndeshja e fundit - multidimensional array
+$ndeshja = [
+    'home'      => 'KV DRITA',
+    'away'      => 'KV FERIZAJI',
+    'home_logo' => '../images/logo-drita.png',
+    'away_logo' => '../images/ferizaj-logo.png',
+    'setet'     => [
+        ['home' => 25, 'away' => 18],
+        ['home' => 22, 'away' => 25],
+        ['home' => 25, 'away' => 20],
+        ['home' => 25, 'away' => 23],
+    ],
+];
+
+// Kalkulim automatik
+$home_sete = 0; $away_sete = 0;
+foreach ($ndeshja['setet'] as $set) {
+    if ($set['home'] > $set['away']) $home_sete++;
+    else $away_sete++;
+}
+
+// Abonimi - validim email me RegEx
+$abonim_msg = '';
+$abonim_err = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['abonim_email'])) {
+    $email = trim($_POST['abonim_email']);
+    if (!preg_match('/^[\w\.\-]+@[\w\.\-]+\.\w{2,}$/', $email)) {
+        $abonim_err = "❌ Email i pavlefshëm!";
+    } else {
+        setcookie('abonim_email', $email, time() + 30 * 24 * 3600, '/');
+        $_SESSION['abonim'] = $email;
+        $abonim_msg = "✅ U abonuat me sukses!";
+    }
+}
+$saved_email = $_COOKIE['abonim_email'] ?? '';
+?>
+
+
+
 <!DOCTYPE html>
 <html lang="sq">
 <head>
