@@ -28,7 +28,7 @@ if (!isset($_COOKIE['kv_visited'])) {
             </span>
             
             <?php if ($_SESSION['user']['role'] === 'admin'): ?>
-                <a href="../Pages/admin-dashboard.php" style="color:#FFD700;">⚙ Dashboard</a>
+                <a href="../Pages/dashboard.php" style="color:#FFD700;">⚙ Dashboard</a>
             <?php elseif ($_SESSION['user']['role'] === 'fan'): ?>
                 <a href="../Pages/fan-dashboard.php" style="color:#FFD700;">⭐ Dashboard</a>
             <?php else: ?>
