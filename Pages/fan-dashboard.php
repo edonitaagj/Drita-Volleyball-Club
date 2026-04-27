@@ -25,3 +25,40 @@ $nivelet = [
     4 => ['emri' => 'Fan Legjendar', 'xp_min' => 2000, 'zbritja' => 20, 'ngjyra' => '#ff9f43', 'ikon' => '🏆'],
     5 => ['emri' => 'Fan VIP',       'xp_min' => 4000, 'zbritja' => 25, 'ngjyra' => '#a29bfe', 'ikon' => '💎'],
 ];
+$sessionDefaults = [
+    'fan_xp'       => $user['xp'],
+    'fan_yjet'     => $user['yjet'],
+    'fan_nivel'    => $user['nivel'],
+    'fan_cart'     => [],
+    'fan_porosite' => [],
+    'fan_tiketa'   => [],
+    'fan_bonuset'  => 0,
+];
+foreach ($sessionDefaults as $key => $default) {
+    if (!isset($_SESSION[$key])) $_SESSION[$key] = $default;
+}
+
+$xp      = (int)$_SESSION['fan_xp'];
+$yjet    = (int)$_SESSION['fan_yjet'];
+$nivel   = $_SESSION['fan_nivel'];
+$zbritja = $nivelet[$yjet]['zbritja'];
+$bonuset = $_SESSION['fan_bonuset'];
+
+
+$produktet = [
+    ['id' => 1,  'emri' => 'Fanellë Drita Home',    'cmimi' => 35.00, 'foto' => 'flannel',       'kategori' => 'Fanella'],
+    ['id' => 2,  'emri' => 'Pantallona Home',        'cmimi' => 20.00, 'foto' => 'shorts',        'kategori' => 'Veshje'],
+    ['id' => 3,  'emri' => 'Fanellë Drita Away',     'cmimi' => 40.00, 'foto' => 'flannelDrita2', 'kategori' => 'Fanella'],
+    ['id' => 4,  'emri' => 'Pantallona Away',        'cmimi' => 30.00, 'foto' => 'shortsDrita2',  'kategori' => 'Veshje'],
+    ['id' => 5,  'emri' => 'Bluzë Drita',            'cmimi' => 12.00, 'foto' => 'blouseDrita2',  'kategori' => 'Veshje'],
+    ['id' => 6,  'emri' => 'Duks Drita',             'cmimi' => 30.00, 'foto' => 'hoodie',        'kategori' => 'Veshje'],
+    ['id' => 7,  'emri' => 'Xhaketë Drita',          'cmimi' => 40.00, 'foto' => 'jacket',        'kategori' => 'Veshje'],
+    ['id' => 8,  'emri' => 'Kapelë Drita',           'cmimi' => 5.00,  'foto' => 'cap',           'kategori' => 'Aksesor'],
+    ['id' => 9,  'emri' => 'Duks i kaltër Drita',   'cmimi' => 40.00, 'foto' => 'hoodieDrita2',  'kategori' => 'Veshje'],
+    ['id' => 10, 'emri' => 'Jelek Drita',            'cmimi' => 35.00, 'foto' => 'pufferJacket',  'kategori' => 'Veshje'],
+    ['id' => 11, 'emri' => 'Çantë shpine Drita',     'cmimi' => 25.00, 'foto' => 'backpack',      'kategori' => 'Aksesor'],
+    ['id' => 12, 'emri' => 'Qorape sportive',        'cmimi' => 7.00,  'foto' => 'socks',         'kategori' => 'Aksesor'],
+    ['id' => 13, 'emri' => 'Mbajtëse çelësash',      'cmimi' => 5.00,  'foto' => 'keychain',      'kategori' => 'Aksesor'],
+    ['id' => 14, 'emri' => 'Shishe Uji Sportive',    'cmimi' => 6.00,  'foto' => 'waterbottle',   'kategori' => 'Aksesor'],
+    ['id' => 15, 'emri' => 'Mbështjellëse telefoni', 'cmimi' => 3.00,  'foto' => 'phonecase',     'kategori' => 'Aksesor'],
+];
