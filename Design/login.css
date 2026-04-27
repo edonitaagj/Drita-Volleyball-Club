@@ -1,0 +1,218 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+/* ── CSS VARIABLES ── */
+:root {
+  --blu:    #020d1a;
+  --blu2:   #0a1f3a;
+  --accent: #1e6fc5;
+  --gold:   #FFD700;
+  --white:  #f0f6ff;
+  --muted:  #7a8fa8;
+  --card:   #071426;
+  --border: rgba(255, 215, 0, 0.15);
+  --green:  #26c676;
+  --red:    #ff4757;
+}
+
+/* ── BASE ── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--blu);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── BACKGROUND EFEKTET ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 40%, rgba(30,111,197,.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 70%, rgba(255,215,0,.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,215,0,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,215,0,.025) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+}
+
+/* ── DEKORACIONET ── */
+.deco { position: fixed; border-radius: 50%; pointer-events: none; }
+
+.deco1 {
+  width: 450px; height: 450px;
+  top: -120px; right: -120px;
+  border: 1px solid rgba(255,215,0,.06);
+  background: radial-gradient(circle at 30% 30%, rgba(30,111,197,.1), transparent 60%);
+}
+
+.deco2 {
+  width: 300px; height: 300px;
+  bottom: -80px; left: -100px;
+  border: 1px solid rgba(255,215,0,.05);
+  background: radial-gradient(circle, rgba(255,215,0,.05), transparent 60%);
+}
+
+/* ── LAYOUT ── */
+.wrap {
+  display: flex;
+  width: 100%;
+  max-width: 980px;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  position: relative;
+  z-index: 1;
+  gap: 60px;
+}
+
+/* ── BRANDING (ana e majtë) ── */
+.brand {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.brand-logo { display: flex; align-items: center; gap: 14px; }
+
+.lc {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1e6fc5, #0a3d6b);
+  border: 2px solid rgba(255,215,0,.4);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', cursive;
+  font-size: 18px; color: var(--gold);
+  letter-spacing: 1px; flex-shrink: 0;
+}
+
+.bn { font-family: 'Bebas Neue', cursive; font-size: 30px; letter-spacing: 3px; line-height: 1; }
+.bs { font-size: 11px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+
+.brand-h {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 54px; letter-spacing: 2px;
+  line-height: 1.05; color: var(--white);
+}
+.brand-h span { color: var(--gold); }
+
+.brand-p { font-size: 15px; color: var(--muted); line-height: 1.7; max-width: 340px; }
+
+.stats { display: flex; gap: 28px; }
+.st-n { font-family: 'Bebas Neue', cursive; font-size: 30px; color: var(--gold); line-height: 1; }
+.st-l { font-size: 11px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+
+.stars-deco { display: flex; gap: 4px; align-items: center; }
+.sd { color: var(--gold); font-size: 15px; }
+
+/* ── CARD (forma) ── */
+.card {
+  width: 100%; max-width: 420px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 36px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.5);
+  flex-shrink: 0;
+}
+
+/* ── TABS (Login / Regjistrohu) ── */
+.tabs {
+  display: flex; gap: 4px;
+  background: rgba(255,255,255,.04);
+  border-radius: 10px; padding: 4px;
+  margin-bottom: 28px;
+}
+
+.tb {
+  flex: 1; padding: 9px;
+  border: none; border-radius: 7px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: all .2s;
+  color: var(--muted); background: transparent;
+}
+.tb.active { background: var(--accent); color: #fff; }
+
+/* ── FORM GROUPS ── */
+.fg { margin-bottom: 15px; }
+
+.fg label {
+  display: block;
+  font-size: 11px; color: var(--muted);
+  margin-bottom: 6px;
+  letter-spacing: 1px; text-transform: uppercase;
+}
+
+.fg input {
+  width: 100%;
+  padding: 12px 14px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,215,0,.15);
+  border-radius: 8px;
+  color: var(--white);
+  font-size: 14px; font-family: 'DM Sans', sans-serif;
+  outline: none; transition: border-color .2s;
+}
+.fg input:focus { border-color: var(--accent); }
+
+/* ── ALERTET ── */
+.alert {
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+.ae { background: rgba(255,71,87,.08);  border: 1px solid rgba(255,71,87,.25);  color: var(--red);   }
+.ao { background: rgba(38,198,118,.08); border: 1px solid rgba(38,198,118,.25); color: var(--green); }
+.ai { background: rgba(30,111,197,.08); border: 1px solid rgba(30,111,197,.2);  color: #64b5f6;      }
+
+/* ── BUTONI KRYESOR ── */
+.btn-s {
+  width: 100%; padding: 13px;
+  border: none; border-radius: 10px;
+  background: linear-gradient(135deg, #1e6fc5, #1352a0);
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px; font-weight: 700;
+  cursor: pointer; transition: all .2s;
+  margin-top: 8px; letter-spacing: .5px;
+}
+.btn-s:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(30,111,197,.4); }
+
+/* ── KUTIA E KREDENCIALEVE ── */
+.cbox {
+  margin-top: 20px; padding: 14px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,215,0,.1);
+}
+.ct { font-size: 10px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; text-align: center; margin-bottom: 10px; }
+.cg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ci { background: rgba(255,215,0,.05); border: 1px solid rgba(255,215,0,.12); border-radius: 7px; padding: 9px 11px; }
+.cr { font-size: 10px; color: var(--gold); font-weight: 700; letter-spacing: 1px; margin-bottom: 3px; }
+.cv { font-size: 12px; color: var(--muted); font-family: monospace; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 680px) {
+  .brand { display: none; }
+  .wrap  { justify-content: center; }
+}
