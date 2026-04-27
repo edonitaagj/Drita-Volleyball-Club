@@ -232,3 +232,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+$xp = (int)$_SESSION['fan_xp'];
+foreach ($nivelet as $y => $n) {
+    if ($xp >= $n['xp_min']) {
+        $yjet  = $y;
+        $nivel = $n['emri'];
+    }
+}
+$_SESSION['fan_yjet']  = $yjet;
+$_SESSION['fan_nivel'] = $nivel;
+$zbritja               = $nivelet[$yjet]['zbritja'];
+
+// ── LLOGARIT SHPORTËN ──────────────────────────────────────────
+$cart_items  = $_SESSION['fan_cart'] ?? [];
+$cart_total  = array_reduce($cart_items, fn($c, $i) => $c + ($i['cmimi_final'] * $i['sasia']), 0);
+$cart_count  = array_reduce($cart_items, fn($c, $i) => $c + $i['sasia'], 0);
+$zbritje_bonus = ($bonuset >= 5 && $cart_total > 0) ? $cart_total * 0.20 : 0;
+
+$activeSection = $_GET['s'] ?? 'home';
+
+// ── PROGRES XP ────────────────────────────────────────────────
+$nextLevel       = isset($nivelet[$yjet + 1]) ? $nivelet[$yjet + 1]['xp_min'] : $nivelet[$yjet]['xp_min'];
+$currentLevelMin = $nivelet[$yjet]['xp_min'];
+$progress        = $nextLevel > $currentLevelMin
+    ? min(100, (($xp - $currentLevelMin) / ($nextLevel - $currentLevelMin)) * 100)
+    : 100;
+?>
