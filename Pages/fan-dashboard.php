@@ -70,3 +70,47 @@ $ndeshjet = [
 // ── PLACEHOLDER PËR IMAZHE ────────────────────────────────────
 define('IMG_PLACEHOLDER', "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22200%22><rect fill=%22%231a2538%22 width=%22300%22 height=%22200%22/><text fill=%22%237a8fa8%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2216%22>No Image</text></svg>");
 define('IMG_PLACEHOLDER_SMALL', "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2250%22 height=%2250%22><rect fill=%22%231a2538%22 width=%2250%22 height=%2250%22/></svg>");
+$msg             = '';
+$msgType         = 'info';
+$showPaymentModal = false;
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $action = $_POST['action'] ?? '';
+
+    // 1. Shto në shportë
+    if ($action === 'shto_cart') {
+        $pid   = (int)$_POST['produkt_id'];
+        $sasia = (int)($_POST['sasia'] ?? 1);
+
+        foreach ($produktet as $p) {
+            if ($p['id'] !== $pid) continue;
+
+            $cmimi_final = round($p['cmimi'] * (1 - $zbritja / 100), 2);
+            $found = false;
+
+            foreach ($_SESSION['fan_cart'] as &$item) {
+                if ($item['id'] === $pid) {
+                    $item['sasia'] += $sasia;
+                    $found = true;
+                    break;
+                }
+            }
+            unset($item);
+
+            if (!$found) {
+                $_SESSION['fan_cart'][] = [
+                    'id'              => $pid,
+                    'emri'            => $p['emri'],
+                    'foto'            => $p['foto'],
+                    'cmimi_origjinal' => $p['cmimi'],
+                    'cmimi_final'     => $cmimi_final,
+                    'sasia'           => $sasia,
+                    'kategori'        => $p['kategori'],
+                ];
+            }
+
+            $msg     = "✅ {$p['emri']} u shtua në shportë!";
+            $msgType = 'success';
+            break;
+        }
+    }
