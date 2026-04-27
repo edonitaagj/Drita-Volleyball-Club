@@ -114,3 +114,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             break;
         }
     }
+      if ($action === 'perditeso_sasi') {
+        $idx      = (int)$_POST['cart_idx'];
+        $sasia_re = (int)$_POST['sasia_re'];
+
+        if (isset($_SESSION['fan_cart'][$idx])) {
+            if ($sasia_re > 0) {
+                $_SESSION['fan_cart'][$idx]['sasia'] = $sasia_re;
+            } else {
+                array_splice($_SESSION['fan_cart'], $idx, 1);
+            }
+        }
+    }
+
+    // 3. Fshi nga shporta
+    if ($action === 'fshi_cart') {
+        $idx = (int)$_POST['cart_idx'];
+        if (isset($_SESSION['fan_cart'][$idx])) {
+            $emri_produktit = $_SESSION['fan_cart'][$idx]['emri'];
+            array_splice($_SESSION['fan_cart'], $idx, 1);
+            $msg     = "🗑️ {$emri_produktit} u hoq nga shporta!";
+            $msgType = 'warning';
+        }
+    }
+
+    // 4. Pastro shportën
+    if ($action === 'pastro_cart') {
+        $_SESSION['fan_cart'] = [];
+        $msg     = "Shporta u pastrua!";
+        $msgType = 'info';
+    }
