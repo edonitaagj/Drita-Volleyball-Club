@@ -53,48 +53,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['abonim_email'])) {
 }
 $saved_email = $_COOKIE['abonim_email'] ?? '';
 ?>
-
-
-
 <!DOCTYPE html>
 <html lang="sq">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KV Drita - Kryefaqja</title>
-     <link rel="icon" type="image/png" href="../images/logo-drita.png">
+    <title>KV Drita - Projekti</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"> 
     <link rel="stylesheet" href="../Design/mainstyle.css"> <link rel="stylesheet" href="../Design/homepage.css">  </head>
 <body>
-
     <section class="videoja">
         <video class="video-background" autoplay muted loop playsinline>
             <source src="../images/DRITAvideo.mp4" type="video/mp4">
             Your browser does not support the video.
         </video>
-
-        <header>
-            <a href="../Pages/homepage.html"><img src="../images/logo-drita.png" alt="Logo"></a>
-            
-            <nav class="nav-links" id="navLinks"> 
-                <a href="../Pages/homepage.html">Kryefaqja</a> 
-                <a href="../Pages/Historia.html">Historia</a>
-                <a href="../Pages/stafi.html">Stafi</a>
-                <a href="../Pages/lojtaret.html">Lojtarët</a>
-                <a href="../Pages/kampiveror.html">Kampi veror</a>
-                <a href="../Pages/tiketa.html">Tiketa</a>
-                <a href="../Pages/rezultatet.html">Rezultate</a>
-                <a href="../Pages/shop.html">Dyqani</a>
-                <a href="../Pages/sponsors.html">Sponzorët</a>
-                
-            </nav>
-
-            <div class="menu" id="menu">
-                <div class="line1"></div>
-                <div class="line2"></div>
-                <div class="line3"></div>
-            </div>
-        </header>
 
         <div class="tekst-video">
             <h1>PËR DRITËN KAMPION</h1> 
@@ -122,11 +94,26 @@ $saved_email = $_COOKIE['abonim_email'] ?? '';
         </div>
         <div class="div3">
             <div class="inner-grid">
-                <div class="drita3">
-                    <h3>Abonimi</h3>
-                    <input type="email" placeholder="Informohuni të parët" class="email-input">
-                    <button class="btn-bashkohu">Bashkohu</button>
-                </div>
+                <!-- ABONIMI - zëvendëso div-in e abonimit -->
+<div class="drita3">
+    <h3>Abonimi</h3>
+    <?php if ($abonim_msg): ?>
+        <p style="color:#4CAF50;font-weight:bold"><?= $abonim_msg ?></p>
+    <?php elseif ($abonim_err): ?>
+        <p style="color:red"><?= $abonim_err ?></p>
+    <?php endif; ?>
+    <?php if (isset($_SESSION['abonim'])): ?>
+        <p style="color:#FFD700">✅ Abonuar: <?= htmlspecialchars($_SESSION['abonim']) ?></p>
+    <?php else: ?>
+        <form method="POST">
+            <input type="text" name="abonim_email"
+                   placeholder="Informohuni të parët"
+                   class="email-input"
+                   value="<?= htmlspecialchars($saved_email) ?>">
+            <button class="btn-bashkohu" type="submit">Bashkohu</button>
+        </form>
+    <?php endif; ?>
+</div>
                 <img src="../images/drita2.jpeg" alt="Foto Drita 4">
             </div>
         </div>
@@ -156,28 +143,14 @@ $saved_email = $_COOKIE['abonim_email'] ?? '';
 
     <section class="num1">
         <div class="permbajtja">
-            <div class="item1">
-                <i class="ikona fa-solid fa-user-check"></i> <div class="numri">1951</div> 
-                <div class="pershkrimi">Prej</div>
-            </div>
-            
-            <div class="item1">
-                <i class="ikona fa-solid fa-handshake"></i>
-                <div class="numri">11</div> 
-                <div class="pershkrimi">NDESHJE TË FITUARA</div>
-            </div>
-
-            <div class="item1">
-                <i class="ikona fa-solid fa-volleyball-ball"></i>
-                <div class="numri">3</div>
-                <div class="pershkrimi">KAMPIONATE TË FITUARA</div>
-            </div>
-            
-            <div class="item1">
-                <i class="ikona fa-solid fa-trophy"></i>
-                <div class="numri">9</div>
-                <div class="pershkrimi">KUPA TË KOSOVËS</div>
-            </div>
+            <!-- STATISTIKAT - zëvendëso tre divat statike -->
+<?php foreach ($stats as $label => $data): ?>
+    <div class="item1">
+        <i class="ikona fa-solid <?= $data['ikona'] ?>"></i>
+        <div class="numri"><?= $data['numri'] ?></div>
+        <div class="pershkrimi"><?= $label ?></div>
+    </div>
+<?php endforeach; ?>
         </div>
     </section>
 
@@ -195,7 +168,7 @@ $saved_email = $_COOKIE['abonim_email'] ?? '';
                 <img src="../Images/Dyqani.png" alt="Dyqani">
                 <div class="card-content">
                     <h3>DRITA SHOP</h3>
-                    <a href="../Pages/shop.html" class="link-btn">SHIKO PRODUKTET →</a>
+                    <a href="../Pages/shop.php" class="link-btn">SHIKO PRODUKTET →</a>
                 </div>
             </div>
 
@@ -203,7 +176,7 @@ $saved_email = $_COOKIE['abonim_email'] ?? '';
                 <img src="../Images/Screenshot 2026-01-02 011303.png" alt="Sponsoret">
                 <div class="card-content">
                     <h3>SPONSORËT TANË</h3>
-                    <a href="../Pages/sponsors.html" class="link-btn">MË SHUMË →</a>
+                    <a href="../Pages/sponsors.php" class="link-btn">MË SHUMË →</a>
                 </div>
             </div>
         </div>
@@ -213,62 +186,13 @@ $saved_email = $_COOKIE['abonim_email'] ?? '';
                 <img src="../Images/uclamen.jpg" alt="Ekipi">
                 <div class="card-content">
                     <h3>EKIPI I VOLEJBOLLIT</h3>
-                    <a href="../Pages/lojtaret.html" class="link-btn">MË SHUMË →</a>
+                    <a href="../Pages/lojtaret.php" class="link-btn">MË SHUMË →</a>
                 </div>
             </div>
         </div>
     </div>
 </section>
-    <footer class="footer">
-  
-    <div class="container">
-
-        <div class="footer-col logo-col">
-            <img src="../Images/logo-drita.png" class="logo" alt="Klubi Drita">
-            <p>Klubi Drita është një klub profesionist voljebolli me qendër në Gjilan Kosovë.</p>
-
-            <div class="social">
-                <a href="https://www.facebook.com/kvdrita.m"><img src="../Images/facebook.png"></a>
-                <a href="https://www.instagram.com/kvdrita.m/"><img src="../Images/instagram.png"></a>
-            </div>
-        </div>
-
-        <div class="footer-col">
-            <h3>Lidhjet e Shpejta</h3>
-            <ul>
-                <li><a href="../Pages/homepage.html">Kryefaqja</a></li>
-                <li><a href="../Pages/Historia.html">Historia</a></li>
-                <li><a href="../Pages/stafi.html">Stafi</a></li>
-                <li><a href="../Pages/lojtaret.html">Lojtarët</a></li>
-            </ul>
-        </div>
-
-        <div class="footer-col">
-            <h3>Faqe të tjera</h3>
-            <ul>
-                <li><a href="../Pages/kampiveror.html">Kampi veror</a></li>
-                <li><a href="../Pages/rezultatet.html">Rezultate</a></li>
-                <li><a href="../Pages/shop.html">Dyqani</a></li>
-                <li><a href="../Pages/tiketa.html">Tiketa</a></li>
-            </ul>
-        </div>
-
-        <div class="footer-col kontakt">
-            <h3>Kontakti</h3>
-
-            <p>📍 Palestra sportive - Gjilan<br>Gjilan / Kosovë</p>
-            <p>📞 +383 49 150 014</p>
-            <p>✉️ klubidrita@gmail.com</p>
-        </div>
-
-    </div>
-
-    <div class="bottom-text">
-        Copyright © 2024. All rights reserved.
-    </div>
-   
-</footer>
-    
+<?php require_once '../includes/footer.php'; ?>
     <script src="../Functions/homepagejs.js"></script>
 </body>
 
