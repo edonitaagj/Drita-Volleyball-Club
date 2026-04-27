@@ -11,31 +11,82 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../Design/mainstyle.css">
 </head>
+<?php
+$pageTitle = 'Tiketa';
+$extraCss  = ['tiketa.css', 'kampiveror.css'];
+$extraJs   = ['tiketa.js'];
+require_once '../includes/header.php';
+
+// Paketat - associative array
+$paketat = [
+    'single'   => ['titulli'=>'Tiketë e Vetme',    'cmimi'=>10,  'popular'=>false,
+                   'pershkrim'=>'Hyrje në një ndeshje, ulje e përgjithshme'],
+    'sezonal'  => ['titulli'=>'Abonimi Sezonal',    'cmimi'=>80,  'popular'=>true,
+                   'pershkrim'=>'Të gjitha ndeshjet, ulje VIP, parkim falas'],
+    'familjar' => ['titulli'=>'Paketa Familjare',   'cmimi'=>25,  'popular'=>false,
+                   'pershkrim'=>'2 të rritur + 2 fëmijë, 10% zbritje bufet'],
+];
+
+$errors  = [];
+$success = '';
+$bonusMsg = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $emri    = trim($_POST['emri']    ?? '');
+    $email   = trim($_POST['email']   ?? '');
+    $telefon = trim($_POST['telefon'] ?? '');
+    $sasia   = (int)($_POST['sasia']  ?? 0);
+    $paketa  = $_POST['paketa']        ?? '';
+
+    // VALIDIM 1: Email
+    if (!preg_match('/^[\w\.\-]+@[\w\.\-]+\.\w{2,}$/', $email)) {
+        $errors[] = "❌ Email i pavlefshëm!";
+    }
+    // VALIDIM 2: Telefoni format kosovar
+    if (!preg_match('/^\+3836[0-9]{7,8}$/', $telefon)) {
+        $errors[] = "❌ Numri duhet të fillojë me +3836... (p.sh +38344123456)";
+    }
+    // VALIDIM 3: Emri
+    if (!preg_match('/^[A-Za-zÀ-ž\s]{2,50}$/', $emri)) {
+        $errors[] = "❌ Emri i pavlefshëm (vetëm shkronja, 2-50 karaktere)";
+    }
+    if ($sasia < 1 || $sasia > 5) {
+        $errors[] = "❌ Sasia duhet të jetë 1-5!";
+    }
+    if (!isset($paketat[$paketa])) {
+        $errors[] = "❌ Zgjidhni një paketë!";
+    }
+
+    if (empty($errors)) {
+        $total  = $paketat[$paketa]['cmimi'] * $sasia;
+
+        // Sistemi i bonuseve për fan
+        if (!isset($_SESSION['bonuset'])) $_SESSION['bonuset'] = 0;
+        $_SESSION['bonuset'] += $sasia; // +1 bonus për çdo tiketë
+
+        $bonusThreshold = 5; // pas 5 bonuseve → zbritje 20%
+        if ($_SESSION['bonuset'] >= $bonusThreshold) {
+            $zbritje = $total * 0.20;
+            $total   = $total - $zbritje;
+            $bonusMsg = "🎉 Urime! Ke fituar zbritje 20%! Keni kursyer €" . number_format($zbritje, 2);
+            $_SESSION['bonuset'] = 0; // resetim pas zbritjes
+        }
+
+        $_SESSION['rezervim'] = [
+            'emri'   => $emri,
+            'email'  => $email,
+            'paketa' => $paketat[$paketa]['titulli'],
+            'sasia'  => $sasia,
+            'total'  => $total,
+        ];
+        setcookie('tiketa_email', $email, time() + 7 * 24 * 3600, '/');
+        $success = "✅ Rezervimi u krye! Total: €" . number_format($total, 2);
+    }
+}
+$savedEmail = $_COOKIE['tiketa_email'] ?? '';
+$bonusAktual = $_SESSION['bonuset'] ?? 0;
+?>
 <body>
-   <header>
-            <a href="../Pages/homepage.html"><img src="../images/logo-drita.png" alt="Logo"></a>
-            
-            <nav class="nav-links" id="navLinks"> 
-                <a href="../Pages/homepage.html">Kryefaqja</a> 
-                <a href="../Pages/Historia.html">Historia</a>
-                <a href="../Pages/stafi.html">Stafi</a>
-                <a href="../Pages/lojtaret.html">Lojtarët</a>
-                <a href="../Pages/kampiveror.html">Kampi veror</a>
-                <a href="../Pages/tiketa.html">Tiketa</a>
-                <a href="../Pages/rezultatet.html">Rezultate</a>
-                <a href="../Pages/shop.html">Dyqani</a>
-                <a href="../Pages/sponsors.html">Sponzorët</a>
-                
-            </nav>
-
-            <div class="menu" id="menu">
-                <div class="line1"></div>
-                <div class="line2"></div>
-                <div class="line3"></div>
-            </div>
-        </header>
-
-   
     <section id="ticket-hero" class="ticket-hero">
         <div class="parallax-bg"></div>
         <div class="hero-overlay"></div>
@@ -215,56 +266,7 @@
         </div>
     </section>
 
-     <footer class="footer">
-  
-    <div class="container">
-
-        <div class="footer-col logo-col">
-            <img src="../Images/logo-drita.png" class="logo" alt="Klubi Drita">
-            <p>Klubi Drita është një klub profesionist voljebolli me qendër në Gjilan Kosovë.</p>
-
-            <div class="social">
-                <a href="https://www.facebook.com/kvdrita.m"><img src="../Images/facebook.png"></a>
-                <a href="https://www.instagram.com/kvdrita.m/"><img src="../Images/instagram.png"></a>
-            </div>
-        </div>
-
-        <div class="footer-col">
-            <h3>Lidhjet e Shpejta</h3>
-            <ul>
-                <li><a href="../Pages/homepage.html">Kryefaqja</a></li>
-                <li><a href="../Pages/Historia.html">Historia</a></li>
-                <li><a href="../Pages/stafi.html">Stafi</a></li>
-                <li><a href="../Pages/lojtaret.html">Lojtarët</a></li>
-            </ul>
-        </div>
-
-        <div class="footer-col">
-            <h3>Faqe të tjera</h3>
-            <ul>
-                <li><a href="../Pages/kampiveror.html">Kampi veror</a></li>
-                <li><a href="../Pages/rezultatet.html">Rezultate</a></li>
-                <li><a href="../Pages/shop.html">Dyqani</a></li>
-                <li><a href="../Pages/tiketa.html">Tiketa</a></li>
-            </ul>
-        </div>
-
-        <div class="footer-col kontakt">
-            <h3>Kontakti</h3>
-
-            <p>📍 Palestra sportive - Gjilan<br>Gjilan / Kosovë</p>
-            <p>📞 +383 49 150 014</p>
-            <p>✉️ klubidrita@gmail.com</p>
-        </div>
-
-    </div>
-
-    <div class="bottom-text">
-        Copyright © 2024. All rights reserved.
-    </div>
-   
-</footer>
-
+<?php require_once '../includes/footer.php'; ?>
     <script src="../Functions/kampiveror.js"></script>
     <script src="../Functions/tiketa.js"></script>
     <script src="../Functions/homepagejs.js"></script>
