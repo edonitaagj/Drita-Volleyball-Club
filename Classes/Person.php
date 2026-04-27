@@ -21,4 +21,4 @@ class Person {
     public function getInfo(): string {
         return "{$this->name}, {$this->age} vjeç, {$this->nationality}";
     }
-}
+}  
