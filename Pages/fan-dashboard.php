@@ -172,3 +172,63 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         header("Location: fan-dashboard.php?s=tiketa&msg=" . urlencode($msg));
         exit;
     }
+       if ($action === 'finalizo_pagesen_bankare') {
+        $cart_items     = $_SESSION['fan_cart'] ?? [];
+        $emri_karteles  = trim($_POST['emri_karteles'] ?? '');
+        $numri_karteles = preg_replace('/\s+/', '', $_POST['numri_karteles'] ?? '');
+        $data_skadimit  = trim($_POST['data_skadimit'] ?? '');
+        $cvv            = trim($_POST['cvv'] ?? '');
+
+        $errors = [];
+
+        if (empty($emri_karteles))
+            $errors[] = "Emri në kartelë është i detyrueshëm!";
+
+        if (empty($numri_karteles) || strlen($numri_karteles) !== 16 || !ctype_digit($numri_karteles))
+            $errors[] = "Numri i kartelës duhet të ketë 16 shifra! (Aktualisht: " . strlen($numri_karteles) . " shifra)";
+
+        if (empty($data_skadimit) || !preg_match('/^(0[1-9]|1[0-2])\/([0-9]{2})$/', $data_skadimit))
+            $errors[] = "Data e skadimit duhet të jetë në formatin MM/YY!";
+
+        if (empty($cvv) || strlen($cvv) != 3 || !ctype_digit($cvv))
+            $errors[] = "CVV duhet të ketë 3 shifra!";
+
+        if (empty($cart_items))
+            $errors[] = "Shporta është e zbrazët!";
+
+        if (!empty($errors)) {
+            $msg              = implode("<br>", $errors);
+            $msgType          = 'error';
+            $showPaymentModal = true;
+        } else {
+            $total = array_reduce($cart_items, fn($c, $i) => $c + ($i['cmimi_final'] * $i['sasia']), 0);
+
+            $zbritje_bonus = 0;
+            if ($bonuset >= 5) {
+                $zbritje_bonus = $total * 0.20;
+                $total        -= $zbritje_bonus;
+                $_SESSION['fan_bonuset'] = 0;
+            }
+
+            $xp_fituar      = (int)round($total * 2);
+            $kartela_masked = substr($numri_karteles, 0, 4) . ' **** **** ' . substr($numri_karteles, -4);
+
+            $_SESSION['fan_porosite'][] = [
+                'id'               => 'ORD-' . strtoupper(substr(md5(uniqid()), 0, 8)),
+                'data'             => date('d.m.Y H:i'),
+                'total'            => $total,
+                'statusi'          => 'Paguar (Online)',
+                'produkte'         => array_map(fn($i) => $i['emri'] . ' x' . $i['sasia'], $cart_items),
+                'zbritje_aplikuar' => $zbritje_bonus > 0 ? '20% Bonus + ' . $zbritja . '% Fan' : $zbritja . '% Fan',
+                'kartela'          => $kartela_masked,
+                'metoda'           => 'Kartë Bankare',
+            ];
+
+            $_SESSION['fan_xp']  += $xp_fituar;
+            $_SESSION['fan_cart'] = [];
+
+            header("Location: fan-dashboard.php?s=blerjet&success=1&xp_fituar={$xp_fituar}&total={$total}&kartela=" . urlencode($kartela_masked));
+            exit;
+        }
+    }
+}
