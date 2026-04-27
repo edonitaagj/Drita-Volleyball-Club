@@ -1,3 +1,7 @@
+<?php
+$pageTitle = 'Rezultatet';
+require_once '../includes/header.php';
+?>
 <!DOCTYPE html>
 <html lang="sq">
 <head>
@@ -11,29 +15,6 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 <body>
-
-        <header>
-            <a href="../Pages/homepage.html"><img src="../images/logo-drita.png" alt="Logo"></a>
-            
-            <nav class="nav-links" id="navLinks"> 
-                <a href="../Pages/homepage.html">Kryefaqja</a> 
-                <a href="../Pages/Historia.html">Historia</a>
-                <a href="../Pages/stafi.html">Stafi</a>
-                <a href="../Pages/lojtaret.html">Lojtarët</a>
-                <a href="../Pages/kampiveror.html">Kampi veror</a>
-                <a href="../Pages/tiketa.html">Tiketa</a>
-                <a href="../Pages/rezultatet.html">Rezultate</a>
-                <a href="../Pages/shop.html">Dyqani</a>
-                <a href="../Pages/sponsors.html">Sponzorët</a>
-                
-            </nav>
-
-            <div class="menu" id="menu">
-                <div class="line1"></div>
-                <div class="line2"></div>
-                <div class="line3"></div>
-            </div>
-        </header>
          <section id="hero">
          <div class="parallax-bg"></div>
          <div class="hero-overlay"></div>
@@ -248,55 +229,7 @@
             </div>
         </div>
     </div>
- <footer class="footer">
-  
-    <div class="container">
-
-        <div class="footer-col logo-col">
-            <img src="../Images/logo-drita.png" class="logo" alt="Klubi Drita">
-            <p>Klubi Drita është një klub profesionist voljebolli me qendër në Gjilan Kosovë.</p>
-
-            <div class="social">
-                <a href="https://www.facebook.com/kvdrita.m"><img src="../Images/facebook.png"></a>
-                <a href="https://www.instagram.com/kvdrita.m/"><img src="../Images/instagram.png"></a>
-            </div>
-        </div>
-
-        <div class="footer-col">
-            <h3>Lidhjet e Shpejta</h3>
-            <ul>
-                <li><a href="../Pages/homepage.html">Kryefaqja</a></li>
-                <li><a href="../Pages/Historia.html">Historia</a></li>
-                <li><a href="../Pages/stafi.html">Stafi</a></li>
-                <li><a href="../Pages/lojtaret.html">Lojtarët</a></li>
-            </ul>
-        </div>
-
-        <div class="footer-col">
-            <h3>Faqe të tjera</h3>
-            <ul>
-                <li><a href="../Pages/kampiveror.html">Kampi veror</a></li>
-                <li><a href="../Pages/rezultatet.html">Rezultate</a></li>
-                <li><a href="../Pages/shop.html">Dyqani</a></li>
-                <li><a href="../Pages/tiketa.html">Tiketa</a></li>
-            </ul>
-        </div>
-
-        <div class="footer-col kontakt">
-            <h3>Kontakti</h3>
-
-            <p>📍 Palestra sportive - Gjilan<br>Gjilan / Kosovë</p>
-            <p>📞 +383 49 150 014</p>
-            <p>✉️ klubidrita@gmail.com</p>
-        </div>
-
-    </div>
-
-    <div class="bottom-text">
-        Copyright © 2024. All rights reserved.
-    </div>
-   
-</footer>
+<?php require_once '../includes/footer.php'; ?>
     <script src="../Functions/rezultatet.js"></script>
     <script src="../Functions/homepagejs.js"></script>
 </body>
