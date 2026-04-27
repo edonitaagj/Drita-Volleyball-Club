@@ -62,3 +62,11 @@ $produktet = [
     ['id' => 14, 'emri' => 'Shishe Uji Sportive',    'cmimi' => 6.00,  'foto' => 'waterbottle',   'kategori' => 'Aksesor'],
     ['id' => 15, 'emri' => 'Mbështjellëse telefoni', 'cmimi' => 3.00,  'foto' => 'phonecase',     'kategori' => 'Aksesor'],
 ];
+$ndeshjet = [
+    ['id' => 1, 'kundershtar' => 'KV Prizreni', 'data' => '26.04.2025', 'ora' => '18:00', 'vend' => 'Gjilan', 'tiket_cmimi' => 12.00, 'stadium' => 'Stadiumi i Qytetit'],
+    ['id' => 2, 'kundershtar' => 'KV Peja',     'data' => '03.05.2025', 'ora' => '16:00', 'vend' => 'Gjilan', 'tiket_cmimi' => 12.00, 'stadium' => 'Stadiumi i Qytetit'],
+];
+
+// ── PLACEHOLDER PËR IMAZHE ────────────────────────────────────
+define('IMG_PLACEHOLDER', "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22200%22><rect fill=%22%231a2538%22 width=%22300%22 height=%22200%22/><text fill=%22%237a8fa8%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2216%22>No Image</text></svg>");
+define('IMG_PLACEHOLDER_SMALL', "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2250%22 height=%2250%22><rect fill=%22%231a2538%22 width=%2250%22 height=%2250%22/></svg>");
