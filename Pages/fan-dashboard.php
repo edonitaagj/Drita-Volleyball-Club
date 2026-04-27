@@ -144,3 +144,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $msg     = "Shporta u pastrua!";
         $msgType = 'info';
     }
+     if ($action === 'bli_tiket') {
+        $ndId           = (int)$_POST['ndeshja_id'];
+        $sasia_tiketave = (int)($_POST['sasia_tiketave'] ?? 1);
+        $xp_fituar      = 20 * $sasia_tiketave;
+
+        foreach ($ndeshjet as $nd) {
+            if ($nd['id'] !== $ndId) continue;
+
+            for ($i = 0; $i < $sasia_tiketave; $i++) {
+                $_SESSION['fan_tiketa'][] = [
+                    'kodi'    => 'KVD-' . strtoupper(substr(uniqid(), -6)),
+                    'ndeshja' => $nd['kundershtar'],
+                    'data'    => $nd['data'],
+                    'ora'     => $nd['ora'],
+                    'statusi' => 'Rezervuar',
+                    'cmimi'   => $nd['tiket_cmimi'],
+                ];
+            }
+
+            $_SESSION['fan_xp'] += $xp_fituar;
+            $_SESSION['fan_bonuset']++;
+            $msg = "🎫 {$sasia_tiketave} tiketë(a) për ndeshjen kundër {$nd['kundershtar']} u rezervuan! +{$xp_fituar} XP";
+            break;
+        }
+
+        header("Location: fan-dashboard.php?s=tiketa&msg=" . urlencode($msg));
+        exit;
+    }
