@@ -16,6 +16,6 @@ CREATE TABLE ndeshjet (
     salla         VARCHAR(150) DEFAULT 'Palestra sportive - Gjilan',
     data_ndeshjes DATE         NOT NULL,
     ora           TIME         DEFAULT '18:00:00',
-    ylli          VARCHAR(100) DEFAULT NULL,           -- Lojtari i ndeshjes
+    ylli          VARCHAR(100) DEFAULT NULL,           
     sezoni        VARCHAR(10)  DEFAULT '2024/2025',
 )
