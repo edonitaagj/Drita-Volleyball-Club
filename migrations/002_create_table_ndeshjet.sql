@@ -1,0 +1,21 @@
+CREATE TABLE ndeshjet (
+    id            INT AUTO_INCREMENT PRIMARY KEY,
+    ekipi_shtepi  VARCHAR(100) NOT NULL,
+    ekipi_mysafir VARCHAR(100) NOT NULL,
+    rezultati     VARCHAR(10)  NOT NULL,              
+    set1_shtepi   TINYINT      DEFAULT NULL,
+    set1_mysafir  TINYINT      DEFAULT NULL,
+    set2_shtepi   TINYINT      DEFAULT NULL,
+    set2_mysafir  TINYINT      DEFAULT NULL,
+    set3_shtepi   TINYINT      DEFAULT NULL,
+    set3_mysafir  TINYINT      DEFAULT NULL,
+    set4_shtepi   TINYINT      DEFAULT NULL,
+    set4_mysafir  TINYINT      DEFAULT NULL,
+    set5_shtepi   TINYINT      DEFAULT NULL,
+    set5_mysafir  TINYINT      DEFAULT NULL,
+    salla         VARCHAR(150) DEFAULT 'Palestra sportive - Gjilan',
+    data_ndeshjes DATE         NOT NULL,
+    ora           TIME         DEFAULT '18:00:00',
+    ylli          VARCHAR(100) DEFAULT NULL,           -- Lojtari i ndeshjes
+    sezoni        VARCHAR(10)  DEFAULT '2024/2025',
+)
