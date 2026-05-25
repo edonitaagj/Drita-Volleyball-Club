@@ -1,0 +1,15 @@
+INSERT INTO `tiketa` (`id`, `kodi`, `fan_id`, `ndeshja_id`, `paketa`, `sasia`, `cmimi_total`, `metoda_pageses`, `statusi`, `created_at`) VALUES
+(9, 'KVD-20250120-A1B2', 2, 1, 'single', 1, 10.20, 'card', 'paguar', '2026-05-25 15:21:45'),
+(10, 'KVD-20250108-C3D4', 4, 2, 'single', 1, 7.50, 'cash', 'përdorur', '2026-05-25 15:21:45'),
+(11, 'KVD-20250115-E5F6', 3, 4, 'single', 1, 9.50, 'paypal', 'rezervuar', '2026-05-25 15:21:45'),
+(12, 'KVD-20250201-G7H8', 6, 5, 'sezonal', 1, 80.00, 'bank', 'paguar', '2026-05-25 15:21:45'),
+(13, 'KVD-20250210-I9J0', 5, 6, 'single', 1, 10.00, 'cash', 'anuluar', '2026-05-25 15:21:45'),
+(14, 'KVD-20250301-F1G2', 4, 7, 'familjar', 2, 50.00, 'card', 'paguar', '2026-05-25 15:21:45'),
+(15, 'KVD-20250315-H3I4', 2, 8, 'single', 3, 30.00, 'cash', 'paguar', '2026-05-25 15:21:45'),
+(16, 'KVD-20250401-J5K6', 6, 9, 'sezonal', 1, 80.00, 'bank', 'rezervuar', '2026-05-25 15:21:45'),
+(17, 'KVD-7233A0', 8, NULL, 'KV VËLLAZNIMI', 1, 12.00, 'rezervim', 'rezervuar', '2026-05-25 17:11:19'),
+(18, 'KVD-AC220A', 8, NULL, 'KV VËLLAZNIMI', 1, 12.00, 'rezervim', 'rezervuar', '2026-05-25 17:11:22'),
+(19, 'KVD-181566', 8, NULL, 'KV VËLLAZNIMI', 1, 12.00, 'rezervim', 'rezervuar', '2026-05-25 17:11:29'),
+(20, 'KVD-E6E679', 8, NULL, 'KV VËLLAZNIMI', 1, 12.00, 'rezervim', 'rezervuar', '2026-05-25 17:11:42'),
+(21, 'KVD-5777C1', 8, NULL, 'KV Peja', 1, 12.00, 'rezervim', 'rezervuar', '2026-05-25 17:32:37'),
+(22, 'KVD-D17980', 8, NULL, 'KV PEJA', 1, 12.00, 'rezervim', 'rezervuar', '2026-05-25 17:44:29');
