@@ -18,4 +18,5 @@ CREATE TABLE ndeshjet (
     ora           TIME         DEFAULT '18:00:00',
     ylli          VARCHAR(100) DEFAULT NULL,           
     sezoni        VARCHAR(10)  DEFAULT '2024/2025',
+     created_at    TIMESTAMP    DEFAULT CURRENT_TIMESTAMP
 )

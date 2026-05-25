@@ -15,4 +15,5 @@ CREATE TABLE users (
     nivel         VARCHAR(50)  DEFAULT 'Fan i Ri',     -- Fan i Ri, Fan Aktiv, Super Fan, Fan VIP, Fan Legjendar
     xp            INT          DEFAULT 0,
     yjet          TINYINT      DEFAULT 0,
+     created_at    TIMESTAMP    DEFAULT CURRENT_TIMESTAMP
 )

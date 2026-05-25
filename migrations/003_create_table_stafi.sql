@@ -7,4 +7,5 @@ CREATE TABLE stafi (
     email         VARCHAR(150) NOT NULL,
     foto          VARCHAR(100) DEFAULT NULL,
     slug          VARCHAR(100) DEFAULT NULL,
+     created_at    TIMESTAMP    DEFAULT CURRENT_TIMESTAMP
 )

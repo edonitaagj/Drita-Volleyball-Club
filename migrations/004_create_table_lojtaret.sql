@@ -8,4 +8,5 @@ CREATE TABLE lojtaret (
     foto          VARCHAR(100) DEFAULT NULL,           -- p.sh. 'Dilon'
     slug          VARCHAR(100) DEFAULT NULL,           -- p.sh. 'Dilon'
     aktiv         TINYINT(1)   DEFAULT 1,
+     created_at    TIMESTAMP    DEFAULT CURRENT_TIMESTAMP
 )
