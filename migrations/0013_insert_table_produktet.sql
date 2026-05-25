@@ -1,0 +1,16 @@
+INSERT INTO `produktet` (`id`, `emri`, `cmimi`, `foto`, `kategoria`, `stoku`, `aktiv`, `created_at`) VALUES
+(1, 'Fanellë Drita - Home', 35.00, 'flannel.png', 'fanella', 50, 1, '2026-05-25 15:21:46'),
+(2, 'Pantallona të shkurtra - Home', 20.00, 'shorts.png', 'pantallona', 40, 1, '2026-05-25 15:21:46'),
+(3, 'Fanellë Drita - Away', 40.00, 'flannelDrita2.png', 'fanella', 35, 1, '2026-05-25 15:21:46'),
+(4, 'Pantallona - Away', 30.00, 'shortsDrita2.png', 'pantallona', 30, 1, '2026-05-25 15:21:46'),
+(5, 'Bluzë Drita', 12.00, 'blouseDrita2.png', 'fanella', 60, 1, '2026-05-25 15:21:46'),
+(6, 'Duks Drita', 30.00, 'hoodie.png', 'xhakete', 45, 1, '2026-05-25 15:21:46'),
+(7, 'Xhaketë Drita', 40.00, 'jacket.png', 'xhakete', 25, 1, '2026-05-25 15:21:46'),
+(8, 'Kapelë Drita', 5.00, 'cap.png', 'aksesore', 80, 1, '2026-05-25 15:21:46'),
+(9, 'Duks i kaltër Drita', 40.00, 'hoodieDrita2.png', 'xhakete', 20, 1, '2026-05-25 15:21:46'),
+(10, 'Jelek Drita', 35.00, 'pufferJacket.png', 'xhakete', 15, 1, '2026-05-25 15:21:46'),
+(11, 'Çantë shpine Drita', 25.00, 'backpack.png', 'cante', 30, 1, '2026-05-25 15:21:46'),
+(12, 'Qorape sportive', 7.00, 'socks.png', 'aksesore', 100, 1, '2026-05-25 15:21:46'),
+(13, 'Mbajtëse çelësash', 5.00, 'keychain.png', 'aksesore', 120, 1, '2026-05-25 15:21:46'),
+(14, 'Shishe Uji Sportive', 6.00, 'waterbottle.png', 'aksesore', 70, 1, '2026-05-25 15:21:46'),
+(15, 'Mbështjellëse telefoni', 3.00, 'phonecase.png', 'aksesore', 90, 1, '2026-05-25 15:21:46');
