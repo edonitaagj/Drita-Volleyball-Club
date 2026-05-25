@@ -11,4 +11,5 @@ CREATE TABLE kampi_veror (
     skill_level     ENUM('fillestar','mesatar','avancuar') NOT NULL,
     medical         TEXT         DEFAULT NULL,
     statusi         ENUM('ne_pritje','aprovuar','refuzuar') DEFAULT 'ne_pritje',
+    'created_at'    TIMESTAMP    DEFAULT CURRENT_TIMESTAMP 
 )
