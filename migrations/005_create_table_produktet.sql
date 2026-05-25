@@ -6,5 +6,5 @@ CREATE TABLE produktet (
     kategoria     ENUM('fanella','pantallona','aksesore','xhakete','cante') DEFAULT 'aksesore',
     stoku         INT          DEFAULT 100,
     aktiv         TINYINT(1)   DEFAULT 1,
-     created_at    TIMESTAMP    DEFAULT CURRENT_TIMESTAMP
-)
+    created_at    TIMESTAMP    DEFAULT CURRENT_TIMESTAMP
+);
