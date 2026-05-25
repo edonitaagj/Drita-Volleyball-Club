@@ -1,0 +1,10 @@
+CREATE TABLE `nivelet` (
+  `id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `emri` VARCHAR(120) NOT NULL,
+  `xp_min` INT NOT NULL DEFAULT 0,
+  `zbritja` INT NOT NULL DEFAULT 0,
+  `ngjyra` VARCHAR(20) DEFAULT '#7a8fa8',
+  `ikon` VARCHAR(8) DEFAULT '🌟',
+  `order` INT DEFAULT 0,
+
+)
