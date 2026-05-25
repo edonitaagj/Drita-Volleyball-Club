@@ -7,7 +7,7 @@ $extraCss  = ['shop.css'];
 $extraJs   = ['shop.js'];
 require_once '../includes/header.php';
 
-// Shtim në shportë
+// shtim ne shport
 $cartMsg = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['produkt_id'])) {
     $pid  = (int)$_POST['produkt_id'];
@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['produkt_id'])) {
             ];
         }
 
-        // Ruaj blerjen në DB nëse është i kyçur
+        // ruaj blerjen ne databaze nese useri eshte i kyqur
         if (isset($_SESSION['user'])) {
             $fan_id     = $_SESSION['user']['id'];
             $cmimi_tot  = $p['cmimi'];
@@ -52,21 +52,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['produkt_id'])) {
     }
 }
 
-// Pastro cart
+// pastro shporten
 if (isset($_GET['clear_cart'])) {
     unset($_SESSION['cart']);
     header("Location: shop.php");
     exit();
 }
 
-// Merr produktet nga DB — sortuar sipas çmimit
+// merr produktet nga databaza
 $result    = mysqli_query($conn, "SELECT * FROM produktet WHERE aktiv = 1 ORDER BY cmimi ASC");
 $produktet = [];
 while ($row = mysqli_fetch_assoc($result)) {
     $produktet[] = $row;
 }
 
-// Llogarit totalin e cart
+// totali i shportes
 $cartTotal  = 0;
 $zbritjeMsg = '';
 if (isset($_SESSION['cart'])) {
