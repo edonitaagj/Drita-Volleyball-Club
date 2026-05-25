@@ -1,37 +1,35 @@
 <?php
-// ── PHP LOGJIKA — para DOCTYPE ────────────────────────────────
 if (session_status() === PHP_SESSION_NONE) session_start();
+require_once '../includes/config.php';
 require_once '../classes/Staff.php';
 
-// ── STAFI — multidimensional array ───────────────────────────
-$stafiData = [
-    //  Emri               Mosha  Kombësia    Roli                  Email                      Foto        Slug
-    ['Besnik Krasniqi',  52,    'Kosovar',  'President',          'besnik@kvdrita.com',       'Besnik',   'Besnik',    'President'],
-    ['Albin Gashi',      45,    'Kosovar',  'Drejtor Sportiv',    'albin@kvdrita.com',        'Albin',    'Albin',     'Director'],
-    ['Lorik Shala',      40,    'Kosovar',  'Menaxher i Ekipit',  'lorik@kvdrita.com',        'Lorik',    'Lorik',     'TeamManager'],
-    ['Valon Zeqiri',     48,    'Kosovar',  'Kryetrajner',        'valon@kvdrita.com',        'Valon',    'Valon',     'HeadCoach'],
-    ['Arbenita Neziri',  35,    'Kosovare', 'Zëvendëstrajner',    'arbenita@kvdrita.com',     'Arbenita', 'Arbenita',  'AssistantCoach'],
-    ['Fatmir Berisha',   38,    'Kosovar',  'Scout / Statistikant','fatmir@kvdrita.com',      'Fatmir',   'Fatmir',    'Scoutman'],
-    ['Drin Morina',      33,    'Kosovar',  'Trajner Atletik',    'drin@kvdrita.com',         'Drin',     'Drin',      'AthleticTrainer'],
-    ['Fatlum Hajrizi',   36,    'Kosovar',  'Fizioterapeut',      'fatlum@kvdrita.com',       'Fatlum',   'Fatlum',    'Physio'],
-    ['Luan Kastrati',    50,    'Kosovar',  'Doktor i Ekipit',    'luan@kvdrita.com',         'Luan',     'Luan',      'Doctor'],
-];
+// ZGJIDHJA PËR DUPLIKATET DHE ONLY_FULL_GROUP_BY:
+// Përdorim një Subquery që gjen ID-në e parë (unikale) për secilin emër
+$query = "SELECT * FROM stafi WHERE id IN (SELECT MIN(id) FROM stafi GROUP BY emri) ORDER BY emri ASC";
+$result = mysqli_query($conn, $query);
+$stafi  = []; 
 
-// ── Krijo objekte Staff ───────────────────────────────────────
-$stafi = [];
-foreach ($stafiData as $d) {
-    $antar = new Staff($d[0], $d[1], $d[2], $d[3], $d[4], $d[5], $d[6]);
+while ($row = mysqli_fetch_assoc($result)) {
+    // stafi table has: emri, pozita, pershkrimi, foto, created_at
+    $name  = $row['emri'] ?? 'Pa Emër';
+    $role  = $row['pozita'] ?? '';
+    $photo = $row['foto'] ?? '';
+
+    // build a slug fallback from name if not present in DB
+    $slug = $row['slug'] ?? preg_replace('/[^a-z0-9]+/i', '', str_replace(' ', '-', strtolower($name)));
+
+    // Staff constructor expects: name, age, nationality, role, email, photo, slug
+    $antar = new Staff($name, 0, '', $role, '', $photo, $slug);
+
     $stafi[] = [
-        'object' => $antar,
-        'anchor' => $d[7],          // p.sh. "President", "HeadCoach"
+        'object'     => $antar,
+        'anchor'     => $slug,
         'emailValid' => $antar->isValidEmail(),
     ];
 }
+mysqli_close($conn);
 
-// ── Sortim alfabetik sipas emrit (usort me OOP getter) ───────
-usort($stafi, fn($a, $b) =>
-    strcmp($a['object']->getName(), $b['object']->getName())
-);
+$pageTitle = 'Stafi';
 ?>
 <!DOCTYPE html>
 <html lang="sq">
@@ -56,42 +54,41 @@ usort($stafi, fn($a, $b) =>
         <div class="header">
             <h1>KV DRITA <span>STAFI ZYRTAR</span></h1>
         </div>
-        <div class="hero-empty-space"></div>
     </div>
 </section>
 
 <div class="container">
     <div class="bg-voley"></div>
     <div class="slider">
-
         <?php foreach ($stafi as $antar):
-            $s = $antar['object'];  // objekti Staff
+            $s = $antar['object'];
+            
+            // KONTROLLI I FOTOS:
+            // Kontrollojmë nëse emri i fotos përmban prapashtesën. Nëse jo, ia shton automatikisht .jpg si fallback.
+            $foto_emri = htmlspecialchars($s->getPhoto() ?: 'placeholder.png');
+            if ($foto_emri !== 'placeholder.png' && !strpos($foto_emri, '.')) {
+                $foto_emri .= '.jpg'; 
+            }
         ?>
             <a href="AntaretStafi/<?= $s->getSlug() ?>.html#<?= $antar['anchor'] ?>"
                id="<?= $antar['anchor'] ?>"
                class="card"
                title="<?= htmlspecialchars($s->getInfo()) ?>">
-
                 <div class="img-holder">
-                    <img src="../Images/<?= $s->getPhoto() ?>.jpg"
-                         alt="<?= htmlspecialchars($s->getName()) ?>">
+                    <img src="../Images/<?= $foto_emri ?>" alt="<?= htmlspecialchars($s->getName()) ?>">
                 </div>
-
                 <div class="info">
-                    <p class="pos" <?= $antar['anchor']==='HeadCoach' ? 'style="color:#ffcc00"' : '' ?>>
+                    <p class="pos" <?= $antar['anchor']==='Valon' ? 'style="color:#ffcc00"' : '' ?>>
                         <?= htmlspecialchars($s->getRole()) ?>
                     </p>
                     <p class="name"><?= htmlspecialchars($s->getName()) ?></p>
                 </div>
-
             </a>
         <?php endforeach; ?>
-
     </div>
 </div>
 
 <?php require_once '../includes/footer.php'; ?>
-
 <script src="../Functions/stafi.js"></script>
 <script src="../Functions/homepagejs.js"></script>
 </body>
