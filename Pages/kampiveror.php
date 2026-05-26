@@ -11,7 +11,7 @@ function sendCampConfirmationEmail($to, $emri, $dob, $skill) {
              . "Regjistrimi juaj për Kampin Veror u pranua me sukses.\n"
              . "Datëlindja: $dob\n"
              . "Niveli: $skill\n\n"
-             . "Do të kontaktoheni me detaje të mëtejshme në këtë email.\n"
+             . "Do të kontaktoheni së shpejti me detaje të mëtejshme në këtë email.\n"
              . "Faleminderit që jeni pjesë e KV Drita!\n";
     $headers = "From: KV Drita <noreply@kvdrita.com>\r\n"
              . "Content-Type: text/plain; charset=UTF-8\r\n";
@@ -44,9 +44,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if (empty($errors)) {
         try {
+            // NDRYSHIMI: Statusi vendoset direkt 'aprovuar' në INSERT query
             $stmt = mysqli_prepare($conn,
-                "INSERT INTO kampi_veror (emri, mosha, dob, gjinia, parent_name, email, telefon, emergency, skill_level, medical)
-                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+                "INSERT INTO kampi_veror (emri, mosha, dob, gjinia, parent_name, email, telefon, emergency, skill_level, medical, statusi)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ne_pritje')"
             );
             mysqli_stmt_bind_param($stmt, 'sissssssss',
                 $emri, $mosha, $dob, $gjinia, $parent_name,
@@ -54,13 +55,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             );
             mysqli_stmt_execute($stmt);
             mysqli_stmt_close($stmt);
+            
             $emailSent = sendCampConfirmationEmail($email, $emri, $dob, $skill);
-            $success_msg = "Urime $emri! Regjistrimi juaj për kampin 2025 u pranua. Do t'ju dërgojmë detajet në $email.";
+            $success_msg = "Urime $emri! Regjistrimi juaj për kampin u krye me sukses të plotë. Do t'ju dërgojmë detajet në $email.";
             if (!$emailSent) {
                 $success_msg .= " (Emaili konfirmues nuk u dërgoa nga serveri.)";
             }
         } catch (Exception $e) {
-            $errors[] = "Gabim gjatë regjistrimit. Provo sërish.";
+            $errors[] = "Gabim gjatë regjistrimit në bazën e të dhënave. Ju lutem provoni sërish.";
         }
     }
 }
@@ -141,7 +143,7 @@ mysqli_close($conn);
                         <div class="form-row">
                             <div class="form-group">
                                 <label for="dob">Datëlindja</label>
-                                <input type="date" id="dob" name="dob" class="form-control">
+                                <input type="date" id="dob" name="dob" class="form-control" required>
                             </div>
                             <div class="form-group">
                                 <label for="gjinia">Gjinia</label>
@@ -204,7 +206,7 @@ mysqli_close($conn);
     </section>
 
 <?php require_once '../includes/footer.php'; ?>
-<script src="../Functions/kampiveror.js"></script>
+<script src="../Functions/kampiveror.js?v=2"></script>
 <script src="../Functions/homepagejs.js"></script>
 </body>
 </html>
