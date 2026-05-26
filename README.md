@@ -1,187 +1,381 @@
-# KV Drita — Aplikacioni Web (Faza I)
+cat > /home/claude/README.md << 'EOF'
+# ⚡ KV Drita — Aplikacioni Web
 
-Aplikacion web i ndërtuar me **PHP** dhe **CSS/JS** për klubin volejbollistik **KV Drita** nga Gjilani, Kosovë.  
-Ky projekt është pjesë e Fazës I të projektit akademik — pa lidhje me databazë; të dhënat janë të simuluara (dummy data).
+> Aplikacion web për klubin volejbollistik **KV Drita** nga Gjilani, Kosovë.  
+> Ndërtuar me **PHP**, **CSS** dhe **JavaScript** si projekt akademik me dy faza.
 
 ---
 
-## 📁 Struktura e Projektit
+## 📌 Rreth Projektit
+
+KV Drita është një nga klubet më të njohura të volejbollit në Kosovë, i themeluar në vitin **1951**.  
+Ky aplikacion web ofron një platformë të plotë për fansat, administratorët dhe vizitorët, duke përfshirë informacione mbi ekipin, blerje online, tiketa, kampin veror dhe shumë më tepër.
+
+**Faza I** — Statike (pa databazë, të dhëna të simuluara)  
+**Faza II** — Dinamike (MySQL, sesione, PHPMailer, sistemi i niveleve XP)
+
+---
+
+## 👥 Ekipi Zhvillues
+
+| Emri | Roli |
+|------|------|
+| Edonita Ajdinaj | Zhvilluese kryesore / Full-stack |
+| Erëza Ajdinaj | Zhvilluese / Backend & Email |
+| *(anëtarë të tjerë të grupit)* | Frontend / CSS / JS |
+
+---
+
+## 🗂️ Struktura e Projektit
 
 ```
-KVDrita/
-├── classes/
-│   ├── Person.php         # Klasa bazë (OOP)
-│   ├── Player.php         # Trashëgon Person
-│   └── Staff.php          # Trashëgon Person, me validim RegEx
-├── Design/
-│   ├── mainstyle.css
+Drita-Volleyball-Club/
+│
+├── Pages/                        # Të gjitha faqet kryesore
+│   ├── homepage.php              # Kryefaqja
+│   ├── Historia.php              # Historia e klubit
+│   ├── lojtaret.php              # Lista e lojtarëve
+│   ├── stafi.php                 # Stafi i klubit
+│   ├── kampiveror.php            # Formulari i kampit veror
+│   ├── tiketa.php                # Blerja e tiketave
+│   ├── rezultatet.php            # Rezultatet e ndeshjeve
+│   ├── shop.php                  # Dyqani online
+│   ├── sponsors.php              # Sponsorët
+│   ├── login.php                 # Kyçja / Regjistrimi
+│   ├── logout.php                # Dalja nga sesioni
+│   ├── dashboard.php             # Paneli i administratorit
+│   ├── fan-dashboard.php         # Paneli i fanave (sistemi XP)
+│   ├── players/                  # Faqet individuale të lojtarëve (HTML)
+│   │   ├── Dilon.html
+│   │   ├── Erind.html
+│   │   └── ...
+│   └── AntaretStafi/             # Faqet individuale të stafit (HTML)
+│       ├── Besnik.html
+│       ├── Valon.html
+│       └── ...
+│
+├── classes/                      # Klasat OOP PHP
+│   ├── Person.php                # Klasa bazë (trashëgimi)
+│   ├── Player.php                # extends Person — lojtarët
+│   └── Staff.php                 # extends Person — stafi
+│
+├── Includes/                     # Komponentët e ripërdorshëm
+│   ├── header.php                # Navigacioni global
+│   ├── footer.php                # Footer-i global
+│   └── auth.php                  # Funksionet e autentikimit
+│
+├── Design/                       # Stilet CSS
+│   ├── mainstyle.css             # Stili global (ngjyra, fontet, header/footer)
 │   ├── homepage.css
-│   ├── login.css
 │   ├── dashboard.css
-│   └── ...                # CSS për çdo faqe
-├── Functions/
-│   ├── homepagejs.js
-│   ├── shop.js
-│   └── ...                # JS për çdo faqe
-├── images/                # Imazhe dhe media
-├── includes/
-│   ├── auth.php           # requireLogin() / requireAdmin()
-│   ├── header.php         # Navigimi + session/cookie setup
-│   └── footer.php
-└── Pages/
-    ├── homepage.php
-    ├── login.php
-    ├── logout.php
-    ├── dashboard.php      # Paneli admin
-    ├── fan-dashboard.php  # Paneli fan
-    ├── Historia.php
-    ├── lojtaret.php
-    ├── stafi.php
-    ├── tiketa.php
-    ├── rezultatet.php
-    ├── kampiveror.php
-    ├── shop.php
-    └── sponsors.php
+│   ├── fan-dashboard.css
+│   ├── login.css
+│   ├── lojtaret.css
+│   ├── kampiveror.css
+│   ├── tiketa.css
+│   ├── shop.css
+│   ├── rezultatet.css
+│   ├── sponsors.css
+│   ├── Historia.css
+│   ├── Stafi.css
+│   └── stili-lojtareve.css
+│
+├── Functions/                    # Skriptet JavaScript
+│   ├── homepagejs.js             # Animacionet e kryefaqes + hamburger menu
+│   ├── shop.js                   # Shporta, filtrat, sasia
+│   ├── tiketa.js                 # Zgjedhja e paketës, validimi
+│   ├── kampiveror.js             # Validimi i formularit
+│   ├── lojtaret.js               # Filtrat e lojtarëve
+│   ├── stafi.js                  # Kërkimi i stafit
+│   ├── rezultatet.js             # Filtrat e rezultateve
+│   ├── historia.js               # Animacionet e historisë
+│   └── sponsors.js               # Slider-i i sponsorëve
+│
+├── Images/                       # 88 imazhe (lojtarë, produkte, sponsorë, logo)
+│
+├── send-email.php                # Dërgimi i emailit (PHPMailer)
+└── README.md
 ```
 
 ---
 
-## ⚙️ Kërkesat e Sistemit
+## 🔧 Teknologjitë e Përdorura
 
-| Teknologji | Versioni minimal |
-|---|---|
-| PHP | 8.0+ |
-| Web Server | Apache / Nginx ose PHP built-in server |
-| Browser | Çdo browser modern |
-
-> **Nuk kërkohet databazë** — kjo është Faza I me të dhëna të simuluara.
+| Teknologjia | Qëllimi |
+|-------------|---------|
+| **PHP 8+** | Backend, sesione, OOP, validim |
+| **MySQL** | Databaza (Faza II) |
+| **HTML5 / CSS3** | Struktura dhe stilimi |
+| **JavaScript (Vanilla)** | Interaktiviteti, filtrat, animacionet |
+| **PHPMailer** | Dërgimi i emailave |
+| **Font Awesome 6** | Ikonat |
+| **Google Fonts** | Tipografia (Montserrat, Oswald, Inter) |
+| **jQuery** | Rezultatet (AJAX-ready) |
+| **Git / GitHub** | Kontrolli i versioneve |
 
 ---
 
-## 🚀 Udhëzime për Ekzekutim
+## 📄 Faqet dhe Funksionalitetet
 
-### Opsioni 1 — PHP Built-in Server (Rekomandohet)
+### 🏠 Kryefaqja (`homepage.php`)
+- Statistikat e klubit (ndeshje, kampionate, kupa)
+- Ndeshja e fundit me rezultat dhe sete
+- Video promo i klubit
+- Navigacion responsive me hamburger menu
 
+### 📖 Historia (`Historia.php`)
+- Historia e klubit që nga themelimi (1951)
+- Timeline interaktive me animacione parallax
+
+### 👟 Lojtarët (`lojtaret.php`)
+- 11 lojtarë, të gjeneruar me klasën `Player` (extends `Person`)
+- Pozicionet: Opposite, Outside Hitter, Setter, Middle Blocker, Libero
+- Filtrim sipas pozicionit, kërkim me tekst
+- Faqe individuale HTML për çdo lojtarë
+
+### 👔 Stafi (`stafi.php`)
+- 9 anëtarë stafi, të gjeneruar me klasën `Staff` (extends `Person`)
+- Rolet: President, Drejtor, Trajner, Fizioterapeut, Doktor, etj.
+- Validim email me `preg_match` (metoda `isValidEmail()`)
+- Faqe individuale HTML për çdo anëtar
+
+### ⛺ Kampi Veror (`kampiveror.php`)
+- Formular regjistrimi për fëmijë 15–18 vjeç
+- Validim server-side: emri, email, mosha, gjinia, kontakti urgjent
+- Sanitizim i të dhënave me `htmlspecialchars` dhe `filter_var`
+- Mesazh suksesi pas dërgimit të suksesshëm
+
+### 🎫 Tiketa (`tiketa.php`)
+- 3 paketa: Tiketë e Vetme (€10), Abonim Sezonal (€80), Paketa Familjare (€25)
+- Formular blerje me validim (emri, email, telefon, sasia)
+- Numërator dinamik i tiketave me JavaScript
+- Sistem bonus: blej 3 abonoime → zbritje 10%
+
+### 📊 Rezultatet (`rezultatet.php`)
+- Tabela e renditjes për sezonin 2024/2025
+- Kërkim dinamik i ekipeve me JavaScript
+- Filtrim sipas rezultatit (fitore/humbje)
+- 14 ndeshje të sezonit me detaje të plotë
+
+### 🛍️ Dyqani (`shop.php`)
+- 15 produkte zyrtare (fanella, pantallona, aksesorë)
+- Shportë dinamike me sesione PHP
+- Filtrim sipas kategorisë dhe çmimit
+- Sortim automatik sipas çmimit me `usort()`
+- Shtim/heqje produktesh nga shporta
+
+### 🏆 Sponsorët (`sponsors.php`)
+- Sponsorët zyrtarë (IPKO, BKT, Devolli, Intersport, etj.)
+- Slider animues i logos-ve
+
+### 🔐 Autentikimi (`login.php`)
+- Login me username/password
+- Ridrejtim sipas rolit: `admin → dashboard`, `fan → fan-dashboard`
+- Validim me regex: vetëm shkronja, numra, `_` (3–20 karaktere)
+- Regjistrimi i fanave (faza statike me array)
+- Roli `admin` → qasje e plotë, roli `fan` → Fan Dashboard
+
+### ⚙️ Dashboard Admin (`dashboard.php`)
+- I mbrojtur me `requireAdmin()` — vetëm admin ka qasje
+- Statistikat e lojtarëve (pikë, ase, bllokime)
+- Lista e ndeshjeve me rezultate dhe badge-t ngjyrore
+- Informacion i stafit
+
+### ⭐ Fan Dashboard (`fan-dashboard.php`)
+**Sistemi i niveleve XP:**
+| Niveli | XP | Zbritje |
+|--------|-----|---------|
+| 🌟 Fan i Ri | 0 | 0% |
+| ⭐ Fan Aktiv | 200 | 5% |
+| 💫 Fan Besnik | 500 | 10% |
+| 👑 Super Fan | 1000 | 15% |
+| 🏆 Fan Legjendar | 2000 | 20% |
+| 💎 Fan VIP | 4000 | 25% |
+
+- **Dyqani** — produktet me zbritje sipas nivelit
+- **Shporta** — blerje me pagesë bankare (modal)
+- **Tiketa** — rezervim me +20 XP për çdo tiketë
+- **Porositë** — historiku i blerjeve nga DB
+- **Kontakti** — formular dërgimi emaili (PHPMailer)
+- Progress bar XP dinamike
+- Bonus 20% zbritje pas 5 blerjeve
+
+### ✉️ Dërgimi i Email-it (`send-email.php`)
+- PHPMailer me SMTP (Gmail)
+- Kredencialet nga tabela `settings` në DB (jo hardcoded)
+- Emaili dërguesit/SMTP është statik (i vetëm), marrësi është statik
+- `Reply-To` vendoset dinamikisht — emaili i userit nga forma/sesioni
+- Rate limiting: 1 mesazh / 60 sekonda
+- Validim server-side i plotë
+- Email HTML i formatuar bukur (template me ngjyrë)
+- Ruajtje opsionale në tabelën `contact_messages`
+
+---
+
+## 🏗️ Arkitektura OOP
+
+```
+Person (klasa bazë)
+├── + name, age, nationality
+├── + getName(), getAge(), getNationality()
+├── + setName(), setAge(), setNationality()
+└── + getInfo(): string
+
+    ├── Player extends Person
+    │   ├── - position, jerseyNumber, slug, photo
+    │   ├── + getPosition(), getJerseyNumber(), getSlug(), getPhoto()
+    │   ├── + setPosition()
+    │   └── + getInfo(): "#10 Dilon Latifaj — Opposite (Kosovar)"
+    │
+    └── Staff extends Person
+        ├── - role, email, photo, slug
+        ├── + getRole(), getEmail(), getPhoto(), getSlug()
+        ├── + setRole(), setEmail()
+        ├── + isValidEmail(): bool  ← validim me preg_match
+        └── + getInfo(): "Besnik Krasniqi — President"
+```
+
+---
+
+## 🗄️ Struktura e Databazës (Faza II)
+
+```sql
+-- Tabela kryesore
+users              -- fansat dhe administratorët
+produktet          -- produktet e dyqanit
+ndeshjet           -- ndeshjet (me rezultat dhe pa)
+tiketa             -- tiketa të rezervuara/blera
+blerjet            -- porositë e produkteve
+settings           -- konfigurimet (SMTP, çmimet, etj.)
+nivelet            -- nivelet XP me zbritje dhe ngjyra
+contact_messages   -- mesazhet nga forma e kontaktit (opsionale)
+```
+
+---
+
+## 🚀 Instalimi dhe Konfigurimi
+
+### Kërkesat
+- PHP 8.0+
+- MySQL 5.7+ / MariaDB
+- Composer
+- Web server (Apache/Nginx) ose XAMPP/WAMP
+
+### Hapat
+
+**1. Klono projektin**
 ```bash
-# 1. Klono ose ekstrakto projektin
-git clone <repo-url>
-cd KVDrita
-
-# 2. Fillo serverin nga rrënja e projektit
-php -S localhost:8000
-
-# 3. Hap browserin dhe shko te:
-http://localhost:8000/Pages/homepage.php
+git clone https://github.com/[username]/Drita-Volleyball-Club.git
+cd Drita-Volleyball-Club
 ```
 
-### Opsioni 2 — XAMPP / WAMP / MAMP
+**2. Instalo PHPMailer**
+```bash
+composer require phpmailer/phpmailer
+```
 
-1. Kopjo folderin `KVDrita/` brenda `htdocs/` (XAMPP) ose `www/` (WAMP).
-2. Fillo Apache nga paneli i XAMPP/WAMP.
-3. Hap browserin:  
-   `http://localhost/KVDrita/Pages/homepage.php`
+**3. Krijo databazën**
+```sql
+CREATE DATABASE kv_drita CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+Importo skriptet SQL nga dosja `migrations/` (nëse ekziston).
 
-### Opsioni 3 — Laragon
+**4. Konfiguro lidhjen me DB**  
+Krijo `includes/config.php`:
+```php
+<?php
+$conn = mysqli_connect('localhost', 'root', '', 'kv_drita');
+if (!$conn) die('Lidhja me DB dështoi: ' . mysqli_connect_error());
+```
 
-1. Kopjo folderin `KVDrita/` brenda `laragon/www/`.
-2. Fillo Laragon.
-3. Hap: `http://localhost/KVDrita/Pages/homepage.php`
+**5. Konfiguro SMTP në databazë**
+```sql
+INSERT INTO settings (setting_key, setting_value) VALUES
+('smtp_host',     'smtp.gmail.com'),
+('smtp_user',     'emaili_dergues@gmail.com'),
+('smtp_pass',     'app_password_16_karaktere'),
+('smtp_port',     '587'),
+('contact_email', 'emaili_marres@gmail.com'),
+('site_name',     'KV Drita Fan Zone');
+```
 
----
+> **Si gjenon Gmail App Password:**  
+> myaccount.google.com → Siguria → Verifikimi 2-hapësh → App passwords → Gjenero
 
-## 🔐 Kredencialet e Hyrjes
-
-| Roli | Username | Fjalëkalimi | Ridrejtohet te |
-|---|---|---|---|
-| **Admin** | `admin` | `admin123` | `dashboard.php` |
-| **Fan** | `fan` | `fan123` | `fan-dashboard.php` |
-| **Fan 2** | `fan2` | `fan456` | `fan-dashboard.php` |
-
-> Kredencialet janë të ruajtura direkt në kod (`login.php`) — pa databazë, siç kërkohet në Fazën I.
-
----
-
-## 🌐 Faqet e Aplikacionit
-
-| Faqja | Rruga | Qasja |
-|---|---|---|
-| Kryefaqja | `/Pages/homepage.php` | Publike |
-| Historia | `/Pages/Historia.php` | Publike |
-| Lojtarët | `/Pages/lojtaret.php` | Publike |
-| Stafi | `/Pages/stafi.php` | Publike |
-| Rezultatet | `/Pages/rezultatet.php` | Publike |
-| Kampi Veror | `/Pages/kampiveror.php` | Publike |
-| Tiketa | `/Pages/tiketa.php` | Publike |
-| Dyqani | `/Pages/shop.php` | Publike |
-| Sponzorët | `/Pages/sponsors.php` | Publike |
-| Login | `/Pages/login.php` | Publike |
-| Dashboard Admin | `/Pages/dashboard.php` | 🔒 Admin |
-| Dashboard Fan | `/Pages/fan-dashboard.php` | 🔒 Fan |
-| Logout | `/Pages/logout.php` | — |
+**6. Hap projektin**  
+Vendos projektin te `htdocs/` (XAMPP) ose `www/` (WAMP) dhe hap:
+```
+http://localhost/Drita-Volleyball-Club/Pages/homepage.php
+```
 
 ---
 
-## ✅ Mbulimi i Kërkesave — Faza I
+## 🔑 Kredencialet e Testimit
 
-### 1. Struktura e Aplikacionit ✔️
-- **9 faqe publike** + 2 panele (admin/fan) = mbi 4 faqe funksionale.
-- `include/require` për `header.php`, `footer.php`, dhe `auth.php`.
-- Arkitektura: `classes/`, `includes/`, `Pages/`, `Design/`, `Functions/`, `images/`.
-
-### 2. Login/Logout me të dhëna statike ✔️
-- Kredencialet janë hardcoded në `login.php` (array `$users`).
-- **Dy role**: `admin` (qasje te `dashboard.php`) dhe `fan` (qasje te `fan-dashboard.php`).
-- Sesioni ruhet me `$_SESSION['user']` që nga momenti i hyrjes.
-- `requireLogin()` dhe `requireAdmin()` në `includes/auth.php` mbrojnë panelet.
-
-### 3. Konceptet bazë të PHP ✔️
-- **Variabla**: `$club_name`, `$founded_year`, etj. (shih `homepage.php` rreshtat 9-10).
-- **Funksione**: `yjet()`, `rezBadge()` në `dashboard.php`; `requireLogin()`, `requireAdmin()` në `auth.php`.
-- **Kushtet**: `if/elseif/else`, `switch/case` (p.sh. POST actions në `dashboard.php`).
-- **Ciklet**: `foreach`, `for` (p.sh. iterimi mbi lojtarët, rendered yjet).
-- **Arrays**:
-  - *Numeric*: lista e lojtarëve `$playersData`.
-  - *Associative*: `$stats`, `$ndeshja`, `$fans_list`.
-  - *Multidimensional*: `$ndeshja['setet']` (array brenda array).
-- **Sortime**: `usort($players, ...)` sipas numrit të fanellës; `usort($statsArr, ...)` sipas pikëve.
-
-### 4. OOP në PHP ✔️
-- **Klasa `Person`** (`classes/Person.php`): konstruktor, getter/setter, `getInfo()`.
-- **Klasa `Player`** (`classes/Player.php`): trashëgon `Person`, shton `position`, `jerseyNumber`, `slug`, `photo`; override `getInfo()`.
-- **Klasa `Staff`** (`classes/Staff.php`): trashëgon `Person`, shton `role`, `email`, `photo`, `slug`.
-- **Enkapsulim**: atributet janë `protected` (Person) ose `private` (Player, Staff) me getter/setter publik.
-- **Trashëgimia**: `Player extends Person` dhe `Staff extends Person` — `parent::__construct()` i thirrur.
-
-### 5. Validimi me RegEx ✔️
-Validime server-side me `preg_match()`:
-
-| Validimi | RegEx | Vendndodhja |
-|---|---|---|
-| Email (login/abonimit) | `/^[\w.\-]+@[\w.\-]+\.\w{2,}$/` | `login.php`, `homepage.php` |
-| Username | `/^[a-zA-Z0-9_]{3,20}$/` | `login.php` |
-| Numri telefonit kosovar | `/^\+3834[0-9]{7,8}$/` | `login.php` (regjistrim) |
-| Fjalëkalim (min 6 + 1 numër) | `/^(?=.*\d).{6,}$/` | `login.php` (regjistrim) |
-| Emri i plotë | `/^[A-Za-zÀ-ž\s]{2,50}$/u` | `login.php` (regjistrim) |
-| Email i stafit | `/^[\w.\-]+@[\w.\-]+\.\w{2,}$/` | `Staff::isValidEmail()` |
-| Rezultati (formati 3-1) | `/^\d-\d$/` | `dashboard.php` |
-
-### 6. Sessions & Cookies ✔️
-**Sessions:**
-- `$_SESSION['user']` — ruan të dhënat e përdoruesit gjatë sesionit.
-- `$_SESSION['kyqur_ne']` — koha e hyrjes.
-- `$_SESSION['abonim']` — email-i i abonimit.
-- `$_SESSION['players_added']`, `$_SESSION['results_added']`, `$_SESSION['tiketa_updates']` — CRUD i simuluar pa databazë.
-
-**Cookies:**
-- `kv_visited` — shënohet vizita e parë (30 ditë), ruhet nga `header.php`.
-- `last_username` — mbush automatikisht fushën e username-it në login (7 ditë).
-- `abonim_email` — ruan email-in e abonimit (30 ditë), ruhet nga `homepage.php`.
+| Roli | Username | Fjalëkalimi |
+|------|----------|-------------|
+| Admin | `admin` | `admin123` |
+| Fan 1 | `fan` | `fan123` |
+| Fan 2 | `fan2` | `fan456` |
 
 ---
 
-## 🗒️ Shënime shtesë
+## 🔒 Siguria
 
-- Nuk përdoret asnjë databazë — të gjitha të dhënat janë dummy/statike.
-- Projekti është responsiv dhe funksionon mirë në desktop dhe mobile.
-- Faqja e login-it tregon kredencialet e testimit direkt në interface për lehtësi vlerësimi.
+- Fjalëkalimet e SMTP **kurrë** të mos shkruhen hardcoded — gjithmonë nga DB
+- `htmlspecialchars()` në çdo output të dhënash nga useri
+- `strip_tags()` dhe `trim()` para çdo procesimi
+- `filter_var()` për validimin e email-ave
+- Prepared statements (`mysqli_prepare`) për të gjitha queries
+- `requireAdmin()` mbron dashboard-in e adminit
+- Rate limiting për dërgimin e emailave (1/60 sekonda)
 
+---
+
+## 📋 Git Workflow
+
+Projekti ka përdorur **branch-based development** me mbi 15 branches:
+
+```
+main
+├── feat/application-structure-and-organisation
+├── homepage
+├── Historia-e-Klubit
+├── Implementimi-i-klases-Person
+├── Implementimi-i-faqes-fan-dashboard
+├── Implementimi-i-detajeve-te-kampit-dhe-formularit-te-regjistrimit
+├── feature/implementimi-i-faqes-kampi-veror
+├── feature/implement-footer
+└── responsivness-bug
+```
+
+Çdo feature është zhvilluar në branch të veçantë dhe bashkuar me Pull Request.
+
+---
+
+## 📸 Pamjet e Ekranit
+
+| Faqja | Përshkrimi |
+|-------|-----------|
+| Kryefaqja | Hero section me video, statistika, ndeshja e fundit |
+| Fan Dashboard | Sistemi XP, dyqani me zbritje, tiketa, porositë |
+| Admin Dashboard | Statistikat e lojtarëve, rezultatet, stafi |
+| Dyqani | 15 produkte me filtrim dhe shportë |
+| Login | Formular i dyfishtë Login/Regjistrim |
+
+---
+
+## 📞 Kontakti
+
+- 📍 Palestra sportive — Gjilan, Kosovë
+- 📞 +383 49 150 014
+- ✉️ klubidrita@gmail.com
+- 🌐 [Facebook](https://www.facebook.com/kvdrita.m) | [Instagram](https://www.instagram.com/kvdrita.m/)
+
+---
+
+*© 2024–2025 KV Drita. Të gjitha të drejtat e rezervuara.*
+EOF
+Output
+
+exit code 0
