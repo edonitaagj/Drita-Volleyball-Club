@@ -1,608 +1,475 @@
 <?php
-session_start();
-require_once '../includes/auth.php';
-require_once '../classes/Player.php';
-require_once '../classes/Staff.php';
-requireAdmin();
-
-if (!isset($_SESSION['kyqur_ne'])) $_SESSION['kyqur_ne'] = date('Y-m-d H:i:s');
-
-function yjet(int $n): string {
-    $h = '';
-    for ($i = 1; $i <= 5; $i++)
-        $h .= "<span class='" . ($i <= $n ? 'star-on' : 'star-off') . "'>★</span>";
-    return $h;
+if (session_status() === PHP_SESSION_NONE) session_start();
+if (!isset($_SESSION['user']) || $_SESSION['user']['role'] !== 'admin') {
+    header('Location: login.php'); exit();
 }
-
-function rezBadge(string $rez): string {
-    $fit = (explode('-', $rez)[0] ?? '') === '3';
-    return "<span class='bdg " . ($fit ? 'bdg-g' : 'bdg-r') . "'>" . htmlspecialchars($rez) . "</span>";
-}
-
-$players = array_map(fn($d) => new Player(...$d), [
-    ['Dilon Latifaj',   22, 'Kosovar', 'Opposite',       10, 'Dilon',   'Dilon'],
-    ['Erind Qalaj',     24, 'Kosovar', 'Outside Hitter',  7, 'Erind',   'Erind'],
-    ['Ermal Maliqi',    23, 'Kosovar', 'Setter',           4, 'Ermal',   'Ermal'],
-    ['Erolind Kerqeli', 25, 'Kosovar', 'Middle Blocker',   9, 'Erolind', 'Erolind'],
-    ['Mario Lugaj',     26, 'Shqiptar','Outside Hitter',   6, 'Mario',   'Mario'],
-    ['Carlos Berrios',  29, 'Spanjoll','Opposite',         2, 'Carlos',  'Carlos'],
-]);
-
-$statsLojtare = [
-    'Dilon Latifaj'   => ['pike'=>87,  'ase'=>12, 'bllokime'=>8,  'ndeshje'=>14],
-    'Erind Qalaj'     => ['pike'=>102, 'ase'=>8,  'bllokime'=>5,  'ndeshje'=>16],
-    'Ermal Maliqi'    => ['pike'=>23,  'ase'=>94, 'bllokime'=>3,  'ndeshje'=>16],
-    'Erolind Kerqeli' => ['pike'=>54,  'ase'=>7,  'bllokime'=>38, 'ndeshje'=>15],
-    'Mario Lugaj'     => ['pike'=>91,  'ase'=>11, 'bllokime'=>7,  'ndeshje'=>14],
-    'Carlos Berrios'  => ['pike'=>118, 'ase'=>5,  'bllokime'=>14, 'ndeshje'=>16],
-];
-
-$rezultatet_baze = [
-    ['home'=>'KV DRITA',    'away'=>'KV PEJA',      'rezultat'=>'3-1','data'=>'15.01.2025','vendos'=>'Gjilan'],
-    ['home'=>'KV DRITA',    'away'=>'KV FERIZAJ',   'rezultat'=>'3-0','data'=>'08.01.2025','vendos'=>'Gjilan'],
-    ['home'=>'KV SKËND.',   'away'=>'KV DRITA',     'rezultat'=>'2-3','data'=>'22.12.2024','vendos'=>'Skënderaj'],
-    ['home'=>'KV DRITA',    'away'=>'KV PRISHTINA', 'rezultat'=>'3-2','data'=>'15.12.2024','vendos'=>'Gjilan'],
-    ['home'=>'KV VLLAZNIMI','away'=>'KV DRITA',     'rezultat'=>'1-3','data'=>'01.12.2024','vendos'=>'Shkodër'],
-];
-
-$fans_list = [
-    ['id'=>1,'emri'=>'Arton Fazliu',   'email'=>'arton@fan.com', 'nivel'=>'Super Fan',    'yjet'=>3,'xp'=>740, 'tiketa'=>5, 'blerjete'=>3],
-    ['id'=>2,'emri'=>'Blerta Morina',  'email'=>'blerta@fan.com','nivel'=>'Fan Aktiv',     'yjet'=>1,'xp'=>210, 'tiketa'=>2, 'blerjete'=>1],
-    ['id'=>3,'emri'=>'Gent Berisha',   'email'=>'gent@fan.com',  'nivel'=>'Fan VIP',       'yjet'=>5,'xp'=>4200,'tiketa'=>18,'blerjete'=>9],
-    ['id'=>4,'emri'=>'Vjosa Hyseni',   'email'=>'vjosa@fan.com', 'nivel'=>'Fan i Ri',      'yjet'=>0,'xp'=>80,  'tiketa'=>1, 'blerjete'=>0],
-    ['id'=>5,'emri'=>'Lendita Rexhepi','email'=>'len@fan.com',   'nivel'=>'Fan Legjendar', 'yjet'=>4,'xp'=>2100,'tiketa'=>11,'blerjete'=>6],
-];
-
-$tiketa_list = [
-    ['kodi'=>'KVD-20250120-A1B2','fan'=>'Arton Fazliu', 'ndeshja'=>'KV Drita vs KV Peja',   'data'=>'20.01.2025','statusi'=>'paguar',   'cmimi'=>'€10.20'],
-    ['kodi'=>'KVD-20250108-C3D4','fan'=>'Gent Berisha', 'ndeshja'=>'KV Drita vs KV Ferizaj','data'=>'08.01.2025','statusi'=>'përdorur', 'cmimi'=>'€7.50'],
-    ['kodi'=>'KVD-20250115-E5F6','fan'=>'Blerta Morina','ndeshja'=>'KV Drita vs Prishtina', 'data'=>'15.01.2025','statusi'=>'rezervuar','cmimi'=>'€9.50'],
-    ['kodi'=>'KVD-20250201-G7H8','fan'=>'Lendita R.',   'ndeshja'=>'KV Drita vs KV Peja',   'data'=>'01.02.2025','statusi'=>'paguar',   'cmimi'=>'€8.00'],
-    ['kodi'=>'KVD-20250210-I9J0','fan'=>'Vjosa Hyseni', 'ndeshja'=>'KV Drita vs Prishtina', 'data'=>'10.02.2025','statusi'=>'anuluar',  'cmimi'=>'€10.00'],
-];
+require_once '../includes/config.php';
 
 $msg = '';
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    switch ($_POST['action'] ?? '') {
+$err = '';
 
-        case 'add_player':
-            $n  = trim($_POST['new_name'] ?? '');
-            $p  = trim($_POST['new_pos']  ?? '');
-            $nr = (int)($_POST['new_nr']  ?? 0);
-            if ($n && $p && $nr > 0) {
-                $_SESSION['players_added'][] = ['emri'=>$n,'pozita'=>$p,'nr'=>$nr,'shtuar'=>date('d.m.Y')];
-                $msg = "✅ Lojtari '$n' u shtua!";
-            } else {
-                $msg = "❌ Plotëso të gjitha fushat.";
-            }
-            break;
+// file upload per lojetar
+function uploadFoto($file, $slug) {
+    $allowed = ['jpg','jpeg','png','webp'];
+    $ext     = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+    if (!in_array($ext, $allowed)) return ['ok'=>false,'msg'=>'Lloji i skedarit nuk lejohet (jpg,png,webp).'];
+    if ($file['size'] > 2 * 1024 * 1024) return ['ok'=>false,'msg'=>'Foto maks 2MB.'];
+    $dest = '../Images/' . $slug . '.' . $ext;
+    if (!move_uploaded_file($file['tmp_name'], $dest)) return ['ok'=>false,'msg'=>'Ngarkimi dështoi.'];
+    return ['ok'=>true,'foto'=> $slug];
+}
 
-        case 'edit_player':
-            $idx = (int)$_POST['edit_idx'];
-            if (isset($_SESSION['players_added'][$idx])) {
-                $_SESSION['players_added'][$idx]['emri']   = trim($_POST['edit_name'] ?? '');
-                $_SESSION['players_added'][$idx]['pozita'] = trim($_POST['edit_pos']  ?? '');
-                $msg = "✅ Lojtari u përditësua!";
-            }
-            break;
+// crud lojtaret
 
-        case 'delete_player':
-            $idx = (int)$_POST['del_idx'];
-            if (isset($_SESSION['players_added'][$idx])) {
-                $dn = $_SESSION['players_added'][$idx]['emri'];
-                array_splice($_SESSION['players_added'], $idx, 1);
-                $msg = "🗑 Lojtari '$dn' u fshi!";
-            }
-            break;
+if (isset($_POST['shto_lojtar'])) {
+    try {
+        $emri   = htmlspecialchars(trim($_POST['emri']));
+        $mosha  = (int)$_POST['mosha'];
+        $komb   = htmlspecialchars(trim($_POST['kombesia']));
+        $poz    = $_POST['pozita'];
+        $numri  = (int)$_POST['numri_fanelles'];
+        $slug   = preg_replace('/\s+/', '', ucwords(strtolower($emri)));
+        $foto   = $slug;
 
-        case 'add_result':
-            $rh = trim($_POST['r_home'] ?? '');
-            $ra = trim($_POST['r_away'] ?? '');
-            $rr = trim($_POST['r_rez']  ?? '');
-            $rd = trim($_POST['r_data'] ?? date('d.m.Y'));
-            if (!preg_match('/^\d-\d$/', $rr)) {
-                $msg = "❌ Rezultati duhet të jetë X-X (p.sh 3-1)";
-            } elseif ($rh && $ra) {
-                $_SESSION['results_added'][] = ['home'=>$rh,'away'=>$ra,'rezultat'=>$rr,'data'=>$rd,'vendos'=>'Gjilan'];
-                $msg = "✅ Rezultati '$rh vs $ra: $rr' u shtua!";
-            }
-            break;
+        if (!empty($_FILES['foto']['name'])) {
+            $up = uploadFoto($_FILES['foto'], $slug);
+            if (!$up['ok']) throw new Exception($up['msg']);
+            $foto = $up['foto'];
+        }
 
-        case 'delete_result':
-            $idx = (int)$_POST['del_rez_idx'];
-            if (isset($_SESSION['results_added'][$idx])) {
-                array_splice($_SESSION['results_added'], $idx, 1);
-                $msg = "🗑 Rezultati u fshi!";
-            }
-            break;
+        $stmt = mysqli_prepare($conn,
+            "INSERT INTO lojtaret (emri, mosha, kombesia, pozita, numri_fanelles, foto, slug) VALUES (?,?,?,?,?,?,?)"
+        );
+        mysqli_stmt_bind_param($stmt, 'sississ', $emri, $mosha, $komb, $poz, $numri, $foto, $slug);
+        mysqli_stmt_execute($stmt);
+        mysqli_stmt_close($stmt);
+        $msg = "✅ Lojtari u shtua!";
+    } catch (Exception $e) { $err = "❌ " . $e->getMessage(); }
+}
 
-        case 'update_ticket':
-            $_SESSION['tiketa_updates'][trim($_POST['tiket_kodi'] ?? '')] = trim($_POST['tiket_stat'] ?? '');
-            $msg = "✅ Statusi u ndryshua!";
-            break;
+if (isset($_POST['ndrysho_lojtar'])) {
+    try {
+        $id    = (int)$_POST['lojtar_id'];
+        $emri  = htmlspecialchars(trim($_POST['emri']));
+        $mosha = (int)$_POST['mosha'];
+        $komb  = htmlspecialchars(trim($_POST['kombesia']));
+        $poz   = $_POST['pozita'];
+        $numri = (int)$_POST['numri_fanelles'];
+        $slug  = preg_replace('/\s+/', '', ucwords(strtolower($emri)));
+        $foto  = htmlspecialchars(trim($_POST['foto_old']));
 
-        case 'clear_session':
-            unset($_SESSION['players_added'], $_SESSION['results_added'], $_SESSION['tiketa_updates']);
-            $msg = "♻ Session u pastrua!";
-            break;
+        if (!empty($_FILES['foto']['name'])) {
+            $up = uploadFoto($_FILES['foto'], $slug);
+            if (!$up['ok']) throw new Exception($up['msg']);
+            $foto = $up['foto'];
+        }
+
+        $stmt = mysqli_prepare($conn,
+            "UPDATE lojtaret SET emri=?, mosha=?, kombesia=?, pozita=?, numri_fanelles=?, foto=?, slug=? WHERE id=?"
+        );
+        mysqli_stmt_bind_param($stmt, 'sississi', $emri, $mosha, $komb, $poz, $numri, $foto, $slug, $id);
+        mysqli_stmt_execute($stmt);
+        mysqli_stmt_close($stmt);
+        $msg = "✅ Lojtari u ndryshua!";
+    } catch (Exception $e) { $err = "❌ " . $e->getMessage(); }
+}
+
+// FSHI lojtar (AJAX)
+if (isset($_POST['fshi_lojtar'])) {
+    $id   = (int)$_POST['id'];
+    $stmt = mysqli_prepare($conn, "UPDATE lojtaret SET aktiv=0 WHERE id=?");
+    mysqli_stmt_bind_param($stmt, 'i', $id);
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_close($stmt);
+    echo json_encode(['success'=>true]);
+    exit();
+}
+
+// crud ndeshjet
+
+if (isset($_POST['shto_ndeshje'])) {
+    try {
+        $sh  = htmlspecialchars(trim($_POST['ekipi_shtepi']));
+        $my  = htmlspecialchars(trim($_POST['ekipi_mysafir']));
+        
+        // Nëse rezultati nuk është plotësuar (ndeshje e së ardhmes), e lëmë boshtë ose NULL
+        $rez = ($_POST['rezultati'] !== '') ? htmlspecialchars(trim($_POST['rezultati'])) : '';
+        
+        $dat = $_POST['data_ndeshjes'];
+        $ora = $_POST['ora'];
+        $sal = htmlspecialchars(trim($_POST['salla']));
+        $yll = htmlspecialchars(trim($_POST['ylli']));
+
+        $s = []; // setet
+        for ($i = 1; $i <= 5; $i++) {
+            // Përmirësim: Kontrollojmë me !== '' që nëse rezultati është 0, të mos fshihet nga !empty
+            $s["sh$i"] = ($_POST["set{$i}_shtepi"]  !== '') ? (int)$_POST["set{$i}_shtepi"]  : null;
+            $s["my$i"] = ($_POST["set{$i}_mysafir"] !== '') ? (int)$_POST["set{$i}_mysafir"] : null;
+        }
+
+        $stmt = mysqli_prepare($conn,
+            "INSERT INTO ndeshjet (ekipi_shtepi, ekipi_mysafir, rezultati, set1_shtepi, set1_mysafir,
+             set2_shtepi, set2_mysafir, set3_shtepi, set3_mysafir, set4_shtepi, set4_mysafir,
+             set5_shtepi, set5_mysafir, salla, data_ndeshjes, ora, ylli)
+             VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
+        );
+        
+        mysqli_stmt_bind_param($stmt, 'sssiiiiiiiiiiisss',
+            $sh, $my, $rez, 
+            $s['sh1'], $s['my1'], $s['sh2'], $s['my2'],
+            $s['sh3'], $s['my3'], $s['sh4'], $s['my4'], $s['sh5'], $s['my5'],
+            $sal, $dat, $ora, $yll
+        );
+        
+        mysqli_stmt_execute($stmt);
+        mysqli_stmt_close($stmt);
+        
+        $msg = "✅ Ndeshja u shtua me sukses!";
+    } catch (Exception $e) { 
+        $err = "❌ " . $e->getMessage(); 
     }
 }
 
-$sessionPlayers = $_SESSION['players_added'] ?? [];
-$sessionResults = array_merge($_SESSION['results_added'] ?? [], $rezultatet_baze);
-$tiketaUpdates  = $_SESSION['tiketa_updates'] ?? [];
+if (isset($_POST['ndrysho_ndeshje'])) {
+    try {
+        $id   = (int)$_POST['ndeshje_id'];
+        $sh   = htmlspecialchars(trim($_POST['ekipi_shtepi']));
+        $my   = htmlspecialchars(trim($_POST['ekipi_mysafir']));
+        $rez  = htmlspecialchars(trim($_POST['rezultati']));
+        $dat  = $_POST['data_ndeshjes'];
+        $ora  = $_POST['ora'];
+        $sal  = htmlspecialchars(trim($_POST['salla']));
+        $yll  = htmlspecialchars(trim($_POST['ylli']));
 
-$total_fitore  = count(array_filter($rezultatet_baze, fn($r) => str_starts_with($r['rezultat'], '3')));
-$total_humbje  = count($rezultatet_baze) - $total_fitore;
-$total_pike    = array_sum(array_column(array_values($statsLojtare), 'pike'));
-$total_lojtare = count($players) + count($sessionPlayers);
-$pct_fitore    = ($total_fitore + $total_humbje) > 0
-                 ? round($total_fitore / ($total_fitore + $total_humbje) * 100) : 0;
+        $s = [];
+        for ($i = 1; $i <= 5; $i++) {
+            $s["sh$i"] = !empty($_POST["set{$i}_shtepi"])  ? (int)$_POST["set{$i}_shtepi"]  : null;
+            $s["my$i"] = !empty($_POST["set{$i}_mysafir"]) ? (int)$_POST["set{$i}_mysafir"] : null;
+        }
 
-usort($players, fn($a, $b) => $a->getJerseyNumber() - $b->getJerseyNumber());
-
-
-$statsArr = [];
-foreach ($statsLojtare as $n => $s) $statsArr[] = ['emri' => $n] + $s;
-usort($statsArr, fn($a, $b) => $b['pike'] <=> $a['pike']);
-$maxPike = max(array_column($statsArr, 'pike'));
-
-//listimi i fansave sipas nivelit
-$sipasNivelit = [];
-foreach ($fans_list as $f) $sipasNivelit[$f['nivel']][] = $f;
-
-$sipas_pozites = [];
-foreach ($players as $p) $sipas_pozites[$p->getPosition()][] = $p->getName();
-foreach ($sessionPlayers as $sp) $sipas_pozites[$sp['pozita']][] = $sp['emri'] . ' 🆕';
-
-$all_statuses = [];
-foreach ($tiketa_list as $tk) {
-    $s = $tiketaUpdates[$tk['kodi']] ?? $tk['statusi'];
-    $all_statuses[$s] = ($all_statuses[$s] ?? 0) + 1;
+        $stmt = mysqli_prepare($conn,
+            "UPDATE ndeshjet SET ekipi_shtepi=?, ekipi_mysafir=?, rezultati=?, set1_shtepi=?, set1_mysafir=?,
+             set2_shtepi=?, set2_mysafir=?, set3_shtepi=?, set3_mysafir=?, set4_shtepi=?, set4_mysafir=?,
+             set5_shtepi=?, set5_mysafir=?, salla=?, data_ndeshjes=?, ora=?, ylli=? WHERE id=?"
+        );
+        mysqli_stmt_bind_param($stmt,'sssiiiiiiiiiiisssi',
+            $sh,$my,$rez,$s['sh1'],$s['my1'],$s['sh2'],$s['my2'],
+            $s['sh3'],$s['my3'],$s['sh4'],$s['my4'],$s['sh5'],$s['my5'],
+            $sal,$dat,$ora,$yll,$id
+        );
+        mysqli_stmt_execute($stmt);
+        mysqli_stmt_close($stmt);
+        $msg = "✅ Ndeshja u ndryshua!";
+    } catch (Exception $e) { $err = "❌ " . $e->getMessage(); }
 }
 
-$pozita_ngjyrat = [
-    'Opposite'       => '#ff9f43', 'Outside Hitter' => '#1e6fc5',
-    'Middle Blocker' => '#26c676', 'Setter'         => '#FFD700',
-    'Libero'         => '#a29bfe',
-];
+// FSHI ndeshje (AJAX)
+if (isset($_POST['fshi_ndeshje'])) {
+    $id   = (int)$_POST['id'];
+    $stmt = mysqli_prepare($conn, "DELETE FROM ndeshjet WHERE id=?");
+    mysqli_stmt_bind_param($stmt, 'i', $id);
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_close($stmt);
+    echo json_encode(['success'=>true]);
+    exit();
+}
 
-$activeTab = $_GET['tab'] ?? 'overview';
-$tabs = ['overview'=>'📊 Pasqyrë','players'=>'👥 Lojtarët','results'=>'🏐 Rezultatet',
-         'tickets'=>'🎟 Tiketa','fans'=>'⭐ Fansat','stats'=>'📈 Statistika'];
+// Merr të dhënat
+$lojtaret = mysqli_query($conn, "SELECT * FROM lojtaret WHERE aktiv=1 ORDER BY numri_fanelles ASC");
+$ndeshjet = mysqli_query($conn, "SELECT * FROM ndeshjet ORDER BY data_ndeshjes DESC LIMIT 20");
+
+// Statistika dashboard
+$total_users   = mysqli_fetch_assoc(mysqli_query($conn,"SELECT COUNT(*) AS c FROM users WHERE role='fan'"))['c'];
+$total_tiketa  = mysqli_fetch_assoc(mysqli_query($conn,"SELECT COUNT(*) AS c FROM tiketa"))['c'];
+$total_blerje  = mysqli_fetch_assoc(mysqli_query($conn,"SELECT COALESCE(SUM(cmimi_total),0) AS c FROM blerjet"))['c'];
+$total_kampi   = mysqli_fetch_assoc(mysqli_query($conn,"SELECT COUNT(*) AS c FROM kampi_veror"))['c'];
+
+mysqli_close($conn);
 ?>
 <!DOCTYPE html>
 <html lang="sq">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard — KV Drita</title>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <title>Dashboard Admin — KV Drita</title>
+    <link rel="icon" type="image/png" href="../images/logo-drita.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../Design/mainstyle.css">
-    <link rel="stylesheet" href="../Design/dashboard.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body{background:#0a0a0a;color:#fff;font-family:'Inter',sans-serif;}
+        .dash-wrap{max-width:1200px;margin:0 auto;padding:30px 20px;}
+        .dash-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;border-bottom:2px solid #FFD700;padding-bottom:15px;}
+        .dash-header h1{color:#FFD700;font-size:1.8rem;}
+        .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:40px;}
+        .stat-card{background:#111;border:1px solid #FFD700;border-radius:10px;padding:20px;text-align:center;}
+        .stat-card .num{font-size:2.5rem;color:#FFD700;font-weight:bold;}
+        .stat-card .lbl{color:#aaa;font-size:0.85rem;margin-top:5px;}
+        .tabs{display:flex;gap:10px;margin-bottom:25px;flex-wrap:wrap;}
+        .tab-btn{background:#222;color:#fff;border:1px solid #444;padding:10px 20px;border-radius:6px;cursor:pointer;transition:.2s;}
+        .tab-btn.active{background:#FFD700;color:#000;font-weight:bold;}
+        .tab-content{display:none;} .tab-content.active{display:block;}
+        .form-box{background:#111;border:1px solid #333;border-radius:10px;padding:25px;margin-bottom:25px;}
+        .form-box h3{color:#FFD700;margin-bottom:20px;}
+        .fg{margin-bottom:15px;}
+        .fg label{display:block;color:#aaa;font-size:0.85rem;margin-bottom:5px;}
+        .fg input,.fg select,.fg textarea{width:100%;background:#1a1a1a;border:1px solid #333;color:#fff;padding:10px;border-radius:6px;font-size:0.95rem;}
+        .fg input:focus,.fg select:focus{border-color:#FFD700;outline:none;}
+        .form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+        .btn-gold{background:#FFD700;color:#000;border:none;padding:12px 25px;border-radius:6px;font-weight:bold;cursor:pointer;font-size:1rem;}
+        .btn-red{background:#dc3545;color:#fff;border:none;padding:6px 14px;border-radius:4px;cursor:pointer;font-size:0.85rem;}
+        .btn-edit{background:#0d6efd;color:#fff;border:none;padding:6px 14px;border-radius:4px;cursor:pointer;font-size:0.85rem;}
+        table{width:100%;border-collapse:collapse;}
+        th{background:#1a1a1a;color:#FFD700;padding:12px;text-align:left;}
+        td{padding:10px;border-bottom:1px solid #222;font-size:0.9rem;}
+        tr:hover{background:#111;}
+        .msg-ok{background:#d4edda;color:#155724;padding:12px;border-radius:6px;margin-bottom:20px;}
+        .msg-err{background:#f8d7da;color:#721c24;padding:12px;border-radius:6px;margin-bottom:20px;}
+        .badge{padding:3px 8px;border-radius:4px;font-size:0.75rem;font-weight:bold;}
+        .badge-ok{background:#28a745;color:#fff;}
+        .badge-warn{background:#ffc107;color:#000;}
+        @media(max-width:768px){.stats-grid{grid-template-columns:1fr 1fr;}.form-row{grid-template-columns:1fr;}}
+    </style>
 </head>
 <body>
-
-<?php require_once '../includes/header.php'; ?>
-<div style="height:90px"></div>
-
-<div class="adm-wrap">
-
-    <div class="adm-topbar">
+<div class="dash-wrap">
+    <div class="dash-header">
+        <h1>⚙️ Admin Dashboard — KV Drita</h1>
         <div>
-            <div class="adm-title">⚙ ADMIN <span>DASHBOARD</span></div>
-            <div style="font-size:13px;color:var(--mu)">Sesioni i hapur që nga: <?= $_SESSION['kyqur_ne'] ?></div>
+            <span style="color:#aaa;margin-right:15px;">👤 <?= htmlspecialchars($_SESSION['user']['name']) ?></span>
+            <a href="logout.php" style="color:#FFD700;text-decoration:none;">🚪 Dil</a>
         </div>
-        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-            <div class="adm-user">
-                <div class="adm-av"><?= strtoupper(substr($_SESSION['user']['name'], 0, 1)) ?></div>
-                <div>
-                    <div style="font-size:13px;font-weight:600"><?= htmlspecialchars($_SESSION['user']['name']) ?></div>
-                    <div style="font-size:11px;color:var(--gold)">Administrator</div>
+    </div>
+
+    <?php if($msg): ?><div class="msg-ok"><?= $msg ?></div><?php endif; ?>
+    <?php if($err): ?><div class="msg-err"><?= $err ?></div><?php endif; ?>
+
+    <div class="stats-grid">
+        <div class="stat-card"><div class="num"><?= $total_users ?></div><div class="lbl">👥 Fansat</div></div>
+        <div class="stat-card"><div class="num"><?= $total_tiketa ?></div><div class="lbl">🎫 Tiketa</div></div>
+        <div class="stat-card"><div class="num">€<?= number_format($total_blerje,0) ?></div><div class="lbl">🛒 Të Ardhura Shop</div></div>
+        <div class="stat-card"><div class="num"><?= $total_kampi ?></div><div class="lbl">⛺ Aplikime Kamp</div></div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('lojtaret', event)">⚽ Lojtarët</button>
+        <button class="tab-btn" onclick="showTab('ndeshjet', event)">🏐 Ndeshjet</button>
+        <button class="tab-btn" onclick="showTab('shto_l', event)">➕ Shto Lojtar</button>
+        <button class="tab-btn" onclick="showTab('shto_n', event)">➕ Shto Ndeshje</button>
+    </div>
+
+    <div id="tab-lojtaret" class="tab-content active">
+        <div class="form-box">
+            <h3>Lista e Lojtarëve</h3>
+            <table>
+                <thead><tr><th>#</th><th>Emri</th><th>Pozita</th><th>Mosha</th><th>Kombësia</th><th>Fanella</th><th>Veprime</th></tr></thead>
+                <tbody id="tbody-lojtaret">
+                <?php while($l = mysqli_fetch_assoc($lojtaret)): ?>
+                <tr id="row-l-<?= $l['id'] ?>">
+                    <td><?= $l['id'] ?></td>
+                    <td><?= htmlspecialchars($l['emri']) ?></td>
+                    <td><span class="badge badge-ok"><?= htmlspecialchars($l['pozita']) ?></span></td>
+                    <td><?= $l['mosha'] ?></td>
+                    <td><?= htmlspecialchars($l['kombesia']) ?></td>
+                    <td>#<?= $l['numri_fanelles'] ?></td>
+                    <td>
+                        <button class="btn-edit" onclick='plotesoBlankunLojtar(<?= $l['id'] ?>, <?= json_encode($l['emri']) ?>, <?= $l['mosha'] ?>, <?= json_encode($l['kombesia']) ?>, <?= json_encode($l['pozita']) ?>, <?= $l['numri_fanelles'] ?>, <?= json_encode($l['foto']) ?>)'>✏️ Ndrysho</button>
+                        <button class="btn-red" onclick="fshiLojtar(<?= $l['id'] ?>)">🗑️ Fshi</button>
+                    </td>
+                </tr>
+                <?php endwhile; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="tab-ndeshjet" class="tab-content">
+        <div class="form-box">
+            <h3>Lista e Ndeshjeve</h3>
+            <table>
+                <thead><tr><th>Data</th><th>Ndeshja</th><th>Rezultati</th><th>Salla</th><th>Ylli</th><th>Veprime</th></tr></thead>
+                <tbody id="tbody-ndeshjet">
+                <?php while($n = mysqli_fetch_assoc($ndeshjet)): ?>
+                <tr id="row-n-<?= $n['id'] ?>">
+                    <td><?= date('d/m/Y', strtotime($n['data_ndeshjes'])) ?></td>
+                    <td><?= htmlspecialchars($n['ekipi_shtepi']) ?> vs <?= htmlspecialchars($n['ekipi_mysafir']) ?></td>
+                    <td><span class="badge badge-warn"><?= htmlspecialchars($n['rezultati']) ?></span></td>
+                    <td><?= htmlspecialchars($n['salla']) ?></td>
+                    <td><?= htmlspecialchars($n['ylli'] ?? '-') ?></td>
+                    <td>
+                        <button class="btn-edit" onclick='plotesoBlankunNdeshje(<?= $n['id'] ?>, <?= json_encode($n['ekipi_shtepi']) ?>, <?= json_encode($n['ekipi_mysafir']) ?>, <?= json_encode($n['rezultati']) ?>, <?= json_encode($n['data_ndeshjes']) ?>, <?= json_encode($n['ora']) ?>, <?= json_encode($n['salla']) ?>, <?= json_encode($n['ylli']) ?>, <?= json_encode($n['set1_shtepi'] ?? '') ?>, <?= json_encode($n['set1_mysafir'] ?? '') ?>, <?= json_encode($n['set2_shtepi'] ?? '') ?>, <?= json_encode($n['set2_mysafir'] ?? '') ?>, <?= json_encode($n['set3_shtepi'] ?? '') ?>, <?= json_encode($n['set3_mysafir'] ?? '') ?>, <?= json_encode($n['set4_shtepi'] ?? '') ?>, <?= json_encode($n['set4_mysafir'] ?? '') ?>, <?= json_encode($n['set5_shtepi'] ?? '') ?>, <?= json_encode($n['set5_mysafir'] ?? '') ?>)'>✏️ Ndrysho</button>
+                        <button class="btn-red" onclick="fshiNdeshje(<?= $n['id'] ?>)">🗑️ Fshi</button>
+                    </td>
+                </tr>
+                <?php endwhile; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="tab-shto_l" class="tab-content">
+        <div class="form-box">
+            <h3>➕ Shto / Ndrysho Lojtar</h3>
+            <form method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="lojtar_id" id="lojtar_id" value="">
+                <input type="hidden" name="foto_old"  id="foto_old"  value="">
+                <div class="form-row">
+                    <div class="fg"><label>Emri i Plotë</label><input type="text" name="emri" id="f_emri" required></div>
+                    <div class="fg"><label>Mosha</label><input type="number" name="mosha" id="f_mosha" min="15" max="40" required></div>
                 </div>
-            </div>
-            <a href="homepage.php" class="btn btn-o">🏠 Kryefaqja</a>
-            <a href="logout.php"   class="btn btn-r">🚪 Dil</a>
-        </div>
-    </div>
-
-    <div class="tabs-nav">
-        <?php foreach ($tabs as $key => $label): ?>
-            <button class="tn <?= $activeTab===$key ? 'act':'' ?>"
-                    onclick="showTab('<?= $key ?>')"><?= $label ?></button>
-        <?php endforeach; ?>
-    </div>
-
-    <?php if ($msg): ?>
-        <div class="alert <?= str_starts_with($msg,'✅') ? 'a-ok':'a-er' ?>"><?= htmlspecialchars($msg) ?></div>
-    <?php endif; ?>
-
-
-    <div class="stats-row">
-        <?php foreach ([
-            ['👥', 'Lojtarë',    $total_lojtare,      '+'.count($sessionPlayers).' të rinj'],
-            ['🏆', 'Fitore',     $total_fitore,        "$total_humbje humbje"],
-            ['🎟', 'Tiketa',     count($tiketa_list),  'Këtë sezon'],
-            ['⭐', 'Fansat',     count($fans_list),    'Aktivë'],
-            ['⚡', 'Pikë totale',$total_pike,          'Ekipi'],
-        ] as [$ico, $lbl, $num, $sub]): ?>
-            <div class="sc">
-                <div class="sc-icon"><?= $ico ?></div>
-                <div class="sc-num"><?= $num ?></div>
-                <div class="sc-lbl"><?= $lbl ?></div>
-                <div class="sc-sub"><?= $sub ?></div>
-            </div>
-        <?php endforeach; ?>
-    </div>
-
-
-    <div id="tab-overview" class="tp <?= $activeTab==='overview' ? 'active':'' ?>">
-        <div class="pg2">
-
-            <div class="panel">
-                <div class="panel-h">🏐 Ndeshjet e fundit</div>
-                <table class="tbl">
-                    <thead><tr><th>Ndeshja</th><th>Rez.</th><th>Data</th></tr></thead>
-                    <tbody>
-                    <?php foreach (array_slice($sessionResults, 0, 5) as $r): ?>
-                        <tr>
-                            <td><?= htmlspecialchars($r['home']) ?> vs <?= htmlspecialchars($r['away']) ?></td>
-                            <td><?= rezBadge($r['rezultat']) ?></td>
-                            <td style="color:var(--mu)"><?= htmlspecialchars($r['data']) ?></td>
-                        </tr>
-                    <?php endforeach; ?>
-                    </tbody>
-                </table>
-            </div>
-
-            <div class="panel">
-                <div class="panel-h">🥇 Top Lojtarë (pikë)</div>
-                <?php foreach (array_slice($statsArr, 0, 6) as $ls): ?>
-                    <div class="bar-wrap">
-                        <div class="bar-lbl"><?= htmlspecialchars($ls['emri']) ?></div>
-                        <div class="bar-track">
-                            <div class="bar-fill" style="width:<?= round($ls['pike']/$maxPike*100) ?>%"></div>
-                        </div>
-                        <div class="bar-val"><?= $ls['pike'] ?></div>
-                    </div>
-                <?php endforeach; ?>
-            </div>
-
-            <div class="panel">
-                <div class="panel-h">⭐ Fansat sipas nivelit</div>
-                <table class="tbl">
-                    <thead><tr><th>Niveli</th><th>Fansat</th><th>Yjet</th></tr></thead>
-                    <tbody>
-                    <?php foreach (['Fan VIP','Fan Legjendar','Super Fan','Fan Aktiv','Fan i Ri'] as $niv):
-                        if (!isset($sipasNivelit[$niv])) continue; ?>
-                        <tr>
-                            <td style="color:var(--gold)"><?= $niv ?></td>
-                            <td><?= count($sipasNivelit[$niv]) ?></td>
-                            <td><?= yjet($sipasNivelit[$niv][0]['yjet']) ?></td>
-                        </tr>
-                    <?php endforeach; ?>
-                    </tbody>
-                </table>
-            </div>
-
-            <div class="panel">
-                <div class="panel-h">💾 Të dhënat e session</div>
-                <div style="font-size:12px;color:var(--mu);margin-bottom:10px">Ndryshimet pa databazë:</div>
-                <?php if (empty($sessionPlayers) && empty($_SESSION['results_added'] ?? [])): ?>
-                    <div style="color:var(--mu);text-align:center;padding:16px;font-size:13px">Asnjë ndryshim ende.</div>
-                <?php else: ?>
-                    <?php foreach ($sessionPlayers as $sp): ?>
-                        <div class="session-item">
-                            <span>👤 <?= htmlspecialchars($sp['emri']) ?> — <?= htmlspecialchars($sp['pozita']) ?></span>
-                            <span class="si-badge">LOJTAR I RI</span>
-                        </div>
-                    <?php endforeach; ?>
-                    <?php foreach ($_SESSION['results_added'] ?? [] as $sr): ?>
-                        <div class="session-item">
-                            <span>🏐 <?= htmlspecialchars($sr['home']) ?> vs <?= htmlspecialchars($sr['away']) ?>: <?= $sr['rezultat'] ?></span>
-                            <span class="si-badge">REZULTAT I RI</span>
-                        </div>
-                    <?php endforeach; ?>
-                <?php endif; ?>
-                <form method="POST" style="margin-top:12px">
-                    <input type="hidden" name="action" value="clear_session">
-                    <button type="submit" class="btn btn-r btn-sm">♻ Pastro session</button>
-                </form>
-            </div>
-
-        </div>
-    </div>
-
-                    <!--menaxhimi i lojetareve  -->
-    <div id="tab-players" class="tp <?= $activeTab==='players' ? 'active':'' ?>">
-        <div class="pg2">
-
-            <div class="panel">
-                <div class="panel-h">➕ Shto Lojtar të Ri</div>
-                <form method="POST">
-                    <input type="hidden" name="action" value="add_player">
-                    <div class="fg"><label>Emri i plotë</label>
-                        <input type="text" name="new_name" placeholder="p.sh. Arlind Berisha"></div>
-                    <div class="fg"><label>Numri i fanellës</label>
-                        <input type="number" name="new_nr" min="1" max="99" placeholder="p.sh. 11"></div>
-                    <div class="fg"><label>Pozita</label>
-                        <select name="new_pos">
-                            <option value="">Zgjidhni pozitën...</option>
-                            <?php foreach (['Opposite','Outside Hitter','Middle Blocker','Setter','Libero'] as $poz): ?>
-                                <option><?= $poz ?></option>
-                            <?php endforeach; ?>
-                        </select></div>
-                    <button type="submit" class="btn btn-g btn-full">➕ Shto Lojtar</button>
-                </form>
-            </div>
-
-            <div class="panel">
-                <div class="panel-h">👥 Skuadra Aktuale</div>
-                <div style="overflow-x:auto">
-                    <table class="tbl">
-                        <thead><tr><th>#</th><th>Emri</th><th>Pozita</th><th>Kombësia</th><th>Mosha</th></tr></thead>
-                        <tbody>
-                        <?php foreach ($players as $p): ?>
-                            <tr>
-                                <td><span class="bdg bdg-y"><?= $p->getJerseyNumber() ?></span></td>
-                                <td style="font-weight:600"><?= htmlspecialchars($p->getName()) ?></td>
-                                <td><span class="bdg bdg-b"><?= htmlspecialchars($p->getPosition()) ?></span></td>
-                                <td style="color:var(--mu)"><?= htmlspecialchars($p->getNationality()) ?></td>
-                                <td style="color:var(--mu)"><?= $p->getAge() ?> vj</td>
-                            </tr>
-                        <?php endforeach; ?>
-                        <?php foreach ($sessionPlayers as $idx => $sp): ?>
-                            <tr style="background:rgba(38,198,118,.03)">
-                                <td><span class="bdg bdg-g">#<?= htmlspecialchars($sp['nr'] ?? '?') ?></span></td>
-                                <td style="font-weight:600;color:var(--gr)"><?= htmlspecialchars($sp['emri']) ?></td>
-                                <td><span class="bdg bdg-b"><?= htmlspecialchars($sp['pozita']) ?></span></td>
-                                <td colspan="2">
-                                    <span class="bdg bdg-g" style="font-size:9px">SESSION</span>
-                                    <form method="POST" style="display:inline;margin-left:6px">
-                                        <input type="hidden" name="action" value="delete_player">
-                                        <input type="hidden" name="del_idx" value="<?= $idx ?>">
-                                        <button type="submit" class="btn btn-r btn-sm">🗑</button>
-                                    </form>
-                                </td>
-                            </tr>
-                        <?php endforeach; ?>
-                        </tbody>
-                    </table>
+                <div class="form-row">
+                    <div class="fg"><label>Kombësia</label><input type="text" name="kombesia" id="f_kombesia" required></div>
+                    <div class="fg"><label>Numri i Fanellës</label><input type="number" name="numri_fanelles" id="f_numri" min="1" max="99" required></div>
                 </div>
-            </div>
-
-        </div>
-    </div>
-
-    <!-- rezultate ══ -->
-    <div id="tab-results" class="tp <?= $activeTab==='results' ? 'active':'' ?>">
-        <div class="pg2">
-
-            <div class="panel">
-                <div class="panel-h">📊 Shto Rezultat</div>
-                <form method="POST">
-                    <input type="hidden" name="action" value="add_result">
-                    <div class="fg"><label>Ekipi i shtëpisë</label>
-                        <input type="text" name="r_home" value="KV DRITA"></div>
-                    <div class="fg"><label>Ekipi mysafir</label>
-                        <input type="text" name="r_away" placeholder="p.sh. KV PEJA"></div>
-                    <div class="fg"><label>Rezultati (format: 3-1)</label>
-                        <input type="text" name="r_rez" placeholder="3-1"></div>
-                    <div class="fg"><label>Data</label>
-                        <input type="text" name="r_data" value="<?= date('d.m.Y') ?>"></div>
-                    <button type="submit" class="btn btn-g btn-full">📊 Shto Rezultat</button>
-                </form>
-                <div style="margin-top:12px;padding:10px;background:rgba(255,255,255,.03);border-radius:8px;font-size:12px;color:var(--mu)">
-                    ℹ Format: <strong style="color:var(--gold)">X-X</strong> — validohet me RegEx server-side.
+                <div class="fg"><label>Pozita</label>
+                    <select name="pozita" id="f_pozita" required>
+                        <option value="Opposite">Opposite</option>
+                        <option value="Outside Hitter">Outside Hitter</option>
+                        <option value="Middle Blocker">Middle Blocker</option>
+                        <option value="Setter">Setter</option>
+                        <option value="Libero">Libero</option>
+                    </select>
                 </div>
-            </div>
-
-            <div class="panel">
-                <div class="panel-h">🏐 Të gjitha ndeshjet</div>
-                <div style="overflow-x:auto">
-                    <table class="tbl">
-                        <thead><tr><th>Shtëpia</th><th>Mysafiri</th><th>Rez.</th><th>Data</th><th>Vendi</th><th>Fshi</th></tr></thead>
-                        <tbody>
-                        <?php foreach ($_SESSION['results_added'] ?? [] as $idx => $r): ?>
-                            <tr style="background:rgba(38,198,118,.03)">
-                                <td style="font-weight:600"><?= htmlspecialchars($r['home']) ?></td>
-                                <td><?= htmlspecialchars($r['away']) ?></td>
-                                <td><?= rezBadge($r['rezultat']) ?></td>
-                                <td style="color:var(--mu)"><?= htmlspecialchars($r['data']) ?></td>
-                                <td style="color:var(--mu)"><?= htmlspecialchars($r['vendos'] ?? '') ?></td>
-                                <td>
-                                    <form method="POST">
-                                        <input type="hidden" name="action" value="delete_result">
-                                        <input type="hidden" name="del_rez_idx" value="<?= $idx ?>">
-                                        <button type="submit" class="btn btn-r btn-sm">🗑</button>
-                                    </form>
-                                </td>
-                            </tr>
-                        <?php endforeach; ?>
-                        <?php foreach ($rezultatet_baze as $r): ?>
-                            <tr>
-                                <td style="font-weight:600"><?= htmlspecialchars($r['home']) ?></td>
-                                <td><?= htmlspecialchars($r['away']) ?></td>
-                                <td><?= rezBadge($r['rezultat']) ?></td>
-                                <td style="color:var(--mu)"><?= htmlspecialchars($r['data']) ?></td>
-                                <td style="color:var(--mu)"><?= htmlspecialchars($r['vendos'] ?? '') ?></td>
-                                <td><span style="color:var(--mu)">–</span></td>
-                            </tr>
-                        <?php endforeach; ?>
-                        </tbody>
-                    </table>
+                <div class="fg">
+                    <label>Foto (jpg/png/webp, maks 2MB)</label>
+                    <input type="file" name="foto" accept=".jpg,.jpeg,.png,.webp">
                 </div>
-            </div>
-
+                <button type="submit" name="shto_lojtar" id="btn_shto_l" class="btn-gold">➕ Shto Lojtar</button>
+                <button type="submit" name="ndrysho_lojtar" id="btn_ndrysho_l" class="btn-gold" style="display:none;background:#0d6efd;">✏️ Ruaj Ndryshimet</button>
+            </form>
         </div>
     </div>
 
-    <!--tiketa-->
-    <div id="tab-tickets" class="tp <?= $activeTab==='tickets' ? 'active':'' ?>">
-        <div class="panel">
-            <div class="panel-h">🎟 Menaxhimi i Tiketave</div>
-            <div style="overflow-x:auto">
-                <table class="tbl">
-                    <thead><tr><th>Kodi</th><th>Fan</th><th>Ndeshja</th><th>Data</th><th>Çmimi</th><th>Statusi</th><th>Ndrysho</th></tr></thead>
-                    <tbody>
-                    <?php foreach ($tiketa_list as $tk):
-                        $curStat = $tiketaUpdates[$tk['kodi']] ?? $tk['statusi'];
-                        $cls = match($curStat) {
-                            'paguar'=>'bdg-g','rezervuar'=>'bdg-b','përdorur'=>'bdg-m','anuluar'=>'bdg-r',default=>'bdg-m'
-                        }; ?>
-                        <tr>
-                            <td style="font-family:monospace;font-size:12px;color:var(--gold)"><?= htmlspecialchars($tk['kodi']) ?></td>
-                            <td style="font-weight:600"><?= htmlspecialchars($tk['fan']) ?></td>
-                            <td style="color:var(--mu);font-size:12px"><?= htmlspecialchars($tk['ndeshja']) ?></td>
-                            <td style="color:var(--mu)"><?= htmlspecialchars($tk['data']) ?></td>
-                            <td style="color:var(--gold);font-weight:600"><?= htmlspecialchars($tk['cmimi']) ?></td>
-                            <td><span class="bdg <?= $cls ?>"><?= htmlspecialchars($curStat) ?></span></td>
-                            <td>
-                                <form method="POST" style="display:flex;gap:5px;align-items:center">
-                                    <input type="hidden" name="action" value="update_ticket">
-                                    <input type="hidden" name="tiket_kodi" value="<?= htmlspecialchars($tk['kodi']) ?>">
-                                    <select name="tiket_stat" style="padding:4px 8px;border-radius:6px;background:#0c2040;border:1px solid rgba(255,215,0,.2);color:var(--wh);font-size:12px;outline:none">
-                                        <?php foreach (['rezervuar'=>'Rezervuar','paguar'=>'Paguar','përdorur'=>'Përdorur','anuluar'=>'Anuluar'] as $v => $l): ?>
-                                            <option value="<?= $v ?>" <?= $curStat===$v?'selected':'' ?>><?= $l ?></option>
-                                        <?php endforeach; ?>
-                                    </select>
-                                    <button type="submit" class="btn btn-p btn-sm">✓</button>
-                                </form>
-                            </td>
-                        </tr>
-                    <?php endforeach; ?>
-                    </tbody>
-                </table>
-            </div>
-            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;padding-top:18px;border-top:1px solid var(--brd)">
-                <?php foreach ($all_statuses as $stat => $cnt): ?>
-                    <div style="text-align:center">
-                        <div style="font-family:'Bebas Neue',cursive;font-size:24px;color:var(--gold)"><?= $cnt ?></div>
-                        <div style="font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:1px"><?= $stat ?></div>
-                    </div>
-                <?php endforeach; ?>
-            </div>
-        </div>
-    </div>
-
-    <!--fansa -->
-    <div id="tab-fans" class="tp <?= $activeTab==='fans' ? 'active':'' ?>">
-        <div class="panel">
-            <div class="panel-h">⭐ Lista e Fansave</div>
-            <div style="overflow-x:auto">
-                <table class="tbl">
-                    <thead><tr><th>ID</th><th>Emri</th><th>Email</th><th>Niveli</th><th>Yjet</th><th>XP</th><th>Tiketa</th><th>Blerje</th></tr></thead>
-                    <tbody>
-                    <?php foreach ($fans_list as $f): ?>
-                        <tr>
-                            <td style="color:var(--mu)">#<?= $f['id'] ?></td>
-                            <td style="font-weight:600"><?= htmlspecialchars($f['emri']) ?></td>
-                            <td style="color:var(--mu);font-size:12px"><?= htmlspecialchars($f['email']) ?></td>
-                            <td><span class="bdg bdg-y"><?= htmlspecialchars($f['nivel']) ?></span></td>
-                            <td style="font-size:12px"><?= yjet($f['yjet']) ?></td>
-                            <td style="color:var(--gold);font-weight:600"><?= number_format($f['xp']) ?></td>
-                            <td style="color:var(--mu)"><?= $f['tiketa'] ?></td>
-                            <td style="color:var(--mu)"><?= $f['blerjete'] ?></td>
-                        </tr>
-                    <?php endforeach; ?>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
-    <!-- statistika-->
-    <div id="tab-stats" class="tp <?= $activeTab==='stats' ? 'active':'' ?>">
-        <div class="pg2">
-
-            <div class="panel">
-                <div class="panel-h">📈 Statistika Lojtarëve</div>
-                <div style="overflow-x:auto">
-                    <table class="tbl">
-                        <thead><tr><th>Lojtari</th><th>Pikë</th><th>Ase</th><th>Bllok.</th><th>Ndeshje</th></tr></thead>
-                        <tbody>
-                        <?php foreach ($statsArr as $i => $s): ?>
-                            <tr>
-                                <td>
-                                    <?php if ($i===0) echo "<span class='bdg bdg-y' style='margin-right:4px'>🥇</span>"; ?>
-                                    <?php if ($i===1) echo "<span class='bdg bdg-b' style='margin-right:4px'>🥈</span>"; ?>
-                                    <span style="font-weight:600"><?= htmlspecialchars($s['emri']) ?></span>
-                                </td>
-                                <td style="color:var(--gold);font-weight:600"><?= $s['pike'] ?></td>
-                                <td style="color:var(--mu)"><?= $s['ase'] ?></td>
-                                <td style="color:var(--mu)"><?= $s['bllokime'] ?></td>
-                                <td style="color:var(--mu)"><?= $s['ndeshje'] ?></td>
-                            </tr>
-                        <?php endforeach; ?>
-                        </tbody>
-                    </table>
+    <div id="tab-shto_n" class="tab-content">
+        <div class="form-box">
+            <h3>➕ Shto Ndeshje</h3>
+            <form method="POST">
+                <input type="hidden" name="ndeshje_id" id="ndeshje_id" value="">
+                <div class="form-row">
+                    <div class="fg"><label>Ekipi Shtëpi</label><input type="text" name="ekipi_shtepi" id="n_ekipi_shtepi" placeholder="KV DRITA" required></div>
+                    <div class="fg"><label>Ekipi Mysafir</label><input type="text" name="ekipi_mysafir" id="n_ekipi_mysafir" placeholder="KV PEJA" required></div>
                 </div>
-            </div>
-
-            <div class="panel">
-                <div class="panel-h">📊 Statistika të Sezonit</div>
-                <?php foreach ([
-                    ['Fitore',     $total_fitore, count($rezultatet_baze), '#26c676'],
-                    ['Humbje',     $total_humbje, count($rezultatet_baze), '#ff4757'],
-                    ['Pikë totale',$total_pike,   500,                     '#FFD700'],
-                ] as [$lbl, $val, $max, $clr]): ?>
-                    <div style="margin-bottom:16px">
-                        <div style="display:flex;justify-content:space-between;margin-bottom:5px">
-                            <span style="font-size:13px"><?= $lbl ?></span>
-                            <span style="font-size:13px;font-weight:600;color:<?= $clr ?>"><?= $val ?></span>
-                        </div>
-                        <div style="height:7px;background:rgba(255,255,255,.06);border-radius:20px;overflow:hidden">
-                            <div style="height:100%;width:<?= min(100,round($val/$max*100)) ?>%;background:<?= $clr ?>;border-radius:20px"></div>
-                        </div>
-                    </div>
-                <?php endforeach; ?>
-                <div style="margin-top:18px;padding:14px;background:rgba(255,215,0,.05);border-radius:10px;text-align:center">
-                    <div style="font-family:'Bebas Neue',cursive;font-size:40px;color:var(--gold)"><?= $pct_fitore ?>%</div>
-                    <div style="font-size:12px;color:var(--mu);letter-spacing:1px;text-transform:uppercase">% e fitores</div>
+                <div class="form-row">
+                    <div class="fg"><label>Rezultati (p.sh 3-1)</label><input type="text" name="rezultati" placeholder="3-1" ></div>
+                    <div class="fg"><label>Ylli i Ndeshjes</label><input type="text" name="ylli" placeholder="Dilon Latifaj"></div>
                 </div>
-            </div>
-
-            <div class="panel">
-                <div class="panel-h">🗂 Lojtarët sipas Pozitës</div>
-                <?php foreach ($sipas_pozites as $poz => $names): ?>
-                    <div style="margin-bottom:12px;padding:10px;background:rgba(255,255,255,.03);border-radius:8px">
-                        <div style="font-size:12px;font-weight:600;color:<?= $pozita_ngjyrat[$poz] ?? 'var(--mu)' ?>;margin-bottom:6px">
-                            <?= htmlspecialchars($poz) ?> (<?= count($names) ?>)
-                        </div>
-                        <div style="display:flex;flex-wrap:wrap;gap:5px">
-                            <?php foreach ($names as $n): ?>
-                                <span style="font-size:11px;background:rgba(255,255,255,.05);padding:2px 8px;border-radius:12px;color:var(--wh)">
-                                    <?= htmlspecialchars($n) ?>
-                                </span>
-                            <?php endforeach; ?>
-                        </div>
-                    </div>
-                <?php endforeach; ?>
-            </div>
-
+                <div class="form-row">
+                    <div class="fg"><label>Data</label><input type="date" name="data_ndeshjes" required></div>
+                    <div class="fg"><label>Ora</label><input type="time" name="ora" value="18:00"></div>
+                </div>
+                <div class="fg"><label>Salla</label><input type="text" name="salla" placeholder="Palestra Bashkim Selishta"></div>
+                <p style="color:#FFD700;margin:15px 0 10px;">Setet (opsionale):</p>
+                <?php for($i=1;$i<=5;$i++): ?>
+                <div class="form-row">
+                    <div class="fg"><label>Set <?= $i ?> — Shtëpi</label><input type="number" name="set<?= $i ?>_shtepi" min="0" max="35"></div>
+                    <div class="fg"><label>Set <?= $i ?> — Mysafir</label><input type="number" name="set<?= $i ?>_mysafir" min="0" max="35"></div>
+                </div>
+                <?php endfor; ?>
+                <button type="submit" name="shto_ndeshje" id="btn_shto_n" class="btn-gold">➕ Shto Ndeshje</button>
+                <button type="submit" name="ndrysho_ndeshje" id="btn_ndrysho_n" class="btn-gold" style="display:none;background:#0d6efd;">✏️ Ruaj Ndryshimet</button>
+            </form>
         </div>
     </div>
-
 </div>
 
 <script>
-function showTab(t) {
-    document.querySelectorAll('.tp').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.tn').forEach(b => b.classList.remove('act'));
-    document.getElementById('tab-' + t)?.classList.add('active');
-    event.currentTarget.classList.add('act');
-    location.hash = t;
+function showTab(name, event) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    if (event && event.target) event.target.classList.add('active');
 }
-window.addEventListener('load', () => {
-    const h = location.hash.slice(1);
-    const valid = <?= json_encode(array_keys($tabs)) ?>;
-    if (valid.includes(h)) {
-        document.querySelectorAll('.tp').forEach(p => p.classList.remove('active'));
-        document.querySelectorAll('.tn').forEach(b => b.classList.remove('act'));
-        document.getElementById('tab-' + h)?.classList.add('active');
-        document.querySelector(`.tn[onclick="showTab('${h}')"]`)?.classList.add('act');
-    }
-});
-</script>
 
-<?php require_once '../includes/footer.php'; ?>
+// AJAX me jQuery — Fshi Lojtar
+function fshiLojtar(id) {
+    if (!confirm('A jeni i sigurt që doni të fshini këtë lojtar?')) return;
+    
+    $.ajax({
+        url: "dashboard.php",
+        method: "POST",
+        data: {
+            fshi_lojtar: 1,
+            id: id
+        },
+        success: function(response) {
+            let data = JSON.parse(response);
+            if (data.success) {
+                $('#row-l-' + id).remove();
+            }
+        }
+    });
+}
+
+// AJAX me jQuery — Fshi Ndeshje
+function fshiNdeshje(id) {
+    if (!confirm('A jeni i sigurt që doni të fshini këtë ndeshje?')) return;
+    
+    $.ajax({
+        url: "dashboard.php",
+        method: "POST",
+        data: {
+            fshi_ndeshje: 1,
+            id: id
+        },
+        success: function(response) {
+            let data = JSON.parse(response);
+            if (data.success) {
+                $('#row-n-' + id).remove();
+            }
+        }
+    });
+}
+
+function plotesoBlankunLojtar(id, emri, mosha, komb, poz, numri, foto) {
+    document.getElementById('lojtar_id').value = id;
+    document.getElementById('foto_old').value  = foto;
+    document.getElementById('f_emri').value    = emri;
+    document.getElementById('f_mosha').value   = mosha;
+    document.getElementById('f_kombesia').value= komb;
+    document.getElementById('f_numri').value   = numri;
+    document.getElementById('f_pozita').value  = poz;
+    document.getElementById('btn_shto_l').style.display    = 'none';
+    document.getElementById('btn_ndrysho_l').style.display = 'inline-block';
+    
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-shto_l').classList.add('active');
+    document.querySelectorAll('.tab-btn')[2].classList.add('active');
+    window.scrollTo({top: 400, behavior:'smooth'});
+}
+
+function plotesoBlankunNdeshje(id, ekipi_shtepi, ekipi_mysafir, rezultati, data_ndeshjes, ora, salla, ylli,
+                               set1_shtepi, set1_mysafir, set2_shtepi, set2_mysafir,
+                               set3_shtepi, set3_mysafir, set4_shtepi, set4_mysafir,
+                               set5_shtepi, set5_mysafir) {
+    document.getElementById('ndeshje_id').value       = id;
+    document.getElementById('n_ekipi_shtepi').value    = ekipi_shtepi;
+    document.getElementById('n_ekipi_mysafir').value   = ekipi_mysafir;
+    document.getElementsByName('rezultati')[0].value   = rezultati;
+    document.getElementsByName('data_ndeshjes')[0].value = data_ndeshjes;
+    document.getElementsByName('ora')[0].value         = ora;
+    document.getElementsByName('salla')[0].value       = salla;
+    document.getElementsByName('ylli')[0].value        = ylli;
+
+    document.getElementsByName('set1_shtepi')[0].value = set1_shtepi !== null ? set1_shtepi : '';
+    document.getElementsByName('set1_mysafir')[0].value = set1_mysafir !== null ? set1_mysafir : '';
+    document.getElementsByName('set2_shtepi')[0].value = set2_shtepi !== null ? set2_shtepi : '';
+    document.getElementsByName('set2_mysafir')[0].value = set2_mysafir !== null ? set2_mysafir : '';
+    document.getElementsByName('set3_shtepi')[0].value = set3_shtepi !== null ? set3_shtepi : '';
+    document.getElementsByName('set3_mysafir')[0].value = set3_mysafir !== null ? set3_mysafir : '';
+    document.getElementsByName('set4_shtepi')[0].value = set4_shtepi !== null ? set4_shtepi : '';
+    document.getElementsByName('set4_mysafir')[0].value = set4_mysafir !== null ? set4_mysafir : '';
+    document.getElementsByName('set5_shtepi')[0].value = set5_shtepi !== null ? set5_shtepi : '';
+    document.getElementsByName('set5_mysafir')[0].value = set5_mysafir !== null ? set5_mysafir : '';
+
+    document.getElementById('btn_shto_n').style.display    = 'none';
+    document.getElementById('btn_ndrysho_n').style.display = 'inline-block';
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-shto_n').classList.add('active');
+    document.querySelectorAll('.tab-btn')[3].classList.add('active');
+    window.scrollTo({top: 400, behavior:'smooth'});
+}
+</script>
+</body>
+</html>
