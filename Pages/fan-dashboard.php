@@ -389,6 +389,7 @@ $progress        = $nextLevel > $currentLevelMin
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KV Drita | Fan Zone</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../Design/fan-dashboard.css">
     <style>
@@ -1051,32 +1052,31 @@ function dergoPosta() {
     btn.innerHTML  = '<i class="fa fa-spinner fa-spin"></i> Duke dërguar...';
     document.getElementById('emailAlert').style.display = 'none';
 
-    const body = new URLSearchParams({ emri, email, tema, mesazhi });
+    // Thirrja me objektin $.ajax
+    $.ajax({
+        url: 'send-email.php',
+        type: 'POST',
+        data: { emri, email, tema, mesazhi }, // jQuery i paketson vetë në x-www-form-urlencoded
+        dataType: 'json', // E konverton automatikisht përgjigjen në objekt JS
+        success: function(res) {
+            btn.disabled  = false;
+            btn.innerHTML = '<i class="fa fa-paper-plane"></i> Dërgo Mesazhin';
 
-    fetch('send-email.php', {
-        method:  'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body:    body.toString()
-    })
-    .then(r => r.json())
-    .then(res => {
-        btn.disabled  = false;
-        btn.innerHTML = '<i class="fa fa-paper-plane"></i> Dërgo Mesazhin';
-
-        if (res.success) {
-            // Fshih formën, shfaq suksesin
-            const wrap = document.getElementById('contactFormWrap');
-            const succ = document.getElementById('contactSuccess');
-            if (wrap) wrap.style.display = 'none';
-            if (succ) succ.style.display = 'block';
-        } else {
-            showEmailAlert('❌ ' + (res.msg || 'Gabim gjatë dërgimit. Provoni përsëri.'), 'error');
+            if (res.success) {
+                // Fshih formën, shfaq suksesin
+                const wrap = document.getElementById('contactFormWrap');
+                const succ = document.getElementById('contactSuccess');
+                if (wrap) wrap.style.display = 'none';
+                if (succ) succ.style.display = 'block';
+            } else {
+                showEmailAlert('❌ ' + (res.msg || 'Gabim gjatë dërgimit. Provoni përsëri.'), 'error');
+            }
+        },
+        error: function() {
+            btn.disabled  = false;
+            btn.innerHTML = '<i class="fa fa-paper-plane"></i> Dërgo Mesazhin';
+            showEmailAlert('❌ Gabim rrjeti. Kontrolloni lidhjen dhe provoni përsëri.', 'error');
         }
-    })
-    .catch(() => {
-        btn.disabled  = false;
-        btn.innerHTML = '<i class="fa fa-paper-plane"></i> Dërgo Mesazhin';
-        showEmailAlert('❌ Gabim rrjeti. Kontrolloni lidhjen dhe provoni përsëri.', 'error');
     });
 }
 </script>
