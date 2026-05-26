@@ -67,8 +67,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action_register'])) {
     // Validim me RegEx
     if (!preg_match('/^[\w.\-]+@[\w.\-]+\.\w{2,}$/', $r_email))
         $reg_errors[] = 'Email-i është i pavlefshëm.';
-    if (!preg_match('/^\+3836[0-9]{7,8}$/', $r_telefon))
-        $reg_errors[] = 'Numri duhet të fillojë me +3836... (p.sh +38344123456)';
+    if (!preg_match('/^\+3834[0-9]{7,8}$/', $r_telefon))
+        $reg_errors[] = 'Numri duhet të fillojë me +3834... (p.sh +38344123456)';
     if (!preg_match('/^[a-zA-Z0-9_]{3,20}$/', $r_user))
         $reg_errors[] = 'Username: vetëm shkronja/numra/_, 3-20 karaktere.';
     if (!preg_match('/^(?=.*\d).{6,}$/', $r_pass))
