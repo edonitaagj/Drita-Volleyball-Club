@@ -8,6 +8,30 @@ require_once '../includes/config.php';
 $msg = '';
 $err = '';
 
+// --- LOGJIKA REALE: APROVIMI I APLIKIMIT TË KAMPIT VIA AJAX ---
+if (isset($_POST['ndrysho_status_kampi'])) {
+    $id = (int)$_POST['kamp_id'];
+    $statusi = isset($_POST['statusi']) ? $_POST['statusi'] : 'aprovuar';
+    $statusetLejuara = ['ne_pritje', 'aprovuar', 'refuzuar'];
+
+    if (!in_array($statusi, $statusetLejuara, true)) {
+        $err = "Statusi nuk eshte valid.";
+    } else {
+        $stmt = mysqli_prepare($conn, "UPDATE kampi_veror SET statusi=? WHERE id=?");
+        if ($stmt) {
+            mysqli_stmt_bind_param($stmt, 'si', $statusi, $id);
+            if (mysqli_stmt_execute($stmt)) {
+                $msg = "Statusi i aplikimit u ndryshua me sukses.";
+            } else {
+                $err = "Nuk u ndryshua statusi: " . mysqli_error($conn);
+            }
+            mysqli_stmt_close($stmt);
+        } else {
+            $err = "Nuk u pergatit kerkesa per ndryshim statusi.";
+        }
+    }
+}
+
 // file upload per lojetar
 function uploadFoto($file, $slug) {
     $allowed = ['jpg','jpeg','png','webp'];
@@ -20,7 +44,6 @@ function uploadFoto($file, $slug) {
 }
 
 // crud lojtaret
-
 if (isset($_POST['shto_lojtar'])) {
     try {
         $emri   = htmlspecialchars(trim($_POST['emri']));
@@ -74,7 +97,6 @@ if (isset($_POST['ndrysho_lojtar'])) {
     } catch (Exception $e) { $err = "❌ " . $e->getMessage(); }
 }
 
-// FSHI lojtar (AJAX)
 if (isset($_POST['fshi_lojtar'])) {
     $id   = (int)$_POST['id'];
     $stmt = mysqli_prepare($conn, "UPDATE lojtaret SET aktiv=0 WHERE id=?");
@@ -86,23 +108,18 @@ if (isset($_POST['fshi_lojtar'])) {
 }
 
 // crud ndeshjet
-
 if (isset($_POST['shto_ndeshje'])) {
     try {
         $sh  = htmlspecialchars(trim($_POST['ekipi_shtepi']));
         $my  = htmlspecialchars(trim($_POST['ekipi_mysafir']));
-        
-        // Nëse rezultati nuk është plotësuar (ndeshje e së ardhmes), e lëmë boshtë ose NULL
         $rez = ($_POST['rezultati'] !== '') ? htmlspecialchars(trim($_POST['rezultati'])) : '';
-        
         $dat = $_POST['data_ndeshjes'];
         $ora = $_POST['ora'];
         $sal = htmlspecialchars(trim($_POST['salla']));
         $yll = htmlspecialchars(trim($_POST['ylli']));
 
-        $s = []; // setet
+        $s = [];
         for ($i = 1; $i <= 5; $i++) {
-            // Përmirësim: Kontrollojmë me !== '' që nëse rezultati është 0, të mos fshihet nga !empty
             $s["sh$i"] = ($_POST["set{$i}_shtepi"]  !== '') ? (int)$_POST["set{$i}_shtepi"]  : null;
             $s["my$i"] = ($_POST["set{$i}_mysafir"] !== '') ? (int)$_POST["set{$i}_mysafir"] : null;
         }
@@ -113,21 +130,16 @@ if (isset($_POST['shto_ndeshje'])) {
              set5_shtepi, set5_mysafir, salla, data_ndeshjes, ora, ylli)
              VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
         );
-        
         mysqli_stmt_bind_param($stmt, 'sssiiiiiiiiiiisss',
             $sh, $my, $rez, 
             $s['sh1'], $s['my1'], $s['sh2'], $s['my2'],
             $s['sh3'], $s['my3'], $s['sh4'], $s['my4'], $s['sh5'], $s['my5'],
             $sal, $dat, $ora, $yll
         );
-        
         mysqli_stmt_execute($stmt);
         mysqli_stmt_close($stmt);
-        
         $msg = "✅ Ndeshja u shtua me sukses!";
-    } catch (Exception $e) { 
-        $err = "❌ " . $e->getMessage(); 
-    }
+    } catch (Exception $e) { $err = "❌ " . $e->getMessage(); }
 }
 
 if (isset($_POST['ndrysho_ndeshje'])) {
@@ -163,7 +175,6 @@ if (isset($_POST['ndrysho_ndeshje'])) {
     } catch (Exception $e) { $err = "❌ " . $e->getMessage(); }
 }
 
-// FSHI ndeshje (AJAX)
 if (isset($_POST['fshi_ndeshje'])) {
     $id   = (int)$_POST['id'];
     $stmt = mysqli_prepare($conn, "DELETE FROM ndeshjet WHERE id=?");
@@ -177,6 +188,7 @@ if (isset($_POST['fshi_ndeshje'])) {
 // Merr të dhënat
 $lojtaret = mysqli_query($conn, "SELECT * FROM lojtaret WHERE aktiv=1 ORDER BY numri_fanelles ASC");
 $ndeshjet = mysqli_query($conn, "SELECT * FROM ndeshjet ORDER BY data_ndeshjes DESC LIMIT 20");
+$kampi_aplikimet = mysqli_query($conn, "SELECT * FROM kampi_veror ORDER BY FIELD(statusi, 'ne_pritje', 'aprovuar', 'refuzuar'), created_at DESC");
 
 // Statistika dashboard
 $total_users   = mysqli_fetch_assoc(mysqli_query($conn,"SELECT COUNT(*) AS c FROM users WHERE role='fan'"))['c'];
@@ -219,6 +231,9 @@ mysqli_close($conn);
         .btn-gold{background:#FFD700;color:#000;border:none;padding:12px 25px;border-radius:6px;font-weight:bold;cursor:pointer;font-size:1rem;}
         .btn-red{background:#dc3545;color:#fff;border:none;padding:6px 14px;border-radius:4px;cursor:pointer;font-size:0.85rem;}
         .btn-edit{background:#0d6efd;color:#fff;border:none;padding:6px 14px;border-radius:4px;cursor:pointer;font-size:0.85rem;}
+        .btn-green{background:#28a745;color:#fff;border:none;padding:6px 12px;border-radius:4px;cursor:pointer;font-size:0.85rem;font-weight:bold;}
+        .btn-yellow{background:#ffc107;color:#000;border:none;padding:6px 12px;border-radius:4px;cursor:pointer;font-size:0.85rem;font-weight:bold;}
+        .actions-inline{display:flex;gap:6px;flex-wrap:wrap;}
         table{width:100%;border-collapse:collapse;}
         th{background:#1a1a1a;color:#FFD700;padding:12px;text-align:left;}
         td{padding:10px;border-bottom:1px solid #222;font-size:0.9rem;}
@@ -228,6 +243,8 @@ mysqli_close($conn);
         .badge{padding:3px 8px;border-radius:4px;font-size:0.75rem;font-weight:bold;}
         .badge-ok{background:#28a745;color:#fff;}
         .badge-warn{background:#ffc107;color:#000;}
+        .badge-red{background:#dc3545;color:#fff;}
+        .badge-gray{background:#444;color:#fff;}
         @media(max-width:768px){.stats-grid{grid-template-columns:1fr 1fr;}.form-row{grid-template-columns:1fr;}}
     </style>
 </head>
@@ -254,6 +271,7 @@ mysqli_close($conn);
     <div class="tabs">
         <button class="tab-btn active" onclick="showTab('lojtaret', event)">⚽ Lojtarët</button>
         <button class="tab-btn" onclick="showTab('ndeshjet', event)">🏐 Ndeshjet</button>
+        <button class="tab-btn" onclick="showTab('kampi', event)">⛺ Aplikimet Kamp</button>
         <button class="tab-btn" onclick="showTab('shto_l', event)">➕ Shto Lojtar</button>
         <button class="tab-btn" onclick="showTab('shto_n', event)">➕ Shto Ndeshje</button>
     </div>
@@ -302,6 +320,72 @@ mysqli_close($conn);
                     </td>
                 </tr>
                 <?php endwhile; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="tab-kampi" class="tab-content">
+        <div class="form-box">
+            <h3>Lista e Regjistrimeve në Kampin Veror</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Emri i Plotë</th>
+                        <th>Email</th>
+                        <th>Telefoni</th>
+                        <th>Datëlindja</th>
+                        <th>Niveli</th>
+                        <th>Statusi</th>
+                        <th>Veprimi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                <?php if(mysqli_num_rows($kampi_aplikimet) > 0): ?>
+                    <?php while($ka = mysqli_fetch_assoc($kampi_aplikimet)): ?>
+                    <tr>
+                        <td><?= $ka['id'] ?></td>
+                        <td><?= htmlspecialchars($ka['emri']) ?></td>
+                        <td><?= htmlspecialchars($ka['email']) ?></td>
+                        <td><?= htmlspecialchars($ka['telefon']) ?></td>
+                        <td><?= date('d/m/Y', strtotime($ka['dob'])) ?></td>
+                        <td><span class="badge badge-gray"><?= htmlspecialchars(ucfirst($ka['skill_level'])) ?></span></td>
+                        
+                        <td id="status-kampi-<?= $ka['id'] ?>">
+                            <?php if(isset($ka['statusi']) && $ka['statusi'] === 'aprovuar'): ?>
+                                <span class="badge badge-ok">I Aprovuar</span>
+                            <?php elseif(isset($ka['statusi']) && $ka['statusi'] === 'refuzuar'): ?>
+                                <span class="badge badge-red">I Refuzuar</span>
+                            <?php else: ?>
+                                <span class="badge badge-warn">Ne pritje</span>
+                            <?php endif; ?>
+                        </td>
+                        
+                        <td id="veprim-kampi-<?= $ka['id'] ?>">
+                            <div class="actions-inline">
+                                <form method="POST" style="margin:0;">
+                                    <input type="hidden" name="kamp_id" value="<?= $ka['id'] ?>">
+                                    <input type="hidden" name="statusi" value="aprovuar">
+                                    <button type="submit" name="ndrysho_status_kampi" class="btn-green">Aprovo</button>
+                                </form>
+                                <form method="POST" style="margin:0;">
+                                    <input type="hidden" name="kamp_id" value="<?= $ka['id'] ?>">
+                                    <input type="hidden" name="statusi" value="refuzuar">
+                                    <button type="submit" name="ndrysho_status_kampi" class="btn-red">Refuzo</button>
+                                </form>
+                                <form method="POST" style="margin:0;">
+                                    <input type="hidden" name="kamp_id" value="<?= $ka['id'] ?>">
+                                    <input type="hidden" name="statusi" value="ne_pritje">
+                                    <button type="submit" name="ndrysho_status_kampi" class="btn-yellow">Ne pritje</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    <?php endwhile; ?>
+                <?php else: ?>
+                    <tr><td colspan="8" style="text-align:center; color:#aaa;">Nuk ka asnjë aplikim deri më tani.</td></tr>
+                <?php endif; ?>
                 </tbody>
             </table>
         </div>
@@ -380,42 +464,62 @@ function showTab(name, event) {
     if (event && event.target) event.target.classList.add('active');
 }
 
-// AJAX me jQuery — Fshi Lojtar
-function fshiLojtar(id) {
-    if (!confirm('A jeni i sigurt që doni të fshini këtë lojtar?')) return;
+// Ndryshon statusin e aplikimit te kampit direkt ne databaze.
+function ndryshoStatusKampi(id, statusi) {
+    const pyetja = statusi === 'aprovuar'
+        ? 'A jeni i sigurt qe deshironi ta aprovoni kete aplikim?'
+        : statusi === 'refuzuar'
+            ? 'A jeni i sigurt qe deshironi ta refuzoni kete aplikim?'
+            : 'A jeni i sigurt qe deshironi ta ktheni ne pritje?';
+
+    if (!confirm(pyetja)) return;
     
     $.ajax({
         url: "dashboard.php",
         method: "POST",
         data: {
-            fshi_lojtar: 1,
-            id: id
+            ndrysho_status_kampi: 1,
+            id: id,
+            statusi: statusi
         },
         success: function(response) {
-            let data = JSON.parse(response);
-            if (data.success) {
-                $('#row-l-' + id).remove();
+            if (response.success) {
+                let badge = '<span class="badge badge-warn">Ne pritje</span>';
+                if (statusi === 'aprovuar') badge = '<span class="badge badge-ok">I Aprovuar</span>';
+                if (statusi === 'refuzuar') badge = '<span class="badge badge-red">I Refuzuar</span>';
+                $('#status-kampi-' + id).html(badge);
+            } else {
+                alert('Ndodhi nje gabim gjate ndryshimit ne database.');
             }
+        },
+        error: function() {
+            alert('Ndodhi nje gabim gjate lidhjes me serverin.');
         }
     });
 }
 
-// AJAX me jQuery — Fshi Ndeshje
-function fshiNdeshje(id) {
-    if (!confirm('A jeni i sigurt që doni të fshini këtë ndeshje?')) return;
-    
+function fshiLojtar(id) {
+    if (!confirm('A jeni i sigurt që doni të fshini këtë lojtar?')) return;
     $.ajax({
         url: "dashboard.php",
         method: "POST",
-        data: {
-            fshi_ndeshje: 1,
-            id: id
-        },
+        data: { fshi_lojtar: 1, id: id },
         success: function(response) {
             let data = JSON.parse(response);
-            if (data.success) {
-                $('#row-n-' + id).remove();
-            }
+            if (data.success) $('#row-l-' + id).remove();
+        }
+    });
+}
+
+function fshiNdeshje(id) {
+    if (!confirm('A jeni i sigurt që doni të fshini këtë ndeshje?')) return;
+    $.ajax({
+        url: "dashboard.php",
+        method: "POST",
+        data: { fshi_ndeshje: 1, id: id },
+        success: function(response) {
+            let data = JSON.parse(response);
+            if (data.success) $('#row-n-' + id).remove();
         }
     });
 }
@@ -434,7 +538,7 @@ function plotesoBlankunLojtar(id, emri, mosha, komb, poz, numri, foto) {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
     document.getElementById('tab-shto_l').classList.add('active');
-    document.querySelectorAll('.tab-btn')[2].classList.add('active');
+    document.querySelectorAll('.tab-btn')[3].classList.add('active');
     window.scrollTo({top: 400, behavior:'smooth'});
 }
 
@@ -467,7 +571,7 @@ function plotesoBlankunNdeshje(id, ekipi_shtepi, ekipi_mysafir, rezultati, data_
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
     document.getElementById('tab-shto_n').classList.add('active');
-    document.querySelectorAll('.tab-btn')[3].classList.add('active');
+    document.querySelectorAll('.tab-btn')[4].classList.add('active');
     window.scrollTo({top: 400, behavior:'smooth'});
 }
 </script>
