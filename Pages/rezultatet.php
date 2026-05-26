@@ -1,6 +1,47 @@
 <?php
 $pageTitle = 'Rezultatet';
+require_once '../includes/config.php';
 require_once '../includes/header.php';
+
+// Merr ndeshjet nga databaza
+$result   = mysqli_query($conn, "SELECT * FROM ndeshjet  WHERE rezultati != '' ORDER BY data_ndeshjes DESC");
+$ndeshjet = [];
+while ($row = mysqli_fetch_assoc($result)) {
+    $ndeshjet[] = $row;
+}
+
+// Tabela e renditjes — string keys duhet të ruhen, prandaj NUK e usort-im direkt
+$ekipet = ['KV DRITA','KV SKËNDERBEU','KV PEJA','KV PRISHTINA','KV FERIZAJ','KV THERANDA','KV LUBOTENI','KV VËLLAZNIMI'];
+$tabela = [];
+foreach ($ekipet as $ek) {
+    $tabela[$ek] = ['ndeshje'=>0,'fitore'=>0,'humbje'=>0,'pike'=>0];
+}
+foreach ($ndeshjet as $n) {
+    if (empty($n['rezultati'])) continue;
+    $parts = explode('-', $n['rezultati']);
+    if (count($parts) < 2) continue;
+    $gs = (int)$parts[0];
+    $ga = (int)$parts[1];
+
+    foreach ($ekipet as $ek) {
+        $keyword = str_replace('KV ', '', $ek); // p.sh "DRITA"
+        if (stripos($n['ekipi_shtepi'], $keyword) !== false) {
+            $tabela[$ek]['ndeshje']++;
+            if ($gs > $ga) { $tabela[$ek]['fitore']++; $tabela[$ek]['pike'] += 2; }
+            else             $tabela[$ek]['humbje']++;
+        }
+        if (stripos($n['ekipi_mysafir'], $keyword) !== false) {
+            $tabela[$ek]['ndeshje']++;
+            if ($ga > $gs) { $tabela[$ek]['fitore']++; $tabela[$ek]['pike'] += 2; }
+            else             $tabela[$ek]['humbje']++;
+        }
+    }
+}
+
+// Sorto sipas pikëve por RUAJ string keys me uasort
+uasort($tabela, fn($a,$b) => $b['pike'] <=> $a['pike']);
+
+mysqli_close($conn);
 ?>
 <!DOCTYPE html>
 <html lang="sq">
@@ -8,205 +49,83 @@ require_once '../includes/header.php';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rezultatet - KV Drita</title>
-     <link rel="icon" type="image/png" href="../images/logo-drita.png">
+    <link rel="icon" type="image/png" href="../images/logo-drita.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="../Design/rezultatet.css"> 
+    <link rel="stylesheet" href="../Design/rezultatet.css">
     <link rel="stylesheet" href="../Design/mainstyle.css">
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 <body>
-         <section id="hero">
-         <div class="parallax-bg"></div>
-         <div class="hero-overlay"></div>
-         <div class="container hero-container">
-        <div class="hero-content">
-            <h3 style="font-size: 4rem; font-weight: 700;">REZULTATET ZYRTARE</h3>
-            <p style="font-size: 1.5rem; margin-top: 15px; color:#FFC107;">Sezoni 2024/2025</p>
+    <section id="hero">
+        <div class="parallax-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h3 style="font-size:4rem;font-weight:700;">REZULTATET ZYRTARE</h3>
+                <p style="font-size:1.5rem;margin-top:15px;color:#FFC107;">Sezoni 2024/2025</p>
+            </div>
         </div>
-        <div class="hero-empty-space">
-        </div>
-      </section>
-
-
-
+    </section>
 
     <section class="klasaProd">
         <h2 class="tabelaNdeshjet">Renditja Tabelare</h2>
-
-        <div style="max-width: 500px; margin: 0 auto 40px auto;">
+        <div style="max-width:500px;margin:0 auto 40px auto;">
             <input type="text" id="inputKerko" class="formulariTeDhenat" placeholder="Kërko ekipin..." onkeyup="kerkoGjithçka()">
         </div>
-        
         <div class="tabela">
             <table class="tabela-rez">
                 <thead>
                     <tr>
-                        <th>Pozita</th>
-                        <th>Klubi</th>
-                        <th>Ndeshje</th>
-                        <th>Fitore</th>
-                        <th>Humbje</th>
-                        <th>Pikë</th>
+                        <th>Pozita</th><th>Klubi</th><th>Ndeshje</th><th>Fitore</th><th>Humbje</th><th>Pikë</th>
                     </tr>
                 </thead>
                 <tbody id="trupiTabeles">
-                    <tr class="ekipi-favorit">
-                        <td>1</td>
-                        <td><img src="../images/logo-drita.png" style="width:20px;"> KV DRITA</td>
-                        <td>12</td>
-                        <td>11</td>
-                        <td>1</td>
-                        <td>32</td>
+                    <?php $poz = 1; foreach ($tabela as $ek => $stats): ?>
+                    <tr <?= $ek === 'KV DRITA' ? 'class="ekipi-favorit"' : '' ?>>
+                        <td><?= $poz++ ?></td>
+                        <td><?= htmlspecialchars($ek) ?></td>
+                        <td><?= $stats['ndeshje'] ?></td>
+                        <td><?= $stats['fitore'] ?></td>
+                        <td><?= $stats['humbje'] ?></td>
+                        <td><?= $stats['pike'] ?></td>
                     </tr>
-                    <tr>
-                        <td>2</td>
-                        <td><img src="../images/skenderbeu-logo.png" style="width: 20px;">KV SKËNDERBEU</td>
-                        <td>12</td>
-                        <td>9</td>
-                        <td>3</td>
-                        <td>26</td>
-                    </tr>
-                    <tr>
-                        <td>3</td>
-                        <td><img src="../images/peja-logo.webp" style="width: 20px;">KV PEJA</td>
-                        <td>12</td>
-                        <td>8</td>
-                        <td>4</td>
-                        <td>23</td>
-                    </tr>
-                    <tr>
-                        <td>4</td>
-                        <td><img src="../images/prishtina-logo.png" style="width: 20px;">KV PRISHTINA</td>
-                        <td>12</td>
-                        <td>7</td>
-                        <td>5</td>
-                        <td>20</td>
-                    </tr>
-                    <tr>
-                        <td>5</td>
-                        <td><img src="../images/ferizaj-logo.png" style="width: 20px;">KV FERIZAJ</td>
-                        <td>12</td>
-                        <td>5</td>
-                        <td>7</td>
-                        <td>16</td>
-                    </tr>
-                    <tr>
-                        <td>6</td>
-                        <td><img src="../images/theranda-logo.webp" style="width: 20px;">KV THERANDA</td>
-                        <td>12</td>
-                        <td>4</td>
-                        <td>8</td>
-                        <td>13</td>
-                    </tr>
-                    <tr>
-                        <td>7</td>
-                        <td><img src="../images/luboteni-logo.png" style="width: 20px;">KV LUBOTENI</td>
-                        <td>12</td>
-                        <td>3</td>
-                        <td>9</td>
-                        <td>9</td>
-                    </tr>
-                    <tr>
-                        <td>8</td>
-                        <td><img src="../images/vllaznimi-logo.jpg" style="width: 20px;">KV VËLLAZNIMI</td>
-                        <td>12</td>
-                        <td>1</td>
-                        <td>11</td>
-                        <td>5</td>
-                    </tr>
+                    <?php endforeach; ?>
                 </tbody>
             </table>
         </div>
+    </section>
 
     <section class="klasaProd">
-        <h2 class="tabelaNdeshjet">Tabela dhe Ndeshjet</h2>
-
-        
+        <h2 class="tabelaNdeshjet">Ndeshjet</h2>
         <div class="produktContainer">
-            <div class="katroriProd">
-                <div class="infoProd">
-                    <h3 class="titulliProd">KV DRITA - KV PEJA</h3>
-                    <div class="cmimiProd">3 - 1</div>
-                    <button class="bliTani" 
-                        data-ekipet="KV DRITA - KV PEJA" data-data="12 Tetor 2025" data-ora="18:00" 
-                        data-salla="Bashkim Selishta" data-ylli="Dilon Latifaj"
-                        data-setet="25-20, 22-25, 25-18, 25-21, -">Detajet</button>
-                </div>
-            </div>
+            <?php foreach ($ndeshjet as $n):
+                // Nderto string-un e seteve
+                $setet = [];
+                for ($i = 1; $i <= 5; $i++) {
+                    $sh = $n["set{$i}_shtepi"];
+                    $my = $n["set{$i}_mysafir"];
+                    $setet[] = ($sh !== null && $my !== null) ? "$sh-$my" : '-';
+                }
+                $setStr = implode(', ', $setet);
 
+                // Ora: hiq sekudat nëse vjen "18:00:00"
+                $ora = substr($n['ora'], 0, 5);
+            ?>
             <div class="katroriProd">
                 <div class="infoProd">
-                    <h3 class="titulliProd">KV PRISHTINA - KV THERANDA</h3>
-                    <div class="cmimiProd">3 - 0</div>
-                    <button class="bliTani" 
-                        data-ekipet="KV PRISHTINA - KV THERANDA" data-data="19 Tetor 2025" data-ora="17:00" 
-                        data-salla="Salla e Sporteve, Mitrovicë" data-ylli="Filan Fisteku"
-                        data-setet="25-15, 25-19, 25-12, -, -">Detajet</button>
+                    <h3 class="titulliProd">
+                        <?= htmlspecialchars($n['ekipi_shtepi']) ?> - <?= htmlspecialchars($n['ekipi_mysafir']) ?>
+                    </h3>
+                    <div class="cmimiProd"><?= htmlspecialchars($n['rezultati']) ?></div>
+                    <button class="bliTani"
+                        data-ekipet="<?= htmlspecialchars($n['ekipi_shtepi'] . ' - ' . $n['ekipi_mysafir']) ?>"
+                        data-data="<?= htmlspecialchars(date('d M Y', strtotime($n['data_ndeshjes']))) ?>"
+                        data-ora="<?= htmlspecialchars($ora) ?>"
+                        data-salla="<?= htmlspecialchars($n['salla']) ?>"
+                        data-ylli="<?= htmlspecialchars($n['ylli'] ?? 'N/A') ?>"
+                        data-setet="<?= htmlspecialchars($setStr) ?>">Detajet</button>
                 </div>
             </div>
-
-            <div class="katroriProd">
-                <div class="infoProd">
-                    <h3 class="titulliProd">KV VËLLAZNIMI - KV FERIZAJ</h3>
-                    <div class="cmimiProd">2 - 3</div>
-                    <button class="bliTani" 
-                        data-ekipet="KV VËLLAZNIMI - KV FERIZAJ" data-data="26 Tetor 2025" data-ora="19:00" 
-                        data-salla="Bashkim Selishta" data-ylli="Filan Fisteku"
-                        data-setet="25-23, 20-25, 25-22, 18-25, 12-15">Detajet</button>
-                </div>
-            </div>
-
-            <div class="katroriProd">
-                <div class="infoProd">
-                    <h3 class="titulliProd">KV SKËNDERBEU - KV DRITA</h3>
-                    <div class="cmimiProd">3 - 2</div>
-                    <button class="bliTani" 
-                        data-ekipet="KV SKËNDERBEU - KV DRITA" data-data="02 Nëntor 2025" data-ora="16:00" 
-                        data-salla="Salla '1 Tetori', Prishtinë" data-ylli="Erind Qalaj"
-                        data-setet="21-25, 25-23, 25-20, 23-25, 15-10">Detajet</button>
-                </div>
-            </div>
-
-            <div class="katroriProd">
-                <div class="infoProd">
-                    <h3 class="titulliProd">KV PEJA - KV PRISHTINA</h3>
-                    <div class="cmimiProd">3 - 2</div>
-                    <button class="bliTani" 
-                        data-ekipet="KV PEJA - KV PRISHTINA" data-data="09 Nëntor 2025" data-ora="18:30" 
-                        data-salla="Bashkim Selishta, Gjilan" data-ylli="Filan Fisteku"
-                        data-setet="25-27, 25-22, 20-25, 25-23, 15-13">Detajet</button>
-                </div>
-            </div>
-            <div class="katroriProd">
-                <div class="infoProd">
-                    <h3 class="titulliProd">KV DRITA - KV VËLLAZNIMI</h3>
-                    <div class="cmimiProd">3 - 0</div>
-                    <button class="bliTani" 
-                        data-ekipet="KV DRITA - KV VËLLAZNIMI" data-data="10 Nëntor 2024" data-ora="16:00" 
-                        data-salla="Salla '1 Tetori', Prishtinë" data-ylli="Ermal Maliqi"
-                        data-setet="25-10, 25-14, 25-18, -, -">Detajet</button>
-                </div>
-            </div>
-            <div class="katroriProd">
-                <div class="infoProd">
-                    <h3 class="titulliProd">KV DRITA - KV THERANDA</h3>
-                    <div class="cmimiProd">3 - 1</div>
-                    <button class="bliTani" 
-                        data-ekipet="KV DRITA - KV THERANDA" data-data="20 Nëntor 2024" data-ora="18:30" 
-                        data-salla="Salla e Sporteve" data-ylli="Erolind Kerqeli"
-                        data-setet="25-19, 21-25, 25-22, 25-20, -">Detajet</button>
-                </div>
-            </div>
-            <div class="katroriProd">
-                <div class="infoProd">
-                    <h3 class="titulliProd">KV FERIZAJ - KV DRITA</h3>
-                    <div class="cmimiProd">2 - 3</div>
-                    <button class="bliTani" 
-                        data-ekipet="KV FERIZAJ - KV DRITA" data-data="1 Dhjetor 2024" data-ora="19:00" 
-                        data-salla="Salla '1 Tetori', Prishtinë" data-ylli="Erion Murseli"
-                        data-setet="25-22, 25-20, 19-25, 21-25, 13-15">Detajet</button>
-                </div>
-            </div>
+            <?php endforeach; ?>
         </div>
     </section>
 
@@ -221,15 +140,30 @@ require_once '../includes/header.php';
                     <p><strong>Salla:</strong> <span id="mSalla"></span></p>
                     <p><strong>Ylli:</strong> <span id="mYlli"></span></p>
                 </div>
+
+                <div style="margin: 15px 0; padding: 12px; background: #f8f9fa; border-radius: 6px; border-left: 4px solid #007bff; display: flex; align-items: center; gap: 10px;">
+                    <i class="fa-solid fa-cloud-sun" style="font-size: 1.4rem; color: #007bff;"></i>
+                    <div>
+                        <h4 style="margin: 0 0 2px 0; font-size: 0.95rem; color: #333; font-weight: 600;">Moti Aktual në Qytet (Web API)</h4>
+                        <span id="mMoti" style="font-size: 0.9rem; font-weight: bold; color: #666;">Duke ngarkuar të dhënat...</span>
+                    </div>
+                </div>
+
                 <h4>Rezultati sipas seteve:</h4>
                 <table class="tabela-setet">
-                    <tr><th>S1</th><th>S2</th><th>S3</th><th>S4</th><th>S5</th></tr>
-                    <tr><td id="s1"></td><td id="s2"></td><td id="s3"></td><td id="s4"></td><td id="s5"></td></tr>
+                    <thead>
+                        <tr><th>S1</th><th>S2</th><th>S3</th><th>S4</th><th>S5</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td id="s1"></td><td id="s2"></td><td id="s3"></td><td id="s4"></td><td id="s5"></td></tr>
+                    </tbody>
                 </table>
             </div>
         </div>
     </div>
+
 <?php require_once '../includes/footer.php'; ?>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="../Functions/rezultatet.js"></script>
     <script src="../Functions/homepagejs.js"></script>
 </body>
