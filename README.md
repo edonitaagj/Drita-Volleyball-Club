@@ -16,16 +16,6 @@ Ky aplikacion web ofron një platformë të plotë për fansat, administratorët
 
 ---
 
-## 👥 Ekipi Zhvillues
-
-| Emri | Roli |
-|------|------|
-| Edonita Ajdinaj | Zhvilluese kryesore / Full-stack |
-| Erëza Ajdinaj | Zhvilluese / Backend & Email |
-| *(anëtarë të tjerë të grupit)* | Frontend / CSS / JS |
-
----
-
 ## 🗂️ Struktura e Projektit
 
 ```
