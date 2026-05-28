@@ -208,45 +208,7 @@ mysqli_close($conn);
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../Design/mainstyle.css">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <style>
-        body{background:#0a0a0a;color:#fff;font-family:'Inter',sans-serif;}
-        .dash-wrap{max-width:1200px;margin:0 auto;padding:30px 20px;}
-        .dash-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;border-bottom:2px solid #FFD700;padding-bottom:15px;}
-        .dash-header h1{color:#FFD700;font-size:1.8rem;}
-        .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:40px;}
-        .stat-card{background:#111;border:1px solid #FFD700;border-radius:10px;padding:20px;text-align:center;}
-        .stat-card .num{font-size:2.5rem;color:#FFD700;font-weight:bold;}
-        .stat-card .lbl{color:#aaa;font-size:0.85rem;margin-top:5px;}
-        .tabs{display:flex;gap:10px;margin-bottom:25px;flex-wrap:wrap;}
-        .tab-btn{background:#222;color:#fff;border:1px solid #444;padding:10px 20px;border-radius:6px;cursor:pointer;transition:.2s;}
-        .tab-btn.active{background:#FFD700;color:#000;font-weight:bold;}
-        .tab-content{display:none;} .tab-content.active{display:block;}
-        .form-box{background:#111;border:1px solid #333;border-radius:10px;padding:25px;margin-bottom:25px;}
-        .form-box h3{color:#FFD700;margin-bottom:20px;}
-        .fg{margin-bottom:15px;}
-        .fg label{display:block;color:#aaa;font-size:0.85rem;margin-bottom:5px;}
-        .fg input,.fg select,.fg textarea{width:100%;background:#1a1a1a;border:1px solid #333;color:#fff;padding:10px;border-radius:6px;font-size:0.95rem;}
-        .fg input:focus,.fg select:focus{border-color:#FFD700;outline:none;}
-        .form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
-        .btn-gold{background:#FFD700;color:#000;border:none;padding:12px 25px;border-radius:6px;font-weight:bold;cursor:pointer;font-size:1rem;}
-        .btn-red{background:#dc3545;color:#fff;border:none;padding:6px 14px;border-radius:4px;cursor:pointer;font-size:0.85rem;}
-        .btn-edit{background:#0d6efd;color:#fff;border:none;padding:6px 14px;border-radius:4px;cursor:pointer;font-size:0.85rem;}
-        .btn-green{background:#28a745;color:#fff;border:none;padding:6px 12px;border-radius:4px;cursor:pointer;font-size:0.85rem;font-weight:bold;}
-        .btn-yellow{background:#ffc107;color:#000;border:none;padding:6px 12px;border-radius:4px;cursor:pointer;font-size:0.85rem;font-weight:bold;}
-        .actions-inline{display:flex;gap:6px;flex-wrap:wrap;}
-        table{width:100%;border-collapse:collapse;}
-        th{background:#1a1a1a;color:#FFD700;padding:12px;text-align:left;}
-        td{padding:10px;border-bottom:1px solid #222;font-size:0.9rem;}
-        tr:hover{background:#111;}
-        .msg-ok{background:#d4edda;color:#155724;padding:12px;border-radius:6px;margin-bottom:20px;}
-        .msg-err{background:#f8d7da;color:#721c24;padding:12px;border-radius:6px;margin-bottom:20px;}
-        .badge{padding:3px 8px;border-radius:4px;font-size:0.75rem;font-weight:bold;}
-        .badge-ok{background:#28a745;color:#fff;}
-        .badge-warn{background:#ffc107;color:#000;}
-        .badge-red{background:#dc3545;color:#fff;}
-        .badge-gray{background:#444;color:#fff;}
-        @media(max-width:768px){.stats-grid{grid-template-columns:1fr 1fr;}.form-row{grid-template-columns:1fr;}}
-    </style>
+    <link rel="stylesheet" href="../Design/dashboard.css">
 </head>
 <body>
 <div class="dash-wrap">
